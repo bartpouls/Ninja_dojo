@@ -26,12 +26,12 @@ with sync_playwright() as p:
         assert staat(g) == ["verdiend"] * 4 + ["nieuw", "nieuw", "verdiend"], staat(g)
         # was bezig met zwart: kan daar gewoon verder, vinkje blijft staan
         g = nieuw({**LEEG, "klaar": 4, "v": [[], [], [], [], [True]]}, via)
-        assert staat(g)[4:] == ["nu bezig", "op slot", "nu bezig"], staat(g)
+        assert staat(g)[4:] == ["nu bezig", "kijk vast", "nu bezig"], staat(g)
         if via == "bestand": assert kop(g) == "Word de sensei"
         g.click('.belt[data-i="4"]'); assert g.is_checked('[data-j="0"]')
         # had net groen: gaat verder met blauw
         g = nieuw({**LEEG, "klaar": 4, "v": [[], [], [], [], []]}, via)
-        assert kop(g) == "De verdwijntruc" and staat(g)[4:] == ["nu bezig", "op slot", "op slot"], staat(g)
+        assert kop(g) == "De verdwijntruc" and staat(g)[4:] == ["nu bezig", "kijk vast", "op slot"], staat(g)
         # nog bezig met groen: niets veranderd
         g3 = nieuw({**LEEG, "open": 3, "klaar": 3, "v": [[], [], [], [True], []]}, via)
         assert kop(g3) == "Bouw je eigen ninjagame" and g3.is_checked('[data-j="0"]')

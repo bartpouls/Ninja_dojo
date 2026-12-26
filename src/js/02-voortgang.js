@@ -14,7 +14,7 @@ function save(){if(rond)return;bezig=true;st.n=Date.now();try{localStorage.setIt
 function vk(i){return i>9?mp(i).v:i===5?(st.b=st.b||[]):i===6?(st.b2=st.b2||[]):i===7?(st.b3=st.b3||[]):i===8?(st.b4=st.b4||[]):i===9?(st.b5=st.b5||[]):st.v[i]}
 /* De banden op volgorde. st.klaar telt alleen de eerste vijf missies (wit, geel, oranje, groen, zwart).
    Blauw (14) en bruin (15) kwamen er later bij en staan in st.m, zodat oude voortgang blijft kloppen. */
-var BAND=[0,1,2,3,14,15,4];
+var BAND=LIJN.map(function(b){return b.een});
 function isBand(i){return BAND.indexOf(i)>=0}
 function bandOpen(i){return heb(i)||(i<4?i<=st.klaar:i===14?st.klaar>=4:i===15?heb(14)||st.klaar>=5:(heb(14)&&heb(15))||(st.v[4]||[]).some(Boolean))}
 function volgende(){if(!heb(4)&&(st.v[4]||[]).some(Boolean))return 4;var l=BAND.filter(function(i){return !heb(i)});return l.length?l[0]:null}

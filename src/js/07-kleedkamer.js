@@ -1,12 +1,12 @@
 /* ===== Kleedkamer: lagen over een basisfiguur ===== */
-var PAK=[["blauw","#4456a6","#6c80d0"],["rood","#a5332d","#d4625a"],["groen","#2f7a48","#58aa70"],["paars","#6b3f94","#9a6cc4"],["grijs","#4a5060","#767e92"],["wit","#c9d2e4","#f2f6ff"],["goud","#c8921f","#ffd65c",function(){return st.klaar>=5},"zwarte band"]];
+var PAK=[["blauw","#4456a6","#6c80d0"],["rood","#a5332d","#d4625a"],["groen","#2f7a48","#58aa70"],["paars","#6b3f94","#9a6cc4"],["grijs","#4a5060","#767e92"],["wit","#c9d2e4","#f2f6ff"],["goud","#c8921f","#ffd65c",function(){return st.klaar>=5},"zwarte {{band}}"]];
 var HUID=["#ffdcc0","#eab488","#c98a5a","#94603a","#5f3b25"];
 var KEUS=[
  ["p","Pak",PAK.map(function(q){return [q[0],q[3],q[4]]})],
  ["h","Huid",[["1"],["2"],["3"],["4"],["5"]]],
- ["k","Hoofd",[["kap"],["strohoed"],["staart"],["hoorns",function(){return G().won>=3},"nacht 3"],["kattenoren",function(){return !!st.bk},"ninjaposter"],["kroon",function(){return strepen()===PROEF.length},"4 meesterproeven"]]],
- ["o","Ogen",[["gewoon"],["streng"],["vizier",function(){return !!st.bk2},"spoor zoeken"],["gloed",function(){return G().won>=5},"nacht 5"]]],
- ["r","Rug",[["niets"],["zwaard"],["stok"],["cape",function(){return !!st.bk3},"de vesting"]]]];
+ ["k","Hoofd",[["kap"],["strohoed"],["staart"],["hoorns",function(){return G().won>=3},"{{ronde}} 3"],["kattenoren",function(){return !!st.bk},"{{held}}poster"],["{{kroon}}",function(){return strepen()===PROEF.length},"4 {{strepen}}"]]],
+ ["o","Ogen",[["gewoon"],["streng"],["vizier",function(){return !!st.bk2},"spoor zoeken"],["gloed",function(){return G().won>=5},"{{ronde}} 5"]]],
+ ["r","Rug",[["niets"],["{{voorwerp}}"],["stok"],["cape",function(){return !!st.bk3},"de {{burcht}}"]]]];
 var AV0={p:0,h:1,k:0,o:0,r:0};
 function av(){return st.a||AV0}
 function huid(){return HUID[av().h]}
