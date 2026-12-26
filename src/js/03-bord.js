@@ -20,6 +20,10 @@ function spel(){
  if(!st.rij.length)return '<div class="msg"><b>Alle zes ontmaskerd!</b></div>';
  var m=B[st.rij[0]];
  return '<div class="msg"><div class="from">Van: '+esc(m.van)+'</div><p>'+esc(m.t)+'</p><div class="foot"><button type="button" class="btn alt" data-k="0">Te vertrouwen</button><button type="button" class="btn" data-k="1">Vals</button><span>Nog '+st.rij.length+'</span></div></div>'}
+/* Word of LibreOffice: st.w is "w", "l" of leeg (dan LibreOffice) */
+function stapTekst(s){return typeof s==="string"?s:s[st.w==="w"?1:0]}
+function kiezer(m){if(!m.stappen.some(Array.isArray))return "";
+ return '<div class="kiezer" role="group" aria-label="Welk programma heb jij?"><b>Welk programma heb jij?</b><button type="button" data-w="w" aria-pressed="'+(st.w==="w")+'">Word</button><button type="button" data-w="l" aria-pressed="'+(st.w==="l")+'">LibreOffice</button>'+(st.w?"":'<span>Weet je het niet? Druk op de <kbd>Windows</kbd>-toets en typ <b>Word</b>. Staat het er niet? Typ dan <b>LibreOffice</b>.</span>')+'</div>'}
 function card(){
  var i=st.open,m=M[i],v=vk(i),af=heb(i),h;
  if(gevierd){
@@ -27,9 +31,9 @@ function card(){
   if(i>9&&!isBand(i))h=proefKlaar(n);else if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte ninja\u2019s spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime rol is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe band verdiend? Bewaar dan weer een nieuwe rol. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de vestingdraak hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de Nachtwacht. Glipt er een schim langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per nacht.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de nachtuil waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de dojokat heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de Nachtwacht.</p>';else
   h='<h2 tabindex="-1" id="kop">'+n+', je hebt de '+(laatste?"zwarte":{0:"witte",1:"gele",2:"oranje",3:"groene",14:"blauwe",15:"bruine"}[i])+' band!</h2><p class="goal">'+(laatste?(volgende()===null?"Alle zeven de missies zijn klaar. ":"")+"Vanaf nu ben jij de sensei.":i===14?"Overschrijven, weggooien, terughalen: jij kunt het. Ook een AI die je laptop bedient kan iets weggooien of overschrijven. Jij weet nu hoe je dat controleert en herstelt.":"Laat iemand zien wat je gemaakt of geleerd hebt.")+'</p>'+(volgende()===null?"":'<button type="button" class="btn" id="volg">Naar de volgende missie</button>');
  }else{
-  h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+'<ol class="steps">'+m.stappen.map(function(s,j){
+  h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+kiezer(m)+'<ol class="steps">'+m.stappen.map(function(s,j){
    var auto=(m.spel||i===6||i===7||i===9||i===11||i===12||i===15)&&j===0;
-   return '<li><label><input type="checkbox" data-j="'+j+'"'+(v[j]||af?" checked":"")+(auto||af?" disabled":"")+'><span>'+s+'</span></label>'+(auto&&!af?(i>6?"":i===6?speur():spel()):"")+'</li>'}).join("")+'</ol>';
+   return '<li><label><input type="checkbox" data-j="'+j+'"'+(v[j]||af?" checked":"")+(auto||af?" disabled":"")+'><span>'+stapTekst(s)+'</span></label>'+(auto&&!af?(i>6?"":i===6?speur():spel()):"")+'</li>'}).join("")+'</ol>';
   h+='<div class="foot">'+(af?(i===5?"<b>De kat is al van jou.</b>":i===6?"<b>De uil is al van jou.</b>":i===7?"<b>De draak is al van jou.</b>":i===8?"<b>De rol is al van jou.</b>":i===9?"<b>De spiekbrief is al van jou.</b>":i>9&&!isBand(i)?"<b>Deze proef heb je gehaald.</b>":"<b>Deze band heb je al.</b>"):'<button type="button" class="btn" id="klaar"'+(tel(i)<m.stappen.length?" disabled":"")+'>'+(i===5?"Poster klaar!":i===6?"Spoor gevonden!":i===7?"Vesting veilig!":i===8?"Rol veilig!":i===9?"Geef mij die spiekbrief!":i>9&&!isBand(i)?"Proef afronden":"Band verdienen")+'</button><span>'+(tel(i)<m.stappen.length?"Vink eerst alle stappen af.":"Alles raak!")+'</span>')+'</div>';
  }
  $("card").innerHTML=h;if(i===5&&!gevierd)velStart();if(i===7&&!gevierd)vPan();if(i===9&&!gevierd)kPan();if(i>9&&!gevierd)pPan()}
@@ -41,6 +45,7 @@ $("card").addEventListener("change",function(e){var j=e.target.dataset.j;if(j===
  var n=tel(st.open)<M[st.open].stappen.length,k=$("klaar");k.disabled=n;k.nextSibling.textContent=n?"Vink eerst alle stappen af.":"Alles raak!"});
 $("card").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  if(b.dataset.k!==undefined){var i=st.rij.shift(),goed=B[i].vals===(b.dataset.k==="1");if(!goed)st.rij.push(i);if(!st.rij.length)st.v[2][0]=true;fb={i:i,goed:goed};if(goed)gooi();alles("verder")}
+ else if(b.dataset.w){st.w=b.dataset.w;alles();document.querySelector('[data-w="'+st.w+'"]').focus({preventScroll:true})}
  else if(b.id==="verder"){fb=null;alles();var q=document.querySelector("[data-k]");if(q)q.focus({preventScroll:true})}
  else if(b.dataset.z!==undefined){zk=+b.dataset.z;alles(zk===Z[st.z|0].g?"zv":null);if(zk!==Z[st.z|0].g){var zb=document.querySelector('[data-z="'+zk+'"]');if(zb)zb.focus({preventScroll:true})}else gooi()}
  else if(b.id==="zv"){st.z=(st.z|0)+1;zk=null;if(st.z>=Z.length)vk(6)[0]=true;alles();var zq=document.querySelector("[data-z]");if(zq)zq.focus({preventScroll:true})}
