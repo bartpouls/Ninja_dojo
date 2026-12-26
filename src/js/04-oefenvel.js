@@ -13,7 +13,7 @@ function velTeken(){var k=$("vel");if(!k)return;var x=k.getContext("2d"),i;x.set
  var kl2=vs>2||vol;if(vs>6)vorm(x,6,true);for(i=0;i<vs&&i<6;i++)vorm(x,i,i<2?kl2:true);
  if(vs<7&&vs!==2){x.setLineDash([2,10]);x.strokeStyle="#c4261c";x.lineWidth=4;vorm(x,vs,false);x.setLineDash([])}
  x.strokeStyle="#1d6b62";x.lineWidth=6;lijn.forEach(function(l){x.beginPath();x.moveTo(l[0][0],l[0][1]);l.forEach(function(p){x.lineTo(p[0],p[1])});x.stroke()});
- $("vt").textContent=vs<7?(vs+1)+" van 7: "+T7[vs][0]:"Daar staat hij!";$("vu").innerHTML=vs<7?T7[vs][1]:"Jij kunt nu een ninja tekenen met je muis. Op naar Krita!";
+ $("vt").textContent=vs<7?(vs+1)+" van 7: "+T7[vs][0]:"Daar staat hij!";$("vu").innerHTML=vs<7?T7[vs][1]:"Jij kunt nu een {{held}} tekenen met je muis. Op naar Krita!";
  var b=document.querySelectorAll("[data-vel]");b[0].disabled=!vs;b[1].disabled=vs>6;b[2].textContent=vs<7?"Verder":"Opnieuw"}
 function velStart(){velTeken();var k=$("vel");function pt(e){var r3=k.getBoundingClientRect();return [(e.clientX-r3.left)*400/r3.width,(e.clientY-r3.top)*400/r3.height]}
  k.onpointerdown=function(e){if(vs>6)return;if(vs===2){vol=true;velTeken();return}e.preventDefault();k.setPointerCapture(e.pointerId);nu=pt(e);lijn.push([nu,nu]);velTeken()};

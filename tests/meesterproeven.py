@@ -5,7 +5,7 @@ Nodig: pip install playwright, en Chrome. Gebruik: python tests/meesterproeven.p
 import json, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from hulp import SPEL, start
+from hulp import SPEL, kies, start
 
 UIT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
 OUD = {"naam": "Vos", "klaar": 4, "v": [[], [], [], [], [True]], "rij": [], "bk": True, "bk4": True, "a": {"p": 2, "h": 1, "k": 1, "o": 0, "r": 1},
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     foto = lambda n: g.screenshot(path=UIT / f"{n}.png", full_page=True)
     knop = lambda a: g.click(f'[data-f="{a}"]')
     g.goto(SPEL)
-    assert g.locator("#proeven button:disabled").count() == 4
+    assert g.locator("#belts button:disabled").count() == 6
     oud = UIT / "oud.json"
     oud.write_text(json.dumps(OUD))
     g.set_input_files("#lbestand", oud)
@@ -32,9 +32,9 @@ with sync_playwright() as p:
             x.check()
         g.click("#klaar")
 
-    g.click('[data-p="10"]'); foto("sterrenjacht"); afronden()
+    kies(g, 10); foto("sterrenjacht"); afronden()
 
-    g.click('[data-p="11"]'); assert g.is_disabled("#klaar")
+    kies(g, 11); assert g.is_disabled("#klaar")
     for _ in range(3): knop("cplus")
     foto("code1"); g.fill("#cin", "ninja"); knop("pverder")
     for _ in range(26):
@@ -44,7 +44,7 @@ with sync_playwright() as p:
     g.fill("#cbron", "Kom om acht uur"); assert g.input_value("#cdoel") != "KOM OM ACHT UUR"
     knop("pverder"); afronden()
 
-    g.click('[data-p="12"]')
+    kies(g, 12)
     while g.query_selector('[data-f="owoord"]'): knop("owoord")
     foto("orakel1"); knop("pverder")
     for _ in range(200):
@@ -56,14 +56,15 @@ with sync_playwright() as p:
         g.fill("#oin", "de uil <b>leest</b> de uil"); g.keyboard.press("Enter")
     foto("orakel3"); knop("pverder"); afronden()
 
-    g.click('[data-p="13"]'); afronden(); foto("einde")
+    kies(g, 13); afronden(); foto("einde")
     g.reload(); g.wait_for_timeout(700)
-    assert g.locator("#proeven small", has_text="gehaald").count() == 4
+    for i in range(10, 14):
+        kies(g, i); assert "gouden streep" in g.inner_text(f'#levels .bonus[data-p="{i}"]')
     g.click("#kleed"); g.click('.opt [data-a="k5"]'); g.wait_for_timeout(200); g.locator("#kast").screenshot(path=UIT / "kroon.png")
     with g.expect_download() as d: g.click("#bewaar")
     assert all(json.loads(Path(d.value.path()).read_text())["m"][str(i)]["ok"] for i in range(10, 14))
     g.set_viewport_size({"width": 390, "height": 800})
     for i in range(10, 14):
-        g.click(f'[data-p="{i}"]'); assert g.evaluate("document.documentElement.scrollWidth") == 390, i
+        kies(g, i); assert g.evaluate("document.documentElement.scrollWidth") == 390, i
     assert not fouten, fouten
     print("alles goed, schermfoto's in", UIT)

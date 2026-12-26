@@ -1,8 +1,19 @@
 """Gedeeld door alle tests: waar het spel staat en hoe de browser start."""
+import os, re
 from pathlib import Path
 
-PAD = Path(__file__).resolve().parent.parent / "ninja-dojo.html"
+HOOFD = Path(__file__).resolve().parent.parent
+PAD = Path(os.environ.get("SPEL") or HOOFD / "ninja-dojo.html")
 SPEL = PAD.as_uri()
+LIJN = [(int(e), [int(x) for x in t.split(",") if x], k) for e, t, k in
+        re.findall(r'\{een:(\d+),twee:\[([\d,]*)\],kan:"([^"]+)"', (HOOFD / "src/js/02-leerlijn.js").read_text(encoding="utf8"))]
+
+
+def kies(g, i):
+    """Opent missie i zoals een speler dat doet: eerst de band, dan de missie."""
+    band = next(e for e, t, _ in LIJN if i == e or i in t)
+    g.click(f'.belt[data-i="{band}"]')
+    g.click(f'#levels .bonus[data-p="{i}"]')
 
 
 def start(p, profiel=None, **opties):

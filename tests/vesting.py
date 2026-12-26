@@ -1,5 +1,5 @@
 """De vesting, oude voortgang en de stand #rondkijken."""
-from hulp import PAD, SPEL, start
+from hulp import PAD, SPEL, kies, start
 from playwright.sync_api import sync_playwright
 import json
 U=SPEL
@@ -7,8 +7,8 @@ OUD={"naam":"Vos","klaar":3,"open":3,"v":[[],[],[],[True],[]],"rij":[],"b":[True
 with sync_playwright() as p:
     b=start(p); g=b.new_page(viewport={'width':1366,'height':1000}); er=[]; g.on('pageerror',lambda e:er.append(str(e)))
     g.goto(U); json.dump(OUD,open('oud.json','w')); g.set_input_files('#lbestand','oud.json'); g.wait_for_timeout(300)
-    g.reload(); g.wait_for_timeout(700); print('oud behouden:',g.input_value('#naam'),g.locator('#belts small',has_text='verdiend').count(),g.locator('.nacht:not(:disabled)').count(),g.inner_text('#bonus').split(chr(10))[-1])
-    g.click('#bonus3'); K=lambda a:g.click(f'[data-f="{a}"]')
+    g.reload(); g.wait_for_timeout(700); print('oud behouden:',g.input_value('#naam'),g.locator('#belts small',has_text='verdiend').count(),g.locator('.nacht:not(:disabled)').count())
+    kies(g,5); assert 'dojokat' in g.inner_text('#levels'); kies(g,7); K=lambda a:g.click(f'[data-f="{a}"]')
     def shot(n): g.locator('.vest').screenshot(path=f'f{n}.png')
     W=lambda a:g.wait_for_selector(f'[data-f="{a}"]',timeout=9000)
     K('z1'); g.wait_for_timeout(1500); shot(0); W('woord'); print(g.inner_text('#vpan p'))
@@ -23,5 +23,5 @@ with sync_playwright() as p:
         g.wait_for_timeout(100)
         if g.evaluate("1") and _>95 and _%4==0: g.screenshot(path='fd.png')
         if _>118: break
-    g.click('#menu'); g.click('#bonus'); g.locator('.vel').screenshot(path='fk.png')
-    h=b.new_page(viewport={'width':390,'height':800}); h.on('pageerror',lambda e:er.append(str(e))); h.goto(U+'#rondkijken'); h.wait_for_timeout(300); h.click('#bonus3'); print('rondkijken: nachten',h.locator('.nacht:not(:disabled)').count(),'breedte',h.evaluate('document.documentElement.scrollWidth'),h.is_visible('#rond')); h.click('#rond a'); h.wait_for_timeout(900); print('daarna zelf:',repr(h.input_value('#naam')),h.locator('.belt:disabled').count()); assert not er, er
+    g.click('#menu'); kies(g,5); g.locator('.vel').screenshot(path='fk.png')
+    h=b.new_page(viewport={'width':390,'height':800}); h.on('pageerror',lambda e:er.append(str(e))); h.goto(U+'#rondkijken'); h.wait_for_timeout(300); kies(h,7); print('rondkijken: nachten',h.locator('.nacht:not(:disabled)').count(),'breedte',h.evaluate('document.documentElement.scrollWidth'),h.is_visible('#rond')); h.click('#rond a'); h.wait_for_timeout(900); print('daarna zelf:',repr(h.input_value('#naam')),h.locator('.belt:disabled').count()); assert not er, er

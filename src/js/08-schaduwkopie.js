@@ -1,10 +1,10 @@
 /* ===== De schaduwkopie ===== */
 var KO=[
 ["Kopi\u00ebren en plakken","Dubbelklik links op het woord. Houd <kbd>Ctrl</kbd> vast en druk op <kbd>C</kbd>. Klik in het lege vak en druk op <kbd>Ctrl</kbd> + <kbd>V</kbd>.","schaduw","Nu heb je er twee. Dat is kopi\u00ebren: het origineel blijft staan."],
-["Alles tegelijk","Klik links in de tekst en druk op <kbd>Ctrl</kbd> + <kbd>A</kbd>. Nu is alles gekozen. Kopieer het en plak het rechts.","De maan is helder.\nDe dojo slaapt.\nAlleen de kat is wakker.","In \u00e9\u00e9n keer alles, zonder slepen met je muis."],
-["Knippen","De rookbom ligt op de verkeerde plek. Kies het woord, druk op <kbd>Ctrl</kbd> + <kbd>X</kbd> en plak het rechts.","rookbom","Links is hij weg. Dat is het verschil: knippen verhuist, kopi\u00ebren verdubbelt."],
+["Alles tegelijk","Klik links in de tekst en druk op <kbd>Ctrl</kbd> + <kbd>A</kbd>. Nu is alles gekozen. Kopieer het en plak het rechts.","De {{hemellicht}} is helder.\nDe {{plek}} slaapt.\nAlleen de {{dier1}} is wakker.","In \u00e9\u00e9n keer alles, zonder slepen met je muis."],
+["Knippen","De {{noodsein}} ligt op de verkeerde plek. Kies het woord, druk op <kbd>Ctrl</kbd> + <kbd>X</kbd> en plak het rechts.","{{noodsein}}","Links is hij weg. Dat is het verschil: knippen verhuist, kopi\u00ebren verdubbelt."],
 ["Terugdraaien","Oefen een ongeluk. Kies links alles, druk op <kbd>Delete</kbd> en schrik niet. Druk dan op <kbd>Ctrl</kbd> + <kbd>Z</kbd>.","Dit is mijn belangrijkste werk.","Alles is terug! Onthoud deze. Hij redt je nog vaak."],
-["Schermfoto","Houd <kbd>Windows</kbd> en <kbd>Shift</kbd> vast en druk op <kbd>S</kbd>. Je scherm wordt donker. Sleep een vak om je ninja bovenaan. De foto lijkt weg, maar hij zit in het geheugen. Klik in het vak hieronder en plak hem met <kbd>Ctrl</kbd> + <kbd>V</kbd>.","","Daar is je foto! Hij blijft op je laptop. Zo kun je ook laten zien wat er misgaat."],
+["Schermfoto","Houd <kbd>Windows</kbd> en <kbd>Shift</kbd> vast en druk op <kbd>S</kbd>. Je scherm wordt donker. Sleep een vak om je {{held}} bovenaan. De foto lijkt weg, maar hij zit in het geheugen. Klik in het vak hieronder en plak hem met <kbd>Ctrl</kbd> + <kbd>V</kbd>.","","Daar is je foto! Hij blijft op je laptop. Zo kun je ook laten zien wat er misgaat."],
 ["Half scherm","Houd <kbd>Windows</kbd> vast en druk op het <b>pijltje links</b>. Zie je kleine plaatjes van andere vensters? Druk dan op <kbd>Esc</kbd>. Maak je venster daarna weer groot met <kbd>Windows</kbd> + <b>pijltje omhoog</b>. Soms moet dat twee keer.","","Zo zet je twee vensters naast elkaar. Handig als je iets moet overnemen."]];
 var kg=null,kWin=null;addEventListener("resize",function(){if(kWin)kWin()});
 function kopie(){return '<div class="vest" id="kopie"></div>'}

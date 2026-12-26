@@ -1,16 +1,16 @@
 /* ===== De Nachtwacht ===== */
 var NA=[
-{naam:"De stille tuin",uitleg:"Leg je linker wijsvinger op de <b>F</b> en je rechter op de <b>J</b>. Voel je de streepjes? Kijk zo min mogelijk naar je handen. Typ de letter die de schim draagt.",aantal:18,sec:11,
+{naam:"{{ronde1}}",uitleg:"Leg je linker wijsvinger op de <b>F</b> en je rechter op de <b>J</b>. Voel je de streepjes? Kijk zo min mogelijk naar je handen. Typ de letter die de {{vijand}} draagt.",aantal:18,sec:11,
  lucht:["#10173a","#1b2452","#2c3570","#47498a","#6b5f9e"],maan:"#f4efcf",ver:"#262e66",mid:"#171c42",grond:"#0d1029",rand:"#4f62b5",weer:"vuur",lijf:"#0b0d1f",rim:"#8fb4ff",oog:"#ffe27a"},
-{naam:"Het bamboebos",uitleg:"Nu doen alle letters mee. Weet je een letter niet te vinden? Wacht even, dan licht de toets op.",aantal:24,sec:10,
+{naam:"{{ronde2}}",uitleg:"Nu doen alle letters mee. Weet je een letter niet te vinden? Wacht even, dan licht de toets op.",aantal:24,sec:10,
  lucht:["#06231f","#0b3a33","#145247","#2a7360","#5b9b78"],maan:"#e7f7c9",ver:"#0f463c",mid:"#08302a",grond:"#041713",rand:"#4fa67e",weer:"blad",lijf:"#04140f",rim:"#9bf0b4",oog:"#ffb84d"},
-{naam:"De regenpoort",uitleg:"De schimmen dragen hele woorden. Typ ze letter voor letter. Elke letter is een werpster.",aantal:14,sec:19,
+{naam:"{{ronde3}}",uitleg:"De {{vijanden}} dragen hele woorden. Typ ze letter voor letter. Elke letter is een {{wapen}}.",aantal:14,sec:19,
  lucht:["#141a24","#222c3b","#344256","#4c5f74","#6d8092"],maan:"#cfdbe6",ver:"#2b3747",mid:"#1b2330",grond:"#0c1118",rand:"#7d98b3",weer:"regen",lijf:"#080b10",rim:"#b5d3f0",oog:"#7ff0ff"},
-{naam:"De sneeuwpas",uitleg:"Geheime combinaties! Houd <b>Ctrl</b> ingedrukt en druk op de letter. <b>C</b> is kopi\u00ebren, <b>X</b> is knippen, <b>V</b> is plakken, <b>Z</b> is terugdraaien en <b>A</b> is alles kiezen.",aantal:16,sec:14,
+{naam:"{{ronde4}}",uitleg:"Geheime combinaties! Houd <b>Ctrl</b> ingedrukt en druk op de letter. <b>C</b> is kopi\u00ebren, <b>X</b> is knippen, <b>V</b> is plakken, <b>Z</b> is terugdraaien en <b>A</b> is alles kiezen.",aantal:16,sec:14,
  lucht:["#1a1740","#2f2a66","#54479a","#8770bd","#c3a3d4"],maan:"#fff6ff",ver:"#6a5ba6",mid:"#3a327a",grond:"#cfd8f0",rand:"#ffffff",weer:"sneeuw",lijf:"#120e30",rim:"#e8dcff",oog:"#ff8fb3"},
-{naam:"De Vervalser",uitleg:"Hij stuurt valse berichten naar de dojo. Sla ze weg met alles wat je hebt geleerd. En kijk goed wie er achter dat masker zit.",aantal:11,sec:32,
+{naam:"De {{Bedrieger}}",uitleg:"Hij stuurt valse berichten naar de {{plek}}. Sla ze weg met alles wat je hebt geleerd. En kijk goed wie er achter dat {{masker}} zit.",aantal:11,sec:32,
  lucht:["#1d0510","#3d0a1a","#6e1424","#a8282c","#d9583a"],maan:"#ffb08a",ver:"#4a0f20",mid:"#2b0814",grond:"#140309",rand:"#e0663f",weer:"vonk",lijf:"#0e0206",rim:"#ff9a76",oog:"#ffe27a"}];
-var WD="map muis ster dojo scherm toets ninja bestand venster opslaan kopie laptop zoeken pijl klik rechts tekst plaatje usb game vinger hoek wissen enter internet".split(" ");
+var WD="map muis {{prijs}} {{plek}} scherm toets {{held}} bestand venster opslaan kopie laptop zoeken pijl klik rechts tekst plaatje usb game vinger hoek wissen enter internet".split(" ");
 var LOK=["gratis","snel","klik","prijs","betaal","winnaar"],SC=[["kopi\u00ebren","c"],["plakken","v"],["knippen","x"],["terugdraaien","z"],["alles kiezen","a"]],ZIN="mijn wachtwoord deel ik nooit";
 var VI={};[["qaz","linker pink","#e2574c"],["wsx","linker ringvinger","#f0913a"],["edc","linker middelvinger","#e8c93c"],["rfvtgb","linker wijsvinger","#58b368"],["yhnujm","rechter wijsvinger","#3fa7b5"],["ik","rechter middelvinger","#5b7fe0"],["ol","rechter ringvinger","#9a6fe0"],["p","rechter pink","#d667b0"]].forEach(function(v){v[0].split("").forEach(function(l){VI[l]=v})});
 var SCH=["....DDDDDD....","..DDDDDDDDDD..",".DDDDDDDDDDDD.",".DDDDDDDDDDDD.","DDEEDDDDEEDDDD","DDEEDDDDEEDDDD","DDDDDDDDDDDDDD","DDDDDDDDDDDDDD",".DDDDDDDDDDDD.","DDDDDDDDDDDDDD","DDDDDDDDDDDDDD","DD.DDD.DDD.DDD","D...DD..DD...D","....D....D...."];
@@ -22,7 +22,7 @@ function G(){return st.g||(st.g={won:0,fout:{},tempo:[1,1,1,1,1],stil:false})}
 function mag(i){return st.klaar>=i&&G().won>=i}
 function nachten(){
  $("nachten").innerHTML=NA.map(function(n,i){var ok=mag(i),won=i<G().won;
-  return '<li><button type="button" class="nacht" data-n="'+i+'"'+(ok?"":" disabled")+'><canvas width="24" height="24" aria-hidden="true"></canvas><b>'+(ok?n.naam:"Nacht "+(i+1))+'</b>'+(won?"bewaakt":ok?"speel":st.klaar<i?"open met de "+["","witte","gele","oranje","groene"][i]+" band":"eerst nacht "+i)+'</button></li>'}).join("");
+  return '<li><button type="button" class="nacht" data-n="'+i+'"'+(ok?"":" disabled")+'><canvas width="24" height="24" aria-hidden="true"></canvas><b>'+(ok?n.naam:"{{Ronde}} "+(i+1))+'</b>'+(won?"bewaakt":ok?"speel":st.klaar<i?"open met de "+["","witte","gele","oranje","groene"][i]+" {{band}}":"eerst {{ronde}} "+i)+'</button></li>'}).join("");
  $("nachten").querySelectorAll("canvas").forEach(function(k,i){var x=k.getContext("2d"),q;for(q=-10;q<=10;q++){var w=Math.floor(Math.sqrt(100-q*q));x.fillStyle=mag(i)?NA[i].maan:"#4a5390";x.fillRect(12-w,12+q,w*2,1)}
   x.fillStyle="rgba(20,26,63,.22)";[[7,8,4,3],[14,6,3,2],[13,14,5,4],[6,16,3,2]].forEach(function(p){x.fillRect(p[0],p[1],p[2],p[3])});if(i<G().won){x.fillStyle="#b3341f";[[7,12],[8,13],[9,14],[10,15],[11,14],[12,13],[13,12],[14,11],[15,10],[16,9]].forEach(function(p){x.fillRect(p[0],p[1],2,3)})}})}
 /* geluid: alles wordt ter plekke gemaakt */
@@ -55,13 +55,13 @@ function meet(){var k=$("wereld"),d=window.devicePixelRatio||1,w=Math.max(300,k.
 function open(n){spelOpen=true;$("spel").hidden=false;document.body.style.overflow="hidden";try{A=A||new (window.AudioContext||window.webkitAudioContext)();A.resume()}catch(e){}
  var P=NA[n];S={n:n,t:0,fase:"intro",vij:[],deel:[],ster:[],weer:[],lamp:4,reeks:0,best:0,goed:0,mis:0,komt:0,weg:0,schud:0,flits:0,traag:0,worp:0,boos:0,zin:0,laatste:"",misT:{},praat:"",praatT:0,beeld:n===4?plaat(BRF,{R:"#b3341f",W:"#fff4e0"},2):plaat(SCH,{D:P.lijf,E:P.oog,rim:P.rim},2),wit:plaat(n===4?BRF:SCH,{},2,"#ffffff"),masker:plaat(MSK,{R:"#c4261c",W:"#fff4e6",X:"#1d0510"},3),mwit:plaat(MSK,{},3,"#ffffff"),tan:plaat(TAN,{B:"#3a241c",T:"#a8754a",K:"#2a1814",W:"#fff",L:"#efd2a4"},3)};
  meet();for(var i=0;i<({regen:190,sneeuw:120,vonk:80,blad:60}[P.weer]||40);i++)S.weer.push({x:Math.random()*S.W,y:Math.random()*S.H,v:.5+Math.random(),f:Math.random()*6});
- componeer(n);$("titel").textContent="Nacht "+(n+1)+": "+P.naam;toets(null);knop();stand();
- paneel('<h2 tabindex="-1">'+P.naam+'</h2><p>'+P.uitleg+'</p><p>Laat de vier lampen niet doven.</p><button type="button" class="btn" data-a="start">Start de wacht</button> <button type="button" class="btn alt" data-a="stop">Hoofdmenu</button>')}
+ componeer(n);$("titel").textContent="{{Ronde}} "+(n+1)+": "+P.naam;toets(null);knop();stand();
+ paneel('<h2 tabindex="-1">'+P.naam+'</h2><p>'+P.uitleg+'</p><p>Laat de vier {{lichtjes}} niet doven.</p><button type="button" class="btn" data-a="start">Start de wacht</button> <button type="button" class="btn alt" data-a="stop">Hoofdmenu</button>')}
 function sluit(){spelOpen=false;S=null;$("spel").hidden=true;document.body.style.overflow="";alles(null);var b=document.querySelector('.nacht:not(:disabled)');if(b)b.focus({preventScroll:true})}
 function paneel(h){$("paneel").hidden=!h;$("pin").innerHTML=h||"";if(h){var b=$("pin").querySelector("button");if(b)b.focus()}else $("wereld").focus()}
 function knop(){$("geluid").textContent=G().stil?"Geluid aan":"Geluid uit"}
 function stand(){if(!S)return;var n=S.goed+S.mis;$("stand").textContent=S.reeks>=5?"Reeks: "+S.reeks:""}
-function pauze(){if(!S||S.fase!=="spel"&&!S.pauze)return;S.pauze=!S.pauze;paneel(S.pauze?'<h2>Pauze</h2><p>De schimmen wachten op je.</p><div class="foot"><button type="button" class="btn" data-a="door">Verder</button><button type="button" class="btn alt" data-a="stop">Hoofdmenu</button></div>':"")}
+function pauze(){if(!S||S.fase!=="spel"&&!S.pauze)return;S.pauze=!S.pauze;paneel(S.pauze?'<h2>Pauze</h2><p>De {{vijanden}} wachten op je.</p><div class="foot"><button type="button" class="btn" data-a="door">Verder</button><button type="button" class="btn alt" data-a="stop">Hoofdmenu</button></div>':"")}
 function kies(l){var F=G().fout,som=0,i;l.forEach(function(x){som+=1+Math.min(6,(F[x]||0)*2)});var r2=Math.random()*som;for(i=0;i<l.length;i++){r2-=1+Math.min(6,(F[l[i]]||0)*2);if(r2<=0)return l[i]}return l[0]}
 function nieuw(){var n=S.n,bezet=S.vij.map(function(v){return v.sc||v.w[0]}),v={i:0,y:0,f:Math.random()*6,geb:S.t};
  function vrij(x){return bezet.indexOf(x)<0&&x!==S.laatste}
@@ -94,20 +94,20 @@ function zegH(s){$("vinger").textContent=s;S.sl="?";S.hT=1500}
 function klap(v){S.vij.splice(S.vij.indexOf(v),1);S.weg++;spat(S.beeld,v.x,v.y,.8,1);S.schud=rustig?0:120;toon(420,.18,"triangle",.12,70);toon(1200+Math.min(12,S.reeks)*70,.08,"square",.025);
  if(S.n===4){S.boos=220;if(S.weg===6)zeg("Grr! Dan maar geheime tekens!")}
  eindig()}
-function eindig(){if(S.fase!=="spel"||S.komt<NA[S.n].aantal||S.vij.length)return;if(S.n===4){if(!S.eind){S.eind="zin";zeg("Nee! Niet aan mijn masker zitten!")}return}S.fase="uit";S.eT=0;S.traag=700;S.flits=rustig?0:180}
+function eindig(){if(S.fase!=="spel"||S.komt<NA[S.n].aantal||S.vij.length)return;if(S.n===4){if(!S.eind){S.eind="zin";zeg("Nee! Niet aan mijn {{masker}} zitten!")}return}S.fase="uit";S.eT=0;S.traag=700;S.flits=rustig?0:180}
 function doof(v){if(st.bk3&&!S.draak){S.draak=true;S.vuur=700;S.vij.splice(S.vij.indexOf(v),1);if(S.slot===v)S.slot=null;S.weg++;spat(S.beeld,v.x,v.y,.9,.6);S.schud=rustig?0:200;toon(160,.7,"sawtooth",.1,900);eindig();return}S.vij.splice(S.vij.indexOf(v),1);if(S.slot===v)S.slot=null;S.weg++;S.lamp--;S.reeks=0;S.schud=rustig?0:260;G().tempo[S.n]=Math.max(.5,G().tempo[S.n]*.8);toon(220,.5,"sawtooth",.07,50);stand();if(S.lamp<=0){S.fase="donker";S.eT=0;S.vij=[]}else eindig()}
 function klaarN(won){var m=Object.keys(S.misT).sort(function(a,b){return S.misT[b]-S.misT[a]}).slice(0,4),n=S.n,p=Math.round(100*S.goed/Math.max(1,S.goed+S.mis));
  toets(null);S.fase="klaar";if(won)G().won=Math.max(G().won,n+1);save();
- var h='<h2 tabindex="-1">'+(won?(n===4?"De Vervalser is ontmaskerd!":"De dojo is veilig!"):"De lampen zijn uit")+'</h2>';
- h+=won?'<p><b>'+p+'% raak.</b> Langste reeks: '+S.best+'.'+(m.length?' Lastige toetsen: <b>'+m.join(", ").toUpperCase()+'</b>. Die komen de volgende keer vaker langs.':' Geen enkele misser!')+'</p>':'<p>De schimmen lopen de volgende keer langzamer. Kijk naar de gele toets en neem rustig de tijd.</p>';
- if(won&&n===4)h+='<p>Het was een wasbeerhond met een te groot masker. Als dank krijg je een zelfgemaakte achtergrond voor je bureaublad. Bewaar hem, zoek hem op in de map <b>Downloads</b>, klik er met rechts op en kies <b>Als bureaubladachtergrond instellen</b>.</p>';
- h+='<div class="foot">'+(won&&n===4?'<button type="button" class="btn" data-a="schat">Bewaar mijn achtergrond</button>':won&&mag(n+1)?'<button type="button" class="btn" data-a="volgende">Naar nacht '+(n+2)+'</button>':"")+'<button type="button" class="btn'+(won?" alt":"")+'" data-a="weer">Nog een keer</button><button type="button" class="btn alt" data-a="stop">Hoofdmenu</button></div>';
- if(won&&n<4&&!mag(n+1))h+='<p style="margin-top:14px">Nacht '+(n+2)+' gaat open met de '+["witte","gele","oranje","groene"][n]+' band.</p>';
+ var h='<h2 tabindex="-1">'+(won?(n===4?"De {{Bedrieger}} is ontmaskerd!":"De {{plek}} is veilig!"):"De {{lichtjes}} zijn uit")+'</h2>';
+ h+=won?'<p><b>'+p+'% raak.</b> Langste reeks: '+S.best+'.'+(m.length?' Lastige toetsen: <b>'+m.join(", ").toUpperCase()+'</b>. Die komen de volgende keer vaker langs.':' Geen enkele misser!')+'</p>':'<p>De {{vijanden}} lopen de volgende keer langzamer. Kijk naar de gele toets en neem rustig de tijd.</p>';
+ if(won&&n===4)h+='<p>Het was een {{ontmaskerde}} met een te groot {{masker}}. Als dank krijg je een zelfgemaakte achtergrond voor je bureaublad. Bewaar hem, zoek hem op in de map <b>Downloads</b>, klik er met rechts op en kies <b>Als bureaubladachtergrond instellen</b>.</p>';
+ h+='<div class="foot">'+(won&&n===4?'<button type="button" class="btn" data-a="schat">Bewaar mijn achtergrond</button>':won&&mag(n+1)?'<button type="button" class="btn" data-a="volgende">Naar {{ronde}} '+(n+2)+'</button>':"")+'<button type="button" class="btn'+(won?" alt":"")+'" data-a="weer">Nog een keer</button><button type="button" class="btn alt" data-a="stop">Hoofdmenu</button></div>';
+ if(won&&n<4&&!mag(n+1))h+='<p style="margin-top:14px">{{Ronde}} '+(n+2)+' gaat open met de '+["witte","gele","oranje","groene"][n]+' {{band}}.</p>';
  paneel(h);if(won)[62,67,69,74,79].forEach(function(q,i){toon(hz(q),.3,"square",.05,0,i*.11)})}
 function schat(){var W=480,H=270,P={lucht:["#2a2f6b","#5a3f86","#a3527f","#e67a5c","#ffc06a"],maan:"#fff1c4",ver:"#6b3a6e",mid:"#3a2150",grond:"#1d1330",rand:"#ffb35a"},b=decor(4,W,H,P),k=document.createElement("canvas"),oud=L;k.width=1920;k.height=1080;L=b.getContext("2d");
  for(var i=0;i<14;i++)px(96-i*5,205+i*3,120+i*10,3,i%2?"#241636":"#2e1c44");px(26,246,260,24,"#1d1330");ninja2(120,206-N.length*5,bandKleur(),5);
  for(i=0;i<60;i++)px((i*83)%W,(i*47)%230,2+i%2,1+i%2,i%3?"#ffb7c5":"#ffd9e0");L=oud;var x=k.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(b,0,0,1920,1080);if(st.naam){x.font="32px Pixel";x.fillStyle="#ffce6a";x.textAlign="right";x.fillText(st.naam,1870,1050)}
- k.toBlob(function(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="ninja-achtergrond.png";a.click()})}
+ k.toBlob(function(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="{{held}}-achtergrond.png";a.click()})}
 function stapS(dt){var d=dt,P=NA[S.n],i;S.t+=d;if(S.traag>0){S.traag-=d;d*=.3}
  ["vuur","schud","flits","worp","boos","praatT","hT"].forEach(function(q){if(S[q]>0)S[q]-=dt});
  S.weer.forEach(function(p){var w=P.weer;if(w==="regen"){p.x-=.05*dt;p.y+=.32*p.v*dt}else if(w==="vonk"){p.x+=Math.sin(S.t/400+p.f)*.02*dt;p.y-=.03*p.v*dt}else if(w==="vuur"){p.x+=Math.sin(S.t/900+p.f)*.012*dt;p.y+=Math.cos(S.t/700+p.f*2)*.008*dt}else{p.x+=(Math.sin(S.t/800+p.f)*.02-.012)*dt;p.y+=.022*p.v*dt}p.x=(p.x+S.W)%S.W;p.y=(p.y+S.H)%S.H});

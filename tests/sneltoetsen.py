@@ -1,12 +1,12 @@
 """De schaduwkopie en de spiekbrief."""
-from hulp import PAD, SPEL, start
+from hulp import PAD, SPEL, start, kies
 AV = '{"naam":"Vos","klaar":3,"open":3,"v":[[false,false,false,false,false,false,false],[false,false,false,false,false,false,false],[false,false,false,false,false,false,false],[false,false,false,false,false,false,false],[false,false,false,false,false,false,false]],"rij":[],"b":[],"bk":true,"b2":[],"bk2":false,"b3":[],"bk3":false,"b4":[],"bk4":true,"z":0,"g":{"won":3,"fout":{},"tempo":[1,1,1,1,1],"stil":true},"n":1798269377330,"a":{"p":2,"h":3,"k":1,"o":1,"r":1}}'
 from playwright.sync_api import sync_playwright
 import json
 with sync_playwright() as p:
     b=start(p); g=b.new_page(viewport={'width':1366,'height':1000}); er=[]; g.on('pageerror',lambda e:er.append(str(e)))
     U=SPEL; g.goto(U); open('av.json','w').write(AV); g.set_input_files('#lbestand','av.json'); g.wait_for_timeout(300); g.reload(); g.wait_for_timeout(700)
-    print('oud:',g.locator('#belts small',has_text='verdiend').count(),'spiekknop dicht:',g.is_hidden('#spiekknop')); g.click('#bonus5')
+    print('oud:',g.locator('#belts small',has_text='verdiend').count(),'spiekknop dicht:',g.is_hidden('#spiekknop')); kies(g,9)
     P=g.keyboard.press; z=lambda:g.wait_for_timeout(120); K=lambda a:g.click(f'[data-f="{a}"]')
     g.click('#vr'); g.keyboard.type('schaduw'); z(); print('getypt:',g.inner_text('#kz')); K('kopnieuw')
     g.dblclick('#vl',position={'x':40,'y':25}); P('Control+c'); g.click('#vr'); P('Control+v'); z(); print('1',g.inner_text('#kz')); g.screenshot(path='k1.png'); K('kverder')
