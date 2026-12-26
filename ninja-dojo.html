@@ -28,6 +28,7 @@ fieldset{border:0;padding:0;margin:0 0 10px}legend{font:400 13px Pixel,Verdana,s
 .bonus:last-child:nth-child(odd){grid-column:1/-1}.vakken{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}.vakken textarea{font:inherit;width:100%;padding:12px;border:3px solid var(--line);background:#fff;color:var(--ink);resize:none}.blok.r{background:#ffa04d}.bek{display:flex;flex-direction:column;align-items:flex-start;border-left:18px solid #ffb347;padding:2px 0}.blok.dicht{min-width:130px;padding:5px;margin-top:0}
 .code{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:24px}.code canvas{border:0;margin:0}.code input,.orakel input,.code textarea{font:inherit;padding:9px 12px;border:3px solid var(--line);background:#fff;color:var(--ink);max-width:100%}.code textarea{width:100%;margin-bottom:8px;resize:none}.draai{margin:0 0 12px}.geheim{font:20px/1.6 Pixel,Verdana,sans-serif;background:#231a33;color:#ffce3a;padding:12px 14px;overflow-wrap:anywhere}.geheim.klein2{font-size:14px;min-height:50px}#pz{margin:12px 0}
 .orakel{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}.boek{background:#efe2c6;padding:14px 18px;align-self:start}.boek ul{margin:8px 0 0;padding-left:20px;font-size:16px}.nw{color:#8c2614;font-weight:700}.kansen{margin:0 0 14px}.kansen div{display:grid;grid-template-columns:84px 1fr 48px;gap:10px;align-items:center;font-size:16px;margin-bottom:5px}.kansen i{height:16px;background:#1d6b62;min-width:3px}.kansen b{text-align:right}
+.kiezer{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#efe2c6;padding:12px 14px;margin:0 0 14px}.kiezer button{font-size:12px;padding:10px 12px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.kiezer [aria-pressed=true]{background:#ffd98a}.kiezer span{flex-basis:100%;font-size:16px}
 .lampen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.lamp{width:64px;padding:12px 0 8px;border:3px solid var(--line);background:#4a4258;color:#fff;cursor:pointer}.lamp b{display:block;font-size:20px;font-weight:400}.lamp small{font:15px Verdana,"DejaVu Sans",sans-serif}.lamp[aria-pressed=true]{background:#ffce3a;color:var(--ink)}.tokens div{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.tokens span{border:2px solid var(--line);background:#fff;padding:3px 9px;font-weight:700}.tokens .lang{background:#ffd98a}
 .stapels{display:flex;flex-wrap:wrap;gap:12px 22px;margin:12px 0 4px}.stapel{display:flex;flex-direction:column;align-items:flex-start}.blok{color:#15111d;font:700 15px/1.4 Verdana,"DejaVu Sans",sans-serif;padding:8px 14px;border:2px solid rgba(20,15,34,.45);margin-top:-2px}.blok.g{background:#ffc933;padding-top:12px}.blok.b{background:#7db4ff}.blok.p{background:#c3a1ff}.blok.o{background:#ffb347}.blok u{text-decoration:none;background:#fff;padding:1px 9px;border-radius:12px}.blok em{font-style:normal;background:#8fd6f5;padding:4px 12px;display:inline-block}.vlag{display:inline-block;width:16px;height:12px;background:#2f9e44;border-left:3px solid #15111d;vertical-align:-1px}.bij{display:block;margin-top:8px}
 #kz{min-height:28px}#foto{max-width:100%;max-height:260px;border:3px solid var(--line)}#foto[hidden]{display:none}.meter{border:3px solid var(--line);background:#fff;height:34px}.meter span{display:block;height:100%;background:#1d6b62}
@@ -156,6 +157,7 @@ footer button{font:14px Verdana,"DejaVu Sans",sans-serif;background:none;border:
 "use strict";
 function BB(b){return '<span class="blok '+b[0]+'">'+b[1]+'</span>'+(b[2]?'<span class="bek '+b[0]+'">'+b[2].map(BB).join("")+'</span><span class="blok '+b[0]+' dicht"></span>':"")}
 function BL(){return '<span class="stapels">'+[].map.call(arguments,function(g){return '<span class="stapel">'+g.map(BB).join("")+'</span>'}).join("")+'</span>'}
+/* Een stap met twee teksten: [LibreOffice, Word]. De speler kiest zelf, zie kiezer() in 03-bord.js. */
 var M=[
 {band:"Wit",kleur:"#ffffff",titel:"De geheime schuilplaats",doel:"Je maakt een map, bewaart er iets in en vindt het terug.",stappen:[
  "Klik met de <b>rechter</b>muisknop op een leeg stuk bureaublad. Kies <b>Nieuw</b> en dan <b>Map</b>.",
@@ -166,8 +168,10 @@ var M=[
 {band:"Geel",kleur:"#ffce3a",titel:"Het ninjadossier",doel:"Je maakt een verslag met tekst en een tekening.",stappen:[
  "Teken in Paint je eigen ninja. Foutje? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het terug.",
  "Bewaar hem als <b>ninja</b> in je map Dojo.",
- "Open <b>LibreOffice Writer</b>. Typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is.",
- "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Kies je ninja.",
+ ["Open <b>LibreOffice Writer</b>. Typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is.",
+  "Open <b>Word</b>. Kies een <b>leeg document</b> en typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is."],
+ ["Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Kies je ninja.",
+  "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeeldingen</b>. Kies <b>Dit apparaat</b>. Kies je ninja."],
  "Bewaar het verslag als <b>dossier</b> in je map Dojo."]},
 {band:"Oranje",kleur:"#f07a1c",titel:"Ontmasker de vervalser",doel:"Je herkent berichten die je willen foppen.",spel:true,stappen:[
  "Bekijk de zes berichten hieronder. Zijn ze te vertrouwen of vals?",
@@ -192,14 +196,16 @@ var M=[
  "Teken je ninja in Krita, met dezelfde zeven stappen. Verzin zelf iets erbij: een zwaard, een litteken, een kat.",
  "Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd> en bewaar hem als <b>posterninja</b> in je map Dojo. Hierin kun je later verder tekenen.",
  "Kies nu <b>Bestand</b> en dan <b>Exporteren</b>. Kies <b>PNG</b> en weer je map Dojo. Dit is het plaatje dat andere programma's kunnen openen.",
- "Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
+ ["Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
+  "Open <b>PowerPoint</b> en kies een <b>lege presentatie</b>. Zet je PNG op de dia met <b>Invoegen</b>, <b>Afbeeldingen</b> en <b>Dit apparaat</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij."],
  "Bewaar hem als <b>poster</b> in je map Dojo. Loop drie grote stappen achteruit. Kun je alles nog lezen?"]},
 {band:"Bonus",kleur:"#d9a62e",titel:"Het spoor zoeken",doel:"Je vindt een antwoord op internet en controleert of het klopt.",stappen:[
  "Volg eerst het spoor hieronder. Vier vragen.",
- "Bedenk iets wat je altijd al wilde weten. Typ drie of vier zoekwoorden bovenin Vivaldi en druk op <kbd>Enter</kbd>.",
+ "Bedenk iets wat je altijd al wilde weten. Typ drie of vier zoekwoorden bovenin je browser en druk op <kbd>Enter</kbd>.",
  "Bekijk eerst de hele lijst voordat je klikt. Sla advertenties over. Van wie is de website?",
  "Zoek hetzelfde antwoord op <b>twee</b> websites. Zeggen ze hetzelfde? Zo niet, zoek er een derde bij.",
- "Schrijf je antwoord op in <b>LibreOffice Writer</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo."]},
+ ["Schrijf je antwoord op in <b>LibreOffice Writer</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo.",
+  "Schrijf je antwoord op in <b>Word</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo."]]},
 {band:"Bonus",kleur:"#d9a62e",titel:"De vesting",doel:"Je verdedigt je accounts. Eerst in het spel, daarna in het echt.",stappen:[
  "Sla de drie aanvallen hierboven af en leg de eed af.",
  "Nu in het echt. Schrijf op papier voor welke drie accounts jij een sleutel hebt. Bijvoorbeeld je mail, je game en school. Schrijf er <b>geen</b> wachtwoorden bij.",
@@ -231,7 +237,8 @@ var M=[
  "Typ bovenin de naam <b>sterrenjacht</b>. Klik op <b>Bestand</b>, <b>Opslaan op je computer</b> en zet hem in je map Dojo. Laat iemand jouw score verbreken."]},
 {band:"Proef",kleur:"#d9a62e",titel:"De geheime code",kort:"kraak en maak geheimschrift",doel:"Je leest, kraakt en maakt een geheim bericht.",stappen:[
  "Doe de drie opdrachten met het codewiel hierboven.",
- "Maak een geheim bericht voor iemand thuis. Plak het in <b>LibreOffice Writer</b> en druk het af, of schrijf het over op papier.",
+ ["Maak een geheim bericht voor iemand thuis. Plak het in <b>LibreOffice Writer</b> en druk het af, of schrijf het over op papier.",
+  "Maak een geheim bericht voor iemand thuis. Plak het in <b>Word</b> en druk het af, of schrijf het over op papier."],
  "Geef de sleutel apart, dus niet op hetzelfde papier. Waarom is dat slim?",
  "Laat de ander het bericht ontcijferen met het wiel. Lukt het zonder jouw hulp?",
  "Open een website en kijk naar het slotje bij het adres. Dat betekent dat jullie berichten onderweg in geheimschrift gaan. Let op: ook een valse website kan een slotje hebben."]},
@@ -242,16 +249,20 @@ var M=[
  "Schrijf drie dingen op die je nooit aan een chatbot vertelt. Denk aan je adres, wachtwoorden en geheimen van anderen.",
  "Bespreek thuis wanneer AI mag helpen met schoolwerk en wanneer je het zelf doet. Vraag ook wat je school ervan vindt."]},
 {band:"Proef",kleur:"#d9a62e",titel:"De schatkist",kort:"laat je laptop rekenen",doel:"Je maakt een lijst die zelf rekent en een grafiek tekent.",stappen:[
- "Open <b>LibreOffice Calc</b>. Typ in vak A1 <b>Schat</b> en in vak B1 <b>Goudstukken</b>.",
+ ["Open <b>LibreOffice Calc</b>. Typ in vak A1 <b>Schat</b> en in vak B1 <b>Goudstukken</b>.",
+  "Open <b>Excel</b> en kies een <b>lege werkmap</b>. Typ in vak A1 <b>Schat</b> en in vak B1 <b>Goudstukken</b>."],
  "Verzin vijf schatten. Zet ze onder elkaar in A2 tot en met A6. Typ in kolom B hoeveel goudstukken ze waard zijn.",
- "Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Calc telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM.",
+ ["Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Calc telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM.",
+  "Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Excel telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM."],
  "Verander \u00e9\u00e9n getal en kijk naar B7. Daarom gebruik je een formule en typ je het antwoord niet zelf.",
- "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke schat is het hoogst?",
+ ["Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke schat is het hoogst?",
+  "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Aanbevolen grafieken</b> en dan <b>OK</b>. Staat dat er niet? Druk op <kbd>Alt</kbd> + <kbd>F1</kbd>. Welke schat is het hoogst?"],
  "Bewaar hem als <b>schatkist</b> in je map Dojo.",
  "Maak nu een lijst die je echt kunt gebruiken. Sparen voor iets? Scores van een game? Jij kiest."]},
 /* --- banden 5 en 6 van de reeks, zie BAND in 02-voortgang.js --- */
 {band:"Blauw",kleur:"#3f86d6",titel:"De verdwijntruc",doel:"Je past oud werk aan zonder het kwijt te raken, en haalt terug wat weg lijkt.",stappen:[
- "Je ninja heeft iets nieuws geleerd. Open in je map Dojo je verslag <b>dossier</b>. Klik op <b>Bestand</b> en dan <b>Opslaan als</b>, en noem het <b>dossier2</b>. Het oude dossier blijft zo veilig.",
+ ["Je ninja heeft iets nieuws geleerd. Open in je map Dojo je verslag <b>dossier</b>. Klik op <b>Bestand</b> en dan <b>Opslaan als</b>, en noem het <b>dossier2</b>. Het oude dossier blijft zo veilig.",
+  "Je ninja heeft iets nieuws geleerd. Open in je map Dojo je verslag <b>dossier</b>. Klik op <b>Bestand</b> en dan <b>Opslaan als</b> of <b>Een kopie opslaan</b>, en noem het <b>dossier2</b>. Kijk of bovenaan nu dossier2 staat. Het oude dossier blijft zo veilig."],
  "Schrijf \u00e9\u00e9n nieuwe zin over je ninja en haal er \u00e9\u00e9n weg. Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Je hebt dossier2 nu <b>overschreven</b>: de vorige versie is vervangen.",
  "Open <b>dossier</b> en <b>dossier2</b> allebei. Wat is er anders? Sluit ze daarna weer.",
  "Nu de truc. Klik in je map Dojo \u00e9\u00e9n keer op <b>dossier2</b> en druk op <kbd>Delete</kbd>. Weg! Open de <b>Prullenbak</b> op je bureaublad, klik met de <b>rechter</b>muisknop op dossier2 en kies <b>Terugzetten</b>. Soms heet dat <b>Herstellen</b>.",
@@ -265,7 +276,7 @@ var M=[
  "Druk op <kbd>Windows</kbd> + <kbd>E</kbd> en klik links op <b>Deze pc</b>. Hoeveel GB heb je nog vrij? Leg aan iemand uit wat het verschil is tussen een byte en een token."]}
 ];
 /* staat het spel op een website, dan verhuis je geen bestand maar maak je een bladwijzer */
-if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open Vivaldi opnieuw en klik op je bladwijzer. Je bent terug!"}
+if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open je browser opnieuw en klik op je bladwijzer. Je bent terug!"}
 var Z=[
 {v:"Je wilt weten hoe hard een kat kan rennen. Wat typ je?",o:[["kat","Dan krijg je alles over katten. Voeg toe wat je precies wilt weten."],["hoe snel rent een kat",""],["ik moet voor school iets weten over een kat help","Te veel woorden die er niet toe doen. Houd alleen de belangrijke over."]],g:1,w:"Kort, en precies wat je wilt weten."},
 {v:"Dit zijn de resultaten. Waar klik je als eerste op?",o:[["Advertentie: het snelste kattenspeelgoed, nu goedkoop!","Dit is reclame. Iemand betaalt om bovenaan te staan."],["10 katten die SNELLER zijn dan een auto! Nummer 4 is gek!","Dit wil vooral dat jij klikt. Hoofdletters en uitroeptekens zijn geen bewijs."],["Forum: mijn kat Snorrie is de snelste van het dorp","Leuk, maar dit is wat \u00e9\u00e9n persoon vindt."],["Dierenencyclopedie: de huiskat, lichaam en snelheid",""]],g:3,w:"Deze site gaat over jouw vraag en wil uitleggen, niet verkopen."},
@@ -310,7 +321,7 @@ function volgende(){if(!heb(4)&&(st.v[4]||[]).some(Boolean))return 4;var l=BAND.
 function verder2(){var i=volgende();return i===null?4:i}
 function bandKleur(){return st.klaar>4?M[4].kleur:heb(15)?M[15].kleur:heb(14)?M[14].kleur:st.klaar?M[st.klaar-1].kleur:"#9a8f86"}
 function heb(i){return i>9?mp(i).ok:i===5?!!st.bk:i===6?!!st.bk2:i===7?!!st.bk3:i===8?!!st.bk4:i===9?!!st.bk5:i<st.klaar}
-function netjes(o){if(!geldig(o))return null;var u={naam:String(o.naam||"").slice(0,16),klaar:Math.max(0,Math.min(5,o.klaar|0)),open:0,v:[0,1,2,3,4].map(function(i){return (Array.isArray(o.v[i])?o.v[i]:[]).map(Boolean)}),rij:Array.isArray(o.rij)?o.rij.filter(function(x){return x>=0&&x<6&&x%1===0}):null,b:(Array.isArray(o.b)?o.b:[]).map(Boolean),bk:!!o.bk,b2:(Array.isArray(o.b2)?o.b2:[]).map(Boolean),bk2:!!o.bk2,b3:(Array.isArray(o.b3)?o.b3:[]).map(Boolean),bk3:!!o.bk3,a:o.a?avNet(o.a):null,m:mpNet(o.m),b4:(Array.isArray(o.b4)?o.b4:[]).map(Boolean),bk4:!!o.bk4,b5:(Array.isArray(o.b5)?o.b5:[]).map(Boolean),bk5:!!o.bk5,k:Math.max(0,Math.min(6,o.k|0)),z:Math.max(0,Math.min(4,o.z|0))};
+function netjes(o){if(!geldig(o))return null;var u={w:o.w==="w"||o.w==="l"?o.w:null,naam:String(o.naam||"").slice(0,16),klaar:Math.max(0,Math.min(5,o.klaar|0)),open:0,v:[0,1,2,3,4].map(function(i){return (Array.isArray(o.v[i])?o.v[i]:[]).map(Boolean)}),rij:Array.isArray(o.rij)?o.rij.filter(function(x){return x>=0&&x<6&&x%1===0}):null,b:(Array.isArray(o.b)?o.b:[]).map(Boolean),bk:!!o.bk,b2:(Array.isArray(o.b2)?o.b2:[]).map(Boolean),bk2:!!o.bk2,b3:(Array.isArray(o.b3)?o.b3:[]).map(Boolean),bk3:!!o.bk3,a:o.a?avNet(o.a):null,m:mpNet(o.m),b4:(Array.isArray(o.b4)?o.b4:[]).map(Boolean),bk4:!!o.bk4,b5:(Array.isArray(o.b5)?o.b5:[]).map(Boolean),bk5:!!o.bk5,k:Math.max(0,Math.min(6,o.k|0)),z:Math.max(0,Math.min(4,o.z|0))};
  u.open=Math.min(4,u.klaar);if(o.g){var f={};Object.keys(o.g.fout||{}).forEach(function(k){if(/^[a-z]$/.test(k))f[k]=Math.min(4,+o.g.fout[k]||0)});u.g={won:Math.max(0,Math.min(5,o.g.won|0)),fout:f,tempo:[0,1,2,3,4].map(function(i){return Math.max(.5,Math.min(2.6,+((o.g.tempo||[])[i])||1))}),stil:!!o.g.stil}}return u}
 function $(i){return document.getElementById(i)}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -336,6 +347,10 @@ function spel(){
  if(!st.rij.length)return '<div class="msg"><b>Alle zes ontmaskerd!</b></div>';
  var m=B[st.rij[0]];
  return '<div class="msg"><div class="from">Van: '+esc(m.van)+'</div><p>'+esc(m.t)+'</p><div class="foot"><button type="button" class="btn alt" data-k="0">Te vertrouwen</button><button type="button" class="btn" data-k="1">Vals</button><span>Nog '+st.rij.length+'</span></div></div>'}
+/* Word of LibreOffice: st.w is "w", "l" of leeg (dan LibreOffice) */
+function stapTekst(s){return typeof s==="string"?s:s[st.w==="w"?1:0]}
+function kiezer(m){if(!m.stappen.some(Array.isArray))return "";
+ return '<div class="kiezer" role="group" aria-label="Welk programma heb jij?"><b>Welk programma heb jij?</b><button type="button" data-w="w" aria-pressed="'+(st.w==="w")+'">Word</button><button type="button" data-w="l" aria-pressed="'+(st.w==="l")+'">LibreOffice</button>'+(st.w?"":'<span>Weet je het niet? Druk op de <kbd>Windows</kbd>-toets en typ <b>Word</b>. Staat het er niet? Typ dan <b>LibreOffice</b>.</span>')+'</div>'}
 function card(){
  var i=st.open,m=M[i],v=vk(i),af=heb(i),h;
  if(gevierd){
@@ -343,9 +358,9 @@ function card(){
   if(i>9&&!isBand(i))h=proefKlaar(n);else if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte ninja\u2019s spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime rol is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe band verdiend? Bewaar dan weer een nieuwe rol. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de vestingdraak hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de Nachtwacht. Glipt er een schim langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per nacht.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de nachtuil waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de dojokat heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de Nachtwacht.</p>';else
   h='<h2 tabindex="-1" id="kop">'+n+', je hebt de '+(laatste?"zwarte":{0:"witte",1:"gele",2:"oranje",3:"groene",14:"blauwe",15:"bruine"}[i])+' band!</h2><p class="goal">'+(laatste?(volgende()===null?"Alle zeven de missies zijn klaar. ":"")+"Vanaf nu ben jij de sensei.":i===14?"Overschrijven, weggooien, terughalen: jij kunt het. Ook een AI die je laptop bedient kan iets weggooien of overschrijven. Jij weet nu hoe je dat controleert en herstelt.":"Laat iemand zien wat je gemaakt of geleerd hebt.")+'</p>'+(volgende()===null?"":'<button type="button" class="btn" id="volg">Naar de volgende missie</button>');
  }else{
-  h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+'<ol class="steps">'+m.stappen.map(function(s,j){
+  h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+kiezer(m)+'<ol class="steps">'+m.stappen.map(function(s,j){
    var auto=(m.spel||i===6||i===7||i===9||i===11||i===12||i===15)&&j===0;
-   return '<li><label><input type="checkbox" data-j="'+j+'"'+(v[j]||af?" checked":"")+(auto||af?" disabled":"")+'><span>'+s+'</span></label>'+(auto&&!af?(i>6?"":i===6?speur():spel()):"")+'</li>'}).join("")+'</ol>';
+   return '<li><label><input type="checkbox" data-j="'+j+'"'+(v[j]||af?" checked":"")+(auto||af?" disabled":"")+'><span>'+stapTekst(s)+'</span></label>'+(auto&&!af?(i>6?"":i===6?speur():spel()):"")+'</li>'}).join("")+'</ol>';
   h+='<div class="foot">'+(af?(i===5?"<b>De kat is al van jou.</b>":i===6?"<b>De uil is al van jou.</b>":i===7?"<b>De draak is al van jou.</b>":i===8?"<b>De rol is al van jou.</b>":i===9?"<b>De spiekbrief is al van jou.</b>":i>9&&!isBand(i)?"<b>Deze proef heb je gehaald.</b>":"<b>Deze band heb je al.</b>"):'<button type="button" class="btn" id="klaar"'+(tel(i)<m.stappen.length?" disabled":"")+'>'+(i===5?"Poster klaar!":i===6?"Spoor gevonden!":i===7?"Vesting veilig!":i===8?"Rol veilig!":i===9?"Geef mij die spiekbrief!":i>9&&!isBand(i)?"Proef afronden":"Band verdienen")+'</button><span>'+(tel(i)<m.stappen.length?"Vink eerst alle stappen af.":"Alles raak!")+'</span>')+'</div>';
  }
  $("card").innerHTML=h;if(i===5&&!gevierd)velStart();if(i===7&&!gevierd)vPan();if(i===9&&!gevierd)kPan();if(i>9&&!gevierd)pPan()}
@@ -357,6 +372,7 @@ $("card").addEventListener("change",function(e){var j=e.target.dataset.j;if(j===
  var n=tel(st.open)<M[st.open].stappen.length,k=$("klaar");k.disabled=n;k.nextSibling.textContent=n?"Vink eerst alle stappen af.":"Alles raak!"});
 $("card").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  if(b.dataset.k!==undefined){var i=st.rij.shift(),goed=B[i].vals===(b.dataset.k==="1");if(!goed)st.rij.push(i);if(!st.rij.length)st.v[2][0]=true;fb={i:i,goed:goed};if(goed)gooi();alles("verder")}
+ else if(b.dataset.w){st.w=b.dataset.w;alles();document.querySelector('[data-w="'+st.w+'"]').focus({preventScroll:true})}
  else if(b.id==="verder"){fb=null;alles();var q=document.querySelector("[data-k]");if(q)q.focus({preventScroll:true})}
  else if(b.dataset.z!==undefined){zk=+b.dataset.z;alles(zk===Z[st.z|0].g?"zv":null);if(zk!==Z[st.z|0].g){var zb=document.querySelector('[data-z="'+zk+'"]');if(zb)zb.focus({preventScroll:true})}else gooi()}
  else if(b.id==="zv"){st.z=(st.z|0)+1;zk=null;if(st.z>=Z.length)vk(6)[0]=true;alles();var zq=document.querySelector("[data-z]");if(zq)zq.focus({preventScroll:true})}
@@ -409,7 +425,7 @@ $("bewaar").addEventListener("click",function(){if(st.klaar&&!heb(8)){vk(8)[0]=t
 $("laad").addEventListener("click",function(){$("lbestand").click()});
 $("lbestand").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;f.text().then(function(t2){var o=null;try{o=netjes(JSON.parse(t2))}catch(e){}if(!o){melding("Dit is geen voortgang van de dojo. Kies het bestand ninja-voortgang.");return}
  /* samenvoegen: laden kan nooit iets afpakken wat je al had */
- var nu2=st,rol=nu2.klaar&&!heb(8)&&o.klaar;o.klaar=Math.max(o.klaar,nu2.klaar);o.naam=o.naam||nu2.naam;o.a=o.a||nu2.a;o.m=mpSamen(o.m,nu2.m);o.v=o.v.map(function(q,i){return [0,1,2,3,4,5,6].map(function(j){return !!(q[j]||nu2.v[i][j])})});["bk","bk2","bk3","bk4","bk5"].forEach(function(q){o[q]=!!(o[q]||nu2[q])});["b","b2","b3","b4","b5"].forEach(function(q){var a2=nu2[q]||[];if(a2.filter(Boolean).length>o[q].filter(Boolean).length)o[q]=a2});o.z=Math.max(o.z,nu2.z|0);o.k=Math.max(o.k,nu2.k|0);if(nu2.g){if(o.g)o.g.won=Math.max(o.g.won,nu2.g.won);else o.g=nu2.g}if(nu2.v[2][0]||(nu2.rij&&!nu2.rij.length))o.rij=[];
+ var nu2=st,rol=nu2.klaar&&!heb(8)&&o.klaar;o.klaar=Math.max(o.klaar,nu2.klaar);o.naam=o.naam||nu2.naam;o.a=o.a||nu2.a;o.w=nu2.w||o.w;o.m=mpSamen(o.m,nu2.m);o.v=o.v.map(function(q,i){return [0,1,2,3,4,5,6].map(function(j){return !!(q[j]||nu2.v[i][j])})});["bk","bk2","bk3","bk4","bk5"].forEach(function(q){o[q]=!!(o[q]||nu2[q])});["b","b2","b3","b4","b5"].forEach(function(q){var a2=nu2[q]||[];if(a2.filter(Boolean).length>o[q].filter(Boolean).length)o[q]=a2});o.z=Math.max(o.z,nu2.z|0);o.k=Math.max(o.k,nu2.k|0);if(nu2.g){if(o.g)o.g.won=Math.max(o.g.won,nu2.g.won);else o.g=nu2.g}if(nu2.v[2][0]||(nu2.rij&&!nu2.rij.length))o.rij=[];
  var bij8=nu2.open===8||(o.b4[0]&&!o.bk4);st=o;st.open=verder2();if(bij8&&!st.bk4){st.b4=[true,true,true,true,true,true];st.open=8}
  gevierd=false;fb=null;vlieg=[];$("naam").value=st.naam;alles();melding("Welkom terug"+(st.naam?", "+st.naam:"")+"! Alles staat er weer.")})});
 function melding(s2){$("meld").textContent=s2}

@@ -2,6 +2,7 @@
 "use strict";
 function BB(b){return '<span class="blok '+b[0]+'">'+b[1]+'</span>'+(b[2]?'<span class="bek '+b[0]+'">'+b[2].map(BB).join("")+'</span><span class="blok '+b[0]+' dicht"></span>':"")}
 function BL(){return '<span class="stapels">'+[].map.call(arguments,function(g){return '<span class="stapel">'+g.map(BB).join("")+'</span>'}).join("")+'</span>'}
+/* Een stap met twee teksten: [LibreOffice, Word]. De speler kiest zelf, zie kiezer() in 03-bord.js. */
 var M=[
 {band:"Wit",kleur:"#ffffff",titel:"De geheime schuilplaats",doel:"Je maakt een map, bewaart er iets in en vindt het terug.",stappen:[
  "Klik met de <b>rechter</b>muisknop op een leeg stuk bureaublad. Kies <b>Nieuw</b> en dan <b>Map</b>.",
@@ -12,8 +13,10 @@ var M=[
 {band:"Geel",kleur:"#ffce3a",titel:"Het ninjadossier",doel:"Je maakt een verslag met tekst en een tekening.",stappen:[
  "Teken in Paint je eigen ninja. Foutje? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het terug.",
  "Bewaar hem als <b>ninja</b> in je map Dojo.",
- "Open <b>LibreOffice Writer</b>. Typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is.",
- "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Kies je ninja.",
+ ["Open <b>LibreOffice Writer</b>. Typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is.",
+  "Open <b>Word</b>. Kies een <b>leeg document</b> en typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is."],
+ ["Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Kies je ninja.",
+  "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeeldingen</b>. Kies <b>Dit apparaat</b>. Kies je ninja."],
  "Bewaar het verslag als <b>dossier</b> in je map Dojo."]},
 {band:"Oranje",kleur:"#f07a1c",titel:"Ontmasker de vervalser",doel:"Je herkent berichten die je willen foppen.",spel:true,stappen:[
  "Bekijk de zes berichten hieronder. Zijn ze te vertrouwen of vals?",
@@ -38,14 +41,16 @@ var M=[
  "Teken je ninja in Krita, met dezelfde zeven stappen. Verzin zelf iets erbij: een zwaard, een litteken, een kat.",
  "Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd> en bewaar hem als <b>posterninja</b> in je map Dojo. Hierin kun je later verder tekenen.",
  "Kies nu <b>Bestand</b> en dan <b>Exporteren</b>. Kies <b>PNG</b> en weer je map Dojo. Dit is het plaatje dat andere programma's kunnen openen.",
- "Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
+ ["Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
+  "Open <b>PowerPoint</b> en kies een <b>lege presentatie</b>. Zet je PNG op de dia met <b>Invoegen</b>, <b>Afbeeldingen</b> en <b>Dit apparaat</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij."],
  "Bewaar hem als <b>poster</b> in je map Dojo. Loop drie grote stappen achteruit. Kun je alles nog lezen?"]},
 {band:"Bonus",kleur:"#d9a62e",titel:"Het spoor zoeken",doel:"Je vindt een antwoord op internet en controleert of het klopt.",stappen:[
  "Volg eerst het spoor hieronder. Vier vragen.",
- "Bedenk iets wat je altijd al wilde weten. Typ drie of vier zoekwoorden bovenin Vivaldi en druk op <kbd>Enter</kbd>.",
+ "Bedenk iets wat je altijd al wilde weten. Typ drie of vier zoekwoorden bovenin je browser en druk op <kbd>Enter</kbd>.",
  "Bekijk eerst de hele lijst voordat je klikt. Sla advertenties over. Van wie is de website?",
  "Zoek hetzelfde antwoord op <b>twee</b> websites. Zeggen ze hetzelfde? Zo niet, zoek er een derde bij.",
- "Schrijf je antwoord op in <b>LibreOffice Writer</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo."]},
+ ["Schrijf je antwoord op in <b>LibreOffice Writer</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo.",
+  "Schrijf je antwoord op in <b>Word</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo."]]},
 {band:"Bonus",kleur:"#d9a62e",titel:"De vesting",doel:"Je verdedigt je accounts. Eerst in het spel, daarna in het echt.",stappen:[
  "Sla de drie aanvallen hierboven af en leg de eed af.",
  "Nu in het echt. Schrijf op papier voor welke drie accounts jij een sleutel hebt. Bijvoorbeeld je mail, je game en school. Schrijf er <b>geen</b> wachtwoorden bij.",
@@ -77,7 +82,8 @@ var M=[
  "Typ bovenin de naam <b>sterrenjacht</b>. Klik op <b>Bestand</b>, <b>Opslaan op je computer</b> en zet hem in je map Dojo. Laat iemand jouw score verbreken."]},
 {band:"Proef",kleur:"#d9a62e",titel:"De geheime code",kort:"kraak en maak geheimschrift",doel:"Je leest, kraakt en maakt een geheim bericht.",stappen:[
  "Doe de drie opdrachten met het codewiel hierboven.",
- "Maak een geheim bericht voor iemand thuis. Plak het in <b>LibreOffice Writer</b> en druk het af, of schrijf het over op papier.",
+ ["Maak een geheim bericht voor iemand thuis. Plak het in <b>LibreOffice Writer</b> en druk het af, of schrijf het over op papier.",
+  "Maak een geheim bericht voor iemand thuis. Plak het in <b>Word</b> en druk het af, of schrijf het over op papier."],
  "Geef de sleutel apart, dus niet op hetzelfde papier. Waarom is dat slim?",
  "Laat de ander het bericht ontcijferen met het wiel. Lukt het zonder jouw hulp?",
  "Open een website en kijk naar het slotje bij het adres. Dat betekent dat jullie berichten onderweg in geheimschrift gaan. Let op: ook een valse website kan een slotje hebben."]},
@@ -88,16 +94,20 @@ var M=[
  "Schrijf drie dingen op die je nooit aan een chatbot vertelt. Denk aan je adres, wachtwoorden en geheimen van anderen.",
  "Bespreek thuis wanneer AI mag helpen met schoolwerk en wanneer je het zelf doet. Vraag ook wat je school ervan vindt."]},
 {band:"Proef",kleur:"#d9a62e",titel:"De schatkist",kort:"laat je laptop rekenen",doel:"Je maakt een lijst die zelf rekent en een grafiek tekent.",stappen:[
- "Open <b>LibreOffice Calc</b>. Typ in vak A1 <b>Schat</b> en in vak B1 <b>Goudstukken</b>.",
+ ["Open <b>LibreOffice Calc</b>. Typ in vak A1 <b>Schat</b> en in vak B1 <b>Goudstukken</b>.",
+  "Open <b>Excel</b> en kies een <b>lege werkmap</b>. Typ in vak A1 <b>Schat</b> en in vak B1 <b>Goudstukken</b>."],
  "Verzin vijf schatten. Zet ze onder elkaar in A2 tot en met A6. Typ in kolom B hoeveel goudstukken ze waard zijn.",
- "Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Calc telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM.",
+ ["Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Calc telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM.",
+  "Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Excel telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM."],
  "Verander \u00e9\u00e9n getal en kijk naar B7. Daarom gebruik je een formule en typ je het antwoord niet zelf.",
- "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke schat is het hoogst?",
+ ["Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke schat is het hoogst?",
+  "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Aanbevolen grafieken</b> en dan <b>OK</b>. Staat dat er niet? Druk op <kbd>Alt</kbd> + <kbd>F1</kbd>. Welke schat is het hoogst?"],
  "Bewaar hem als <b>schatkist</b> in je map Dojo.",
  "Maak nu een lijst die je echt kunt gebruiken. Sparen voor iets? Scores van een game? Jij kiest."]},
 /* --- banden 5 en 6 van de reeks, zie BAND in 02-voortgang.js --- */
 {band:"Blauw",kleur:"#3f86d6",titel:"De verdwijntruc",doel:"Je past oud werk aan zonder het kwijt te raken, en haalt terug wat weg lijkt.",stappen:[
- "Je ninja heeft iets nieuws geleerd. Open in je map Dojo je verslag <b>dossier</b>. Klik op <b>Bestand</b> en dan <b>Opslaan als</b>, en noem het <b>dossier2</b>. Het oude dossier blijft zo veilig.",
+ ["Je ninja heeft iets nieuws geleerd. Open in je map Dojo je verslag <b>dossier</b>. Klik op <b>Bestand</b> en dan <b>Opslaan als</b>, en noem het <b>dossier2</b>. Het oude dossier blijft zo veilig.",
+  "Je ninja heeft iets nieuws geleerd. Open in je map Dojo je verslag <b>dossier</b>. Klik op <b>Bestand</b> en dan <b>Opslaan als</b> of <b>Een kopie opslaan</b>, en noem het <b>dossier2</b>. Kijk of bovenaan nu dossier2 staat. Het oude dossier blijft zo veilig."],
  "Schrijf \u00e9\u00e9n nieuwe zin over je ninja en haal er \u00e9\u00e9n weg. Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Je hebt dossier2 nu <b>overschreven</b>: de vorige versie is vervangen.",
  "Open <b>dossier</b> en <b>dossier2</b> allebei. Wat is er anders? Sluit ze daarna weer.",
  "Nu de truc. Klik in je map Dojo \u00e9\u00e9n keer op <b>dossier2</b> en druk op <kbd>Delete</kbd>. Weg! Open de <b>Prullenbak</b> op je bureaublad, klik met de <b>rechter</b>muisknop op dossier2 en kies <b>Terugzetten</b>. Soms heet dat <b>Herstellen</b>.",
@@ -111,7 +121,7 @@ var M=[
  "Druk op <kbd>Windows</kbd> + <kbd>E</kbd> en klik links op <b>Deze pc</b>. Hoeveel GB heb je nog vrij? Leg aan iemand uit wat het verschil is tussen een byte en een token."]}
 ];
 /* staat het spel op een website, dan verhuis je geen bestand maar maak je een bladwijzer */
-if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open Vivaldi opnieuw en klik op je bladwijzer. Je bent terug!"}
+if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open je browser opnieuw en klik op je bladwijzer. Je bent terug!"}
 var Z=[
 {v:"Je wilt weten hoe hard een kat kan rennen. Wat typ je?",o:[["kat","Dan krijg je alles over katten. Voeg toe wat je precies wilt weten."],["hoe snel rent een kat",""],["ik moet voor school iets weten over een kat help","Te veel woorden die er niet toe doen. Houd alleen de belangrijke over."]],g:1,w:"Kort, en precies wat je wilt weten."},
 {v:"Dit zijn de resultaten. Waar klik je als eerste op?",o:[["Advertentie: het snelste kattenspeelgoed, nu goedkoop!","Dit is reclame. Iemand betaalt om bovenaan te staan."],["10 katten die SNELLER zijn dan een auto! Nummer 4 is gek!","Dit wil vooral dat jij klikt. Hoofdletters en uitroeptekens zijn geen bewijs."],["Forum: mijn kat Snorrie is de snelste van het dorp","Leuk, maar dit is wat \u00e9\u00e9n persoon vindt."],["Dierenencyclopedie: de huiskat, lichaam en snelheid",""]],g:3,w:"Deze site gaat over jouw vraag en wil uitleggen, niet verkopen."},

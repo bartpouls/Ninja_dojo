@@ -15,6 +15,7 @@ Spelers hebben al voortgang staan in hun browser en in `ninja-voortgang.json`.
 
 - `st.klaar` is het aantal banden, `st.v[0..4]` de vinkjes. Bonusmissies 5 tot en met 9 hebben eigen velden (`b`, `bk` en verder). Missies vanaf 10 staan in `st.m[nummer]`.
 - De volgorde van de banden staat in `BAND` in `02-voortgang.js`. Blauw en bruin (missies 14 en 15) kwamen later en staan in `st.m`. `st.klaar` telt dus alleen wit, geel, oranje, groen en zwart. Wie zwart al had, houdt zwart.
+- `st.w` is de keuze tussen Word (`w`) en LibreOffice (`l`). Zit er verschil in knoppen, schrijf een stap dan als `[LibreOffice-tekst, Word-tekst]`. Noem nooit één vaste browser.
 - Een vinkje hoort bij het volgnummer van een stap. Voeg nieuwe stappen dus achteraan toe en verander het aantal of de volgorde van bestaande stappen niet.
 - Een nieuw veld moet ook in `netjes()` (controleert geladen bestanden) en in het samenvoegen in `05-bewaren-en-laden.js`. Laden mag nooit iets afpakken.
 - Verander `KEY` niet.
