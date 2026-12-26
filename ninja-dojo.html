@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninja-dojo: vijf missies</title>
+<!-- Lettertype Press Start 2P: Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P"., SIL Open Font License 1.1 -->
+<style>
+@font-face{font-family:Pixel;src:url(data:font/woff2;base64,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) format("woff2");font-weight:400}
+:root{--ink:#231a33;--paper:#f3e6cb;--card:#fffaf0;--line:#231a33;--red:#b3341f;--muted:#65566f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Verdana,"DejaVu Sans",sans-serif}
+h1,h2,button,.belt,.pix{font-family:Pixel,Verdana,sans-serif}
+#scene{display:block;width:100%;height:clamp(170px,30vh,300px);object-fit:cover;object-position:50% 100%;image-rendering:pixelated;background:#3a2150}
+main{max-width:920px;margin:0 auto;padding:20px 20px 28px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+h1,h2,button,.belt{font-weight:400}
+h1{font-size:23px;line-height:1.4;margin:0}
+.name{display:flex;align-items:center;gap:10px;font-size:16px}
+.name input{font:inherit;width:190px;padding:8px 10px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.belts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0;padding:0;list-style:none}
+.belt{width:100%;min-height:78px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;padding:8px 4px;cursor:pointer}
+.belt svg{display:block;margin:0 auto 4px;width:64px;height:28px;shape-rendering:crispEdges}
+.belt small{display:block;margin-top:5px;font:14px Verdana,"DejaVu Sans",sans-serif;color:var(--muted)}
+.bonussen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-8px 0 20px}.bonus{min-height:0;padding:14px 10px;font-size:12px;line-height:1.5}.bonus b{font-weight:400}
+.vest{margin:0 0 20px}.vest canvas{display:block;width:100%;border:3px solid var(--line);margin-bottom:14px;image-rendering:pixelated}#vpan{min-height:150px}.vest p{margin:0 0 12px}.vest .btn{font-size:12px;padding:12px 14px}.vest .foot{gap:10px}.vest .tip{font-size:16px;color:var(--muted);margin:12px 0 0}.btn.klein{font-size:11px;padding:7px 10px;border-width:2px}#kast{margin:18px 0}#kast[hidden]{display:none}.kast{display:grid;grid-template-columns:200px 1fr;gap:24px}#spiegel{display:block;width:200px;border:3px solid var(--line);image-rendering:pixelated;margin-bottom:10px}#kast .btn{margin-right:8px}
+fieldset{border:0;padding:0;margin:0 0 10px}legend{font:400 13px Pixel,Verdana,sans-serif;padding:0;margin-bottom:6px}.opt{display:flex;flex-wrap:wrap;gap:6px}.opt button{width:74px;padding:2px 0 4px;border:3px solid transparent;background:#efe2c6;color:var(--ink);cursor:pointer;font:13px/1.25 Verdana,"DejaVu Sans",sans-serif}.opt button:hover:not(:disabled){background:#ffe9b8}.opt [aria-pressed=true]{border-color:var(--line);background:#ffd98a}.opt button:disabled{background:none;border:2px dashed #b9ab92;color:var(--muted);cursor:not-allowed}.opt canvas{display:block;margin:0 auto;width:60px;height:60px;image-rendering:pixelated}.opt small{display:block;font-size:12px}.tip2{font-size:16px;color:var(--muted);margin:8px 0 0}
+.bonus:last-child:nth-child(odd){grid-column:1/-1}.vakken{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}.vakken textarea{font:inherit;width:100%;padding:12px;border:3px solid var(--line);background:#fff;color:var(--ink);resize:none}.stapels{display:flex;flex-wrap:wrap;gap:12px 22px;margin:12px 0 4px}.stapel{display:flex;flex-direction:column;align-items:flex-start}.blok{color:#15111d;font:700 15px/1.4 Verdana,"DejaVu Sans",sans-serif;padding:8px 14px;border:2px solid rgba(20,15,34,.45);margin-top:-2px}.blok.g{background:#ffc933;padding-top:12px}.blok.b{background:#7db4ff}.blok.p{background:#c3a1ff}.blok.o{background:#ffb347}.blok u{text-decoration:none;background:#fff;padding:1px 9px;border-radius:12px}.blok em{font-style:normal;background:#8fd6f5;padding:4px 12px;display:inline-block}.vlag{display:inline-block;width:16px;height:12px;background:#2f9e44;border-left:3px solid #15111d;vertical-align:-1px}.bij{display:block;margin-top:8px}
+#kz{min-height:28px}#foto{max-width:100%;max-height:260px;border:3px solid var(--line)}#foto[hidden]{display:none}.meter{border:3px solid var(--line);background:#fff;height:34px}.meter span{display:block;height:100%;background:#1d6b62}
+#spiekbrief{position:fixed;inset:0;z-index:8;background:rgba(20,15,34,.8);overflow:auto;padding:24px}#spiekbrief[hidden]{display:none}.blad{max-width:820px;margin:0 auto;background:var(--card);border:3px solid var(--line);padding:22px 28px}
+.spkop{display:flex;gap:22px;align-items:center;border-bottom:3px solid var(--line);padding-bottom:12px;margin-bottom:14px}.spkop canvas{width:110px;height:110px;background:#f49a4c;image-rendering:pixelated;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.spkop p{margin:0}
+#splijst{columns:2;column-gap:34px}#splijst section{break-inside:avoid;margin:0 0 16px}#splijst h3{margin:0 0 6px;color:var(--red)}dl{margin:0}dl div{border-top:2px solid #e2d2b3;padding:7px 0;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;font-size:16px}dd{margin:0}
+.spvoet{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-top:6px}.spiekt{overflow:hidden}
+@media print{@page{size:A4;margin:12mm}body.spiekt{overflow:visible;background:#fff}.spiekt>*:not(#spiekbrief){display:none!important}#spiekbrief{position:static;background:none;padding:0;overflow:visible}.blad{max-width:none;border:0;padding:0}.knoppen{visibility:hidden}}
+.btn.sleutel{background:var(--card);color:var(--ink);border-bottom:10px solid var(--s)}
+.nb{border-left:6px solid #d9a62e;padding-left:12px;font-size:16px}#rond{background:#231a33;color:#f3e6cb;padding:10px 20px;text-align:center;font-size:16px}#rond[hidden]{display:none}#rond a{color:#ffce3a}
+.keuze{display:grid;gap:8px;margin:0 0 12px}.keuze button{font:inherit;text-align:left;padding:10px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.keuze button:hover:not(:disabled){background:#ffe9b8}.keuze .goed{background:#cfe8d2!important}.keuze .fout{background:#f6d3c8}.keuze button:disabled{cursor:default}
+details{margin:18px 0 0;border:3px solid var(--line);background:var(--card);padding:12px 18px}summary{cursor:pointer;font-weight:700}details ol{margin:12px 0 2px;padding-left:24px}details li{margin:0 0 8px}.belts{margin-bottom:18px!important}
+.acties{display:flex;flex-wrap:wrap;gap:4px 20px}#meld{margin:14px 0 0;font-weight:700}#meld:empty{display:none}
+.vel{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:22px;margin:0 0 20px}.vel canvas{width:100%;aspect-ratio:1;border:3px solid var(--line);cursor:crosshair;touch-action:none}
+h3{font:400 15px/1.5 Pixel,Verdana,sans-serif;margin:0 0 8px}.vel p{margin:0 0 12px}.vel .tip{font-size:16px;color:var(--muted)}.vel .btn{font-size:12px;padding:11px 13px}.vel .foot{gap:10px}
+.belt[aria-current=true]{background:#ffd98a}
+.belt:disabled{cursor:not-allowed;background:transparent;border-style:dashed}
+.belt:disabled svg{opacity:.35}
+.card{background:var(--card);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:22px 26px 26px}
+h2{font-size:20px;line-height:1.5;margin:0 0 6px}
+.goal{margin:0 0 14px}
+ol.steps{list-style:none;margin:0;padding:0}
+.steps>li{border-top:2px solid #e2d2b3;padding:11px 0}
+.steps label{display:grid;grid-template-columns:32px 1fr;gap:14px;cursor:pointer}
+.steps input{appearance:none;width:28px;height:28px;margin:0;border:3px solid var(--line);background:#fff;cursor:pointer}
+.steps input:checked{background:linear-gradient(45deg,transparent 0 0),conic-gradient(var(--red) 0 0) center/14px 14px no-repeat,#fff}
+.steps input:disabled{cursor:default;opacity:.75}
+.steps input:checked+span{color:var(--muted)}
+kbd{font:700 15px Verdana,"DejaVu Sans",sans-serif;border:2px solid var(--line);border-bottom-width:4px;background:#fff;padding:0 6px;white-space:nowrap}
+.btn{font-size:14px;line-height:1.4;padding:14px 18px;border:3px solid var(--line);background:var(--red);color:#fff;cursor:pointer}
+.btn:disabled{background:#d9cbb0;color:var(--muted);cursor:not-allowed}
+.btn.alt:not(:disabled){background:#1d6b62}
+.foot{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px}
+:focus-visible{outline:4px solid #1d6b62;outline-offset:3px}
+a{color:#8c2614}
+.msg{border:3px solid var(--line);background:#fff;padding:14px 16px;margin:12px 0 12px 46px}
+.msg .from{font-size:15px;color:var(--muted);border-bottom:2px solid #e2d2b3;padding-bottom:6px;margin-bottom:8px;overflow-wrap:anywhere}
+.msg p{margin:0 0 12px}
+.msg .foot{margin:0}
+.msg .btn{font-size:12px;padding:11px 14px}
+.rule{margin:22px 0 0;border-left:10px solid var(--red);padding:4px 0 4px 14px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;font-size:14px;color:var(--muted)}
+footer button{font:14px Verdana,"DejaVu Sans",sans-serif;background:none;border:0;padding:6px 0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.colofon{display:flex;align-items:center;gap:8px}
+.colofon svg{height:24px;width:12px}
+.wacht{margin-top:30px;background:#141a3f;color:#f4efcf;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:22px 26px 26px}
+.wacht p{margin:0 0 16px}
+.nachten{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.nacht{width:100%;height:100%;min-height:128px;font:14px/1.35 Verdana,"DejaVu Sans",sans-serif;color:#f4efcf;background:#232c63;border:3px solid #f4efcf;padding:10px 6px;cursor:pointer}
+.nacht:hover:not(:disabled){background:#33408a}
+.nacht:disabled{background:none;border:3px dashed #6b76b0;color:#b9c0e6;cursor:not-allowed}
+.nacht canvas{display:block;margin:0 auto 8px;width:48px;height:48px;image-rendering:pixelated}
+.nacht b{display:block}
+.nacht:focus-visible,#spel button:focus-visible{outline-color:#ffce3a}
+#spel{position:fixed;inset:0;z-index:9;background:#0a0c1c;color:#f4efcf;display:flex;flex-direction:column}
+#spel[hidden]{display:none}
+#balk{display:flex;align-items:center;gap:18px;padding:8px 16px;font-size:16px}
+#balk .t{font:15px Pixel,Verdana,sans-serif;margin-right:auto}
+#balk button{font:15px Verdana,"DejaVu Sans",sans-serif;color:#f4efcf;background:#232c63;border:2px solid #6b76b0;padding:6px 12px;cursor:pointer}
+#veld{position:relative;flex:1;min-height:0}
+#wereld{position:absolute;inset:0;width:100%;height:100%;outline:0}
+#bord{padding:10px 8px 6px;display:grid;gap:5px;justify-content:center}
+#bord div{display:flex;gap:5px;justify-content:center}
+#bord i{font:700 17px/34px Verdana,"DejaVu Sans",sans-serif;font-style:normal;text-align:center;width:44px;height:38px;background:#1c2145;color:#d8dcf5;border-bottom:5px solid var(--v,#555)}
+#bord i.breed{width:84px}#bord i.spatie{width:290px}
+#bord i.aan{background:#ffce3a;color:#15111d}
+#vinger{text-align:center;min-height:32px;font-size:16px;padding-bottom:6px}
+#paneel{position:fixed;inset:48px 0 0;z-index:2;display:grid;place-items:safe center;background:rgba(8,9,24,.55);padding:12px;overflow:auto}
+#paneel[hidden]{display:none}
+#paneel>div{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:6px 6px 0 #05060f;padding:22px 26px;max-width:600px}
+#paneel p{margin:0 0 14px}
+@media(max-width:640px){.nachten{grid-template-columns:1fr 1fr}#bord i{width:29px;font-size:14px}#bord i.breed{width:56px}#bord i.spatie{width:160px}}
+@media(max-height:560px){#bord i{height:28px;line-height:24px}#vinger{min-height:26px;padding:0}}
+@media(max-width:640px){body{font-size:17px}.belts{gap:5px}.belt{font-size:9px;min-height:70px}.belt svg{width:44px;height:20px}.belt small{font-size:11px}.card{padding:18px 16px 20px}.msg{margin-left:0}.vel,.bonussen,.kast,.vakken{grid-template-columns:1fr}#splijst{columns:1}.vest .btn{font-size:11px}h1{font-size:18px}h2{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="rond" hidden>Je kijkt rond: alles is open en er wordt niets bewaard. <a href="#">Zelf beginnen</a></div>
+<canvas id="scene" width="480" height="120" role="img" aria-label="Een pixel-ninja gooit werpsterren naar een doelwit"></canvas>
+<main>
+  <div class="top">
+    <h1>Vijf missies, vijf banden</h1>
+    <label class="name">Jouw ninjanaam <input id="naam" maxlength="16" autocomplete="off" placeholder="niet je echte"></label>
+    <button type="button" class="btn alt klein" id="kleed" aria-expanded="false" aria-controls="kast">Kleed je ninja aan</button>
+  </div>
+  <section class="card" id="kast" aria-label="Kleedkamer" hidden>
+    <div class="kast"><div><canvas id="spiegel" width="200" height="220" role="img" aria-label="Jouw ninja"></canvas><button type="button" class="btn alt klein" id="gooi">Verras me</button><button type="button" class="btn klein" id="dicht">Klaar</button></div><div id="rijen"></div></div>
+    <p class="tip2">De kleur van je band verdien je met missies. Grijze spullen krijg je ook door iets te halen: eronder staat wat.</p>
+  </section>
+  <ul class="belts" id="belts"></ul>
+  <div class="bonussen"><button type="button" class="belt bonus" id="bonus4"></button><button type="button" class="belt bonus" id="bonus5"></button><button type="button" class="belt bonus" id="bonus3"></button><button type="button" class="belt bonus" id="bonus"></button><button type="button" class="belt bonus" id="bonus2"></button></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <section class="wacht" aria-labelledby="wk">
+    <h2 id="wk">De Nachtwacht</h2>
+    <p>'s Nachts sluipen er schimmen naar de dojo. Jij houdt ze tegen met je toetsenbord. Elke band opent een nieuwe nacht.</p>
+    <ul class="nachten" id="nachten"></ul>
+  </section>
+  <p class="rule"><b>Dojo-regel:</b> zie je iets geks of engs op internet? Stop en haal er een volwassene bij. Jij hebt niets fout gedaan.</p>
+  <details><summary>Rookbom! Er gaat iets mis op mijn laptop</summary><ol>
+    <li><b>Stop.</b> Klik niet meteen verder. Lees wat er op het scherm staat.</li>
+    <li><b>Denk terug.</b> Wat deed je net? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het vaak terug.</li>
+    <li><b>Probeer &eacute;&eacute;n ding.</b> Sluit bijvoorbeeld het venster en open het opnieuw. Kijk of het werkt voordat je iets anders probeert.</li>
+    <li><b>Vraag hulp.</b> Maak een schermfoto met <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> en laat die zien. Vertel wat je al geprobeerd hebt. Zo doen echte ninja's dat.</li></ol></details>
+  <p id="meld" role="status"></p>
+  <footer>
+    <span class="acties"><button id="bewaar" type="button">Voortgang bewaren</button><button id="laad" type="button">Voortgang laden</button><button id="spiekknop" type="button" hidden>Spiekbrief</button><button id="reset" type="button">Opnieuw beginnen</button><input type="file" id="lbestand" accept=".json,application/json" hidden></span>
+    <span class="colofon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="133 33 134 270" width="134" height="270" role="img"><title>Capsule Pop logo, rust-stand</title><path d="M140,172 V100 A60,60 0 0 1 260,100 V172 Z" fill="#F28C28"></path><path d="M140,172 H260 V236 A60,60 0 0 1 140,236 Z" fill="#1F8A9E"></path><path d="M226,104 A30,30 0 0 0 212,76 L222,64 A42,42 0 0 1 242,104 V156 H226 Z" fill="#C2620E"></path><path d="M242,176 H258 V236 A58,58 0 0 1 230,286 L223,274 A44,44 0 0 0 242,236 Z" fill="#14606F"></path><circle cx="178" cy="198" r="5" fill="#8FD3DB"></circle><circle cx="200" cy="214" r="7" fill="#F6C343"></circle><circle cx="224" cy="196" r="4" fill="#FBF4E6"></circle><circle cx="186" cy="236" r="6" fill="#FBF4E6"></circle><circle cx="214" cy="248" r="5" fill="#8FD3DB"></circle><circle cx="174" cy="262" r="4" fill="#F6C343"></circle><circle cx="198" cy="272" r="6" fill="#8FD3DB"></circle><circle cx="228" cy="224" r="3.5" fill="#F6C343"></circle><path d="M172,86 A36,36 0 0 1 204,74" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><circle cx="215" cy="79" r="3" fill="#FFFFFF"></circle><path d="M260.0,175.0 L260.0,100.0 L260.0,98.5 L259.9,97.1 L259.8,95.6 L259.7,94.1 L259.5,92.7 L259.4,91.2 L259.1,89.7 L258.8,88.3 L258.5,86.9 L258.2,85.4 L257.8,84.0 L257.4,82.6 L257.0,81.2 L256.5,79.8 L256.0,78.4 L255.4,77.0 L254.9,75.7 L254.2,74.3 L253.6,73.0 L252.9,71.7 L252.2,70.4 L251.5,69.2 L250.7,67.9 L249.9,66.7 L249.1,65.5 L248.2,64.3 L247.3,63.1 L246.4,61.9 L245.4,60.8 L244.5,59.7 L243.5,58.6 L242.4,57.6 L241.4,56.5 L240.3,55.5 L239.2,54.6 L238.1,53.6 L236.9,52.7 L235.7,51.8 L234.5,50.9 L233.3,50.1 L232.1,49.3 L230.8,48.5 L229.6,47.8 L228.3,47.1 L227.0,46.4 L225.7,45.8 L224.3,45.1 L223.0,44.6 L221.6,44.0 L220.2,43.5 L218.8,43.0 L217.4,42.6 L216.0,42.2 L214.6,41.8 L213.1,41.5 L211.7,41.2 L210.3,40.9 L208.8,40.6 L207.3,40.5 L205.9,40.3 L204.4,40.2 L202.9,40.1 L201.5,40.0 L200.0,40.0 L198.5,40.0 L197.1,40.1 L195.6,40.2 L194.1,40.3 L192.7,40.5 L191.2,40.6 L189.7,40.9 L188.3,41.2 L186.9,41.5 L185.4,41.8 L184.0,42.2 L182.6,42.6 L181.2,43.0 L179.8,43.5 L178.4,44.0 L177.0,44.6 L175.7,45.1 L174.3,45.8 L173.0,46.4 L171.7,47.1 L170.4,47.8 L169.2,48.5 L167.9,49.3 L166.7,50.1 L165.5,50.9 L164.3,51.8 L163.1,52.7 L161.9,53.6 L160.8,54.6 L159.7,55.5 L158.6,56.5 L157.6,57.6 L156.5,58.6 L155.5,59.7 L154.6,60.8 L153.6,61.9 L152.7,63.1 L151.8,64.3 L150.9,65.5 L150.1,66.7 L149.3,67.9 L148.5,69.2 L147.8,70.4 L147.1,71.7 L146.4,73.0 L145.8,74.3 L145.1,75.7 L144.6,77.0 L144.0,78.4 L143.5,79.8 L143.0,81.2 L142.6,82.6 L142.2,84.0 L141.8,85.4 L141.5,86.9 L141.2,88.3 L140.9,89.7 L140.6,91.2 L140.5,92.7 L140.3,94.1 L140.2,95.6 L140.1,97.1 L140.0,98.5 L140.0,100.0 L140.0,236.0 L140.0,237.5 L140.1,238.9 L140.2,240.4 L140.3,241.9 L140.5,243.3 L140.6,244.8 L140.9,246.3 L141.2,247.7 L141.5,249.1 L141.8,250.6 L142.2,252.0 L142.6,253.4 L143.0,254.8 L143.5,256.2 L144.0,257.6 L144.6,259.0 L145.1,260.3 L145.8,261.7 L146.4,263.0 L147.1,264.3 L147.8,265.6 L148.5,266.8 L149.3,268.1 L150.1,269.3 L150.9,270.5 L151.8,271.7 L152.7,272.9 L153.6,274.1 L154.6,275.2 L155.5,276.3 L156.5,277.4 L157.6,278.4 L158.6,279.5 L159.0,279.8 L159.0,175.0 Z M159.1,98.0 L159.2,96.0 L159.4,94.0 L159.8,92.0 L160.2,90.0 L160.8,88.1 L161.4,86.2 L162.1,84.3 L162.9,82.5 L163.8,80.7 L164.8,78.9 L165.9,77.2 L167.1,75.6 L168.3,74.0 L169.6,72.5 L171.0,71.0 L172.5,69.6 L174.0,68.3 L175.6,67.1 L177.2,65.9 L178.9,64.8 L180.7,63.8 L182.5,62.9 L184.3,62.1 L186.2,61.4 L188.1,60.8 L190.0,60.2 L192.0,59.8 L194.0,59.4 L196.0,59.2 L198.0,59.1 L200.0,59.0 L202.0,59.1 L204.0,59.2 L206.0,59.4 L208.0,59.8 L210.0,60.2 L211.9,60.8 L213.8,61.4 L215.7,62.1 L217.5,62.9 L219.3,63.8 L221.1,64.8 L222.8,65.9 L224.4,67.1 L226.0,68.3 L227.5,69.6 L229.0,71.0 L230.4,72.5 L231.7,74.0 L232.9,75.6 L234.1,77.2 L235.2,78.9 L236.2,80.7 L237.1,82.5 L237.9,84.3 L238.6,86.2 L239.2,88.1 L239.8,90.0 L240.2,92.0 L240.6,94.0 L240.8,96.0 L240.9,98.0 L241.0,100.1 L241.0,153.0 L159.0,153.0 L159.0,100.1 Z" fill="#1B2230" fill-rule="evenodd"></path><path d="M259.0,171.0 L259.0,99.9 L258.9,97.1 L258.7,94.2 L258.4,91.3 L257.9,88.5 L257.2,85.7 L256.5,82.9 L255.6,80.1 L254.5,77.4 L253.3,74.8 L252.0,72.2 L250.6,69.7 L249.1,67.2 L247.4,64.9 L245.6,62.6 L243.7,60.4 L241.7,58.3 L239.6,56.3 L237.4,54.4 L235.1,52.6 L232.8,50.9 L230.3,49.4 L227.8,48.0 L225.2,46.7 L222.6,45.5 L219.9,44.4 L217.1,43.5 L214.3,42.8 L211.5,42.1 L208.7,41.6 L205.8,41.3 L202.9,41.1 L200.0,41.0 L197.1,41.1 L194.2,41.3 L191.3,41.6 L188.5,42.1 L185.7,42.8 L182.9,43.5 L180.1,44.4 L177.4,45.5 L174.8,46.7 L172.2,48.0 L169.7,49.4 L167.2,50.9 L164.9,52.6 L162.6,54.4 L160.4,56.3 L158.3,58.3 L156.3,60.4 L154.4,62.6 L152.6,64.9 L150.9,67.2 L149.4,69.7 L148.0,72.2 L146.7,74.8 L145.5,77.4 L144.4,80.1 L143.5,82.9 L142.8,85.7 L142.1,88.5 L141.6,91.3 L141.3,94.2 L141.1,97.1 L141.0,99.9 L141.0,246.9 L141.2,247.7 L141.5,249.1 L141.8,250.6 L142.2,252.0 L142.6,253.4 L143.0,254.8 L143.5,256.2 L144.0,257.6 L144.6,259.0 L145.1,260.3 L145.8,261.7 L146.4,263.0 L147.1,264.3 L147.8,265.6 L148.5,266.8 L149.3,268.1 L150.1,269.3 L150.9,270.5 L151.8,271.7 L152.7,272.9 L153.6,274.1 L154.6,275.2 L155.0,275.7 L155.0,171.0 Z M155.1,97.8 L155.2,95.6 L155.5,93.4 L155.9,91.2 L156.4,89.1 L156.9,86.9 L157.6,84.8 L158.4,82.8 L159.3,80.8 L160.3,78.8 L161.4,76.9 L162.6,75.0 L163.9,73.2 L165.2,71.5 L166.7,69.8 L168.2,68.2 L169.8,66.7 L171.5,65.2 L173.2,63.9 L175.0,62.6 L176.9,61.4 L178.8,60.3 L180.8,59.3 L182.8,58.4 L184.8,57.6 L186.9,56.9 L189.1,56.4 L191.2,55.9 L193.4,55.5 L195.6,55.2 L197.8,55.1 L200.0,55.0 L202.2,55.1 L204.4,55.2 L206.6,55.5 L208.8,55.9 L210.9,56.4 L213.1,56.9 L215.2,57.6 L217.2,58.4 L219.2,59.3 L221.2,60.3 L223.1,61.4 L225.0,62.6 L226.8,63.9 L228.5,65.2 L230.2,66.7 L231.8,68.2 L233.3,69.8 L234.8,71.5 L236.1,73.2 L237.4,75.0 L238.6,76.9 L239.7,78.8 L240.7,80.8 L241.6,82.8 L242.4,84.8 L243.1,86.9 L243.6,89.1 L244.1,91.2 L244.5,93.4 L244.8,95.6 L244.9,97.8 L245.0,100.1 L245.0,157.0 L155.0,157.0 L155.0,100.1 Z" fill="#FBF4E6" fill-rule="evenodd"></path><path d="M140,236 V100 A60,60 0 0 1 260,100 V236 A60,60 0 0 1 140,236 Z" fill="none" stroke="#1B2230" stroke-width="5" stroke-linejoin="round"></path></svg> Ontwerp: Bart Pouls</span>
+  </footer>
+</main>
+<div id="spiekbrief" role="dialog" aria-modal="true" aria-labelledby="spnaam" hidden><div class="blad">
+  <div class="spkop"><canvas id="spninja" width="150" height="150" aria-hidden="true"></canvas><div><h2 id="spnaam">Spiekbrief</h2><p>Houd de eerste toets vast en tik dan op de volgende.</p></div></div>
+  <div id="splijst"></div>
+  <div class="spvoet"><span class="knoppen"><button type="button" class="btn" id="spprint">Afdrukken</button> <button type="button" class="btn alt" id="spdicht">Terug</button></span><span class="colofon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="133 33 134 270" width="134" height="270" role="img"><title>Capsule Pop logo, rust-stand</title><path d="M140,172 V100 A60,60 0 0 1 260,100 V172 Z" fill="#F28C28"></path><path d="M140,172 H260 V236 A60,60 0 0 1 140,236 Z" fill="#1F8A9E"></path><path d="M226,104 A30,30 0 0 0 212,76 L222,64 A42,42 0 0 1 242,104 V156 H226 Z" fill="#C2620E"></path><path d="M242,176 H258 V236 A58,58 0 0 1 230,286 L223,274 A44,44 0 0 0 242,236 Z" fill="#14606F"></path><circle cx="178" cy="198" r="5" fill="#8FD3DB"></circle><circle cx="200" cy="214" r="7" fill="#F6C343"></circle><circle cx="224" cy="196" r="4" fill="#FBF4E6"></circle><circle cx="186" cy="236" r="6" fill="#FBF4E6"></circle><circle cx="214" cy="248" r="5" fill="#8FD3DB"></circle><circle cx="174" cy="262" r="4" fill="#F6C343"></circle><circle cx="198" cy="272" r="6" fill="#8FD3DB"></circle><circle cx="228" cy="224" r="3.5" fill="#F6C343"></circle><path d="M172,86 A36,36 0 0 1 204,74" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><circle cx="215" cy="79" r="3" fill="#FFFFFF"></circle><path d="M260.0,175.0 L260.0,100.0 L260.0,98.5 L259.9,97.1 L259.8,95.6 L259.7,94.1 L259.5,92.7 L259.4,91.2 L259.1,89.7 L258.8,88.3 L258.5,86.9 L258.2,85.4 L257.8,84.0 L257.4,82.6 L257.0,81.2 L256.5,79.8 L256.0,78.4 L255.4,77.0 L254.9,75.7 L254.2,74.3 L253.6,73.0 L252.9,71.7 L252.2,70.4 L251.5,69.2 L250.7,67.9 L249.9,66.7 L249.1,65.5 L248.2,64.3 L247.3,63.1 L246.4,61.9 L245.4,60.8 L244.5,59.7 L243.5,58.6 L242.4,57.6 L241.4,56.5 L240.3,55.5 L239.2,54.6 L238.1,53.6 L236.9,52.7 L235.7,51.8 L234.5,50.9 L233.3,50.1 L232.1,49.3 L230.8,48.5 L229.6,47.8 L228.3,47.1 L227.0,46.4 L225.7,45.8 L224.3,45.1 L223.0,44.6 L221.6,44.0 L220.2,43.5 L218.8,43.0 L217.4,42.6 L216.0,42.2 L214.6,41.8 L213.1,41.5 L211.7,41.2 L210.3,40.9 L208.8,40.6 L207.3,40.5 L205.9,40.3 L204.4,40.2 L202.9,40.1 L201.5,40.0 L200.0,40.0 L198.5,40.0 L197.1,40.1 L195.6,40.2 L194.1,40.3 L192.7,40.5 L191.2,40.6 L189.7,40.9 L188.3,41.2 L186.9,41.5 L185.4,41.8 L184.0,42.2 L182.6,42.6 L181.2,43.0 L179.8,43.5 L178.4,44.0 L177.0,44.6 L175.7,45.1 L174.3,45.8 L173.0,46.4 L171.7,47.1 L170.4,47.8 L169.2,48.5 L167.9,49.3 L166.7,50.1 L165.5,50.9 L164.3,51.8 L163.1,52.7 L161.9,53.6 L160.8,54.6 L159.7,55.5 L158.6,56.5 L157.6,57.6 L156.5,58.6 L155.5,59.7 L154.6,60.8 L153.6,61.9 L152.7,63.1 L151.8,64.3 L150.9,65.5 L150.1,66.7 L149.3,67.9 L148.5,69.2 L147.8,70.4 L147.1,71.7 L146.4,73.0 L145.8,74.3 L145.1,75.7 L144.6,77.0 L144.0,78.4 L143.5,79.8 L143.0,81.2 L142.6,82.6 L142.2,84.0 L141.8,85.4 L141.5,86.9 L141.2,88.3 L140.9,89.7 L140.6,91.2 L140.5,92.7 L140.3,94.1 L140.2,95.6 L140.1,97.1 L140.0,98.5 L140.0,100.0 L140.0,236.0 L140.0,237.5 L140.1,238.9 L140.2,240.4 L140.3,241.9 L140.5,243.3 L140.6,244.8 L140.9,246.3 L141.2,247.7 L141.5,249.1 L141.8,250.6 L142.2,252.0 L142.6,253.4 L143.0,254.8 L143.5,256.2 L144.0,257.6 L144.6,259.0 L145.1,260.3 L145.8,261.7 L146.4,263.0 L147.1,264.3 L147.8,265.6 L148.5,266.8 L149.3,268.1 L150.1,269.3 L150.9,270.5 L151.8,271.7 L152.7,272.9 L153.6,274.1 L154.6,275.2 L155.5,276.3 L156.5,277.4 L157.6,278.4 L158.6,279.5 L159.0,279.8 L159.0,175.0 Z M159.1,98.0 L159.2,96.0 L159.4,94.0 L159.8,92.0 L160.2,90.0 L160.8,88.1 L161.4,86.2 L162.1,84.3 L162.9,82.5 L163.8,80.7 L164.8,78.9 L165.9,77.2 L167.1,75.6 L168.3,74.0 L169.6,72.5 L171.0,71.0 L172.5,69.6 L174.0,68.3 L175.6,67.1 L177.2,65.9 L178.9,64.8 L180.7,63.8 L182.5,62.9 L184.3,62.1 L186.2,61.4 L188.1,60.8 L190.0,60.2 L192.0,59.8 L194.0,59.4 L196.0,59.2 L198.0,59.1 L200.0,59.0 L202.0,59.1 L204.0,59.2 L206.0,59.4 L208.0,59.8 L210.0,60.2 L211.9,60.8 L213.8,61.4 L215.7,62.1 L217.5,62.9 L219.3,63.8 L221.1,64.8 L222.8,65.9 L224.4,67.1 L226.0,68.3 L227.5,69.6 L229.0,71.0 L230.4,72.5 L231.7,74.0 L232.9,75.6 L234.1,77.2 L235.2,78.9 L236.2,80.7 L237.1,82.5 L237.9,84.3 L238.6,86.2 L239.2,88.1 L239.8,90.0 L240.2,92.0 L240.6,94.0 L240.8,96.0 L240.9,98.0 L241.0,100.1 L241.0,153.0 L159.0,153.0 L159.0,100.1 Z" fill="#1B2230" fill-rule="evenodd"></path><path d="M259.0,171.0 L259.0,99.9 L258.9,97.1 L258.7,94.2 L258.4,91.3 L257.9,88.5 L257.2,85.7 L256.5,82.9 L255.6,80.1 L254.5,77.4 L253.3,74.8 L252.0,72.2 L250.6,69.7 L249.1,67.2 L247.4,64.9 L245.6,62.6 L243.7,60.4 L241.7,58.3 L239.6,56.3 L237.4,54.4 L235.1,52.6 L232.8,50.9 L230.3,49.4 L227.8,48.0 L225.2,46.7 L222.6,45.5 L219.9,44.4 L217.1,43.5 L214.3,42.8 L211.5,42.1 L208.7,41.6 L205.8,41.3 L202.9,41.1 L200.0,41.0 L197.1,41.1 L194.2,41.3 L191.3,41.6 L188.5,42.1 L185.7,42.8 L182.9,43.5 L180.1,44.4 L177.4,45.5 L174.8,46.7 L172.2,48.0 L169.7,49.4 L167.2,50.9 L164.9,52.6 L162.6,54.4 L160.4,56.3 L158.3,58.3 L156.3,60.4 L154.4,62.6 L152.6,64.9 L150.9,67.2 L149.4,69.7 L148.0,72.2 L146.7,74.8 L145.5,77.4 L144.4,80.1 L143.5,82.9 L142.8,85.7 L142.1,88.5 L141.6,91.3 L141.3,94.2 L141.1,97.1 L141.0,99.9 L141.0,246.9 L141.2,247.7 L141.5,249.1 L141.8,250.6 L142.2,252.0 L142.6,253.4 L143.0,254.8 L143.5,256.2 L144.0,257.6 L144.6,259.0 L145.1,260.3 L145.8,261.7 L146.4,263.0 L147.1,264.3 L147.8,265.6 L148.5,266.8 L149.3,268.1 L150.1,269.3 L150.9,270.5 L151.8,271.7 L152.7,272.9 L153.6,274.1 L154.6,275.2 L155.0,275.7 L155.0,171.0 Z M155.1,97.8 L155.2,95.6 L155.5,93.4 L155.9,91.2 L156.4,89.1 L156.9,86.9 L157.6,84.8 L158.4,82.8 L159.3,80.8 L160.3,78.8 L161.4,76.9 L162.6,75.0 L163.9,73.2 L165.2,71.5 L166.7,69.8 L168.2,68.2 L169.8,66.7 L171.5,65.2 L173.2,63.9 L175.0,62.6 L176.9,61.4 L178.8,60.3 L180.8,59.3 L182.8,58.4 L184.8,57.6 L186.9,56.9 L189.1,56.4 L191.2,55.9 L193.4,55.5 L195.6,55.2 L197.8,55.1 L200.0,55.0 L202.2,55.1 L204.4,55.2 L206.6,55.5 L208.8,55.9 L210.9,56.4 L213.1,56.9 L215.2,57.6 L217.2,58.4 L219.2,59.3 L221.2,60.3 L223.1,61.4 L225.0,62.6 L226.8,63.9 L228.5,65.2 L230.2,66.7 L231.8,68.2 L233.3,69.8 L234.8,71.5 L236.1,73.2 L237.4,75.0 L238.6,76.9 L239.7,78.8 L240.7,80.8 L241.6,82.8 L242.4,84.8 L243.1,86.9 L243.6,89.1 L244.1,91.2 L244.5,93.4 L244.8,95.6 L244.9,97.8 L245.0,100.1 L245.0,157.0 L155.0,157.0 L155.0,100.1 Z" fill="#FBF4E6" fill-rule="evenodd"></path><path d="M140,236 V100 A60,60 0 0 1 260,100 V236 A60,60 0 0 1 140,236 Z" fill="none" stroke="#1B2230" stroke-width="5" stroke-linejoin="round"></path></svg> Ontwerp: Bart Pouls</span></div>
+</div></div>
+<div id="spel" role="dialog" aria-modal="true" aria-label="De Nachtwacht" hidden>
+  <div id="balk"><button type="button" id="menu">&larr; Hoofdmenu</button><span class="t" id="titel"></span><span id="stand"></span><button type="button" id="geluid"></button><button type="button" id="pauze">Pauze (Esc)</button></div>
+  <div id="veld"><canvas id="wereld" tabindex="-1"></canvas><div id="paneel"><div id="pin"></div></div></div>
+  <div id="bord" aria-hidden="true"></div>
+  <div id="vinger" role="status"></div>
+</div>
+<script>
+(function(){
+"use strict";
+function BL(){return '<span class="stapels">'+[].map.call(arguments,function(g){return '<span class="stapel">'+g.map(function(b){return '<span class="blok '+b[0]+'">'+b[1]+'</span>'}).join("")+'</span>'}).join("")+'</span>'}
+var M=[
+{band:"Wit",kleur:"#ffffff",titel:"De geheime schuilplaats",doel:"Je maakt een map, bewaart er iets in en vindt het terug.",stappen:[
+ "Klik met de <b>rechter</b>muisknop op een leeg stuk bureaublad. Kies <b>Nieuw</b> en dan <b>Map</b>.",
+ "Typ als naam <b>Dojo</b> en druk op <kbd>Enter</kbd>. Dit is jouw schuilplaats.",
+ "Druk op de <kbd>Windows</kbd>-toets, typ <b>Paint</b> en druk op <kbd>Enter</kbd>. Teken een werpster.",
+ "Houd <kbd>Ctrl</kbd> ingedrukt en druk op <kbd>S</kbd>. Kies links <b>Bureaublad</b>, open de map <b>Dojo</b>, noem je tekening <b>ster</b> en klik op <b>Opslaan</b>.",
+ "Sluit alles af. Kun je je ster terugvinden en openen?"]},
+{band:"Geel",kleur:"#ffce3a",titel:"Het ninjadossier",doel:"Je maakt een verslag met tekst en een tekening.",stappen:[
+ "Teken in Paint je eigen ninja. Foutje? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het terug.",
+ "Bewaar hem als <b>ninja</b> in je map Dojo.",
+ "Open <b>LibreOffice Writer</b>. Typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is.",
+ "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Kies je ninja.",
+ "Bewaar het verslag als <b>dossier</b> in je map Dojo."]},
+{band:"Oranje",kleur:"#f07a1c",titel:"Ontmasker de vervalser",doel:"Je herkent berichten die je willen foppen.",spel:true,stappen:[
+ "Bekijk de zes berichten hieronder. Zijn ze te vertrouwen of vals?",
+ "Vertel iemand aan welke drie dingen jij een vals bericht herkent."]},
+{band:"Groen",kleur:"#3f9b4b",titel:"Bouw je eigen ninjagame",doel:"Je programmeert een figuur die een ster kan pakken.",stappen:[
+ "Ga naar <a href='https://scratch.mit.edu/projects/editor/' target='_blank' rel='noopener'>Scratch</a>. Je hebt geen account nodig. Is het in het Engels? Klik linksboven op de wereldbol.",
+ "Kies rechtsonder een figuur die jij stoer vindt. Voeg daarna nog een figuur toe: een ster. De kat mag je weggooien.",
+ "Klik rechtsonder op je <b>eerste figuur</b>. Sleep deze blokken naar het midden en klik ze aan elkaar. De kleur helpt je zoeken."+BL([["g","wanneer <u>pijltje rechts</u> is ingedrukt"],["b","verander x met <u>10</u>"]],[["g","wanneer <u>pijltje links</u> is ingedrukt"],["b","verander x met <u>-10</u>"]]),
+ "Geef dezelfde figuur een startplek aan de linkerkant."+BL([["g","wanneer op <i class='vlag'></i> wordt geklikt"],["b","ga naar x: <u>-150</u> y: <u>0</u>"]]),
+ "Klik nu rechtsonder op de <b>ster</b>. Die krijgt zijn eigen blokken en zijn eigen startplek, rechts."+BL([["g","wanneer op <i class='vlag'></i> wordt geklikt"],["b","ga naar x: <u>150</u> y: <u>0</u>"],["p","verschijn"],["o","wacht tot <em>raak ik <u>jouw figuur</u>?</em>"],["p","verdwijn"]])+"<span class='bij'>Het lichtblauwe blok past in het gat van <b>wacht tot</b>. Kies daarin je eerste figuur.</span>",
+ "Klik op de groene vlag en pak de ster! Zie je geen ster? Kijk of de blokken bij de <b>ster</b> staan en of beide startplekken kloppen.",
+ "Klik op <b>Bestand</b> en dan <b>Opslaan op je computer</b>. Zet je game in je map Dojo en maak een kopie op een usb-stick."]},
+{band:"Zwart",kleur:"#15111d",titel:"Word de sensei",doel:"Je leert iemand anders wat jij nu kunt.",stappen:[
+ "Kies de missie die jij het leukst vond.",
+ "Zoek een leerling: je vader, moeder, oom, oma of een vriend.",
+ "Leg de missie uit. Jouw leerling bedient de muis. Jij komt er niet aan!",
+ "Bedenk zelf een zesde missie voor je leerling."]},
+{band:"Bonus",kleur:"#d9a62e",titel:"De ninjaposter",doel:"Je tekent met de muis een ninja en maakt er een poster van.",stappen:[
+ "Teken de ninja eerst na op het oefenvel hierboven. Zeven kleine stappen, dan staat hij er.",
+ "Open <b>Krita</b>. Kies <b>Bestand</b> en dan <b>Nieuw</b>. Maak hem 2000 pixels breed en 2000 pixels hoog.",
+ "Zet Krita en dit vel naast elkaar: klik op Krita, houd <kbd>Windows</kbd> ingedrukt en druk op het <b>pijltje rechts</b>. Kies daarna dit venster voor links.",
+ "Teken je ninja in Krita, met dezelfde zeven stappen. Verzin zelf iets erbij: een zwaard, een litteken, een kat.",
+ "Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd> en bewaar hem als <b>posterninja</b> in je map Dojo. Hierin kun je later verder tekenen.",
+ "Kies nu <b>Bestand</b> en dan <b>Exporteren</b>. Kies <b>PNG</b> en weer je map Dojo. Dit is het plaatje dat andere programma's kunnen openen.",
+ "Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
+ "Bewaar hem als <b>poster</b> in je map Dojo. Loop drie grote stappen achteruit. Kun je alles nog lezen?"]},
+{band:"Bonus",kleur:"#d9a62e",titel:"Het spoor zoeken",doel:"Je vindt een antwoord op internet en controleert of het klopt.",stappen:[
+ "Volg eerst het spoor hieronder. Vier vragen.",
+ "Bedenk iets wat je altijd al wilde weten. Typ drie of vier zoekwoorden bovenin Vivaldi en druk op <kbd>Enter</kbd>.",
+ "Bekijk eerst de hele lijst voordat je klikt. Sla advertenties over. Van wie is de website?",
+ "Zoek hetzelfde antwoord op <b>twee</b> websites. Zeggen ze hetzelfde? Zo niet, zoek er een derde bij.",
+ "Schrijf je antwoord op in <b>LibreOffice Writer</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo."]},
+{band:"Bonus",kleur:"#d9a62e",titel:"De vesting",doel:"Je verdedigt je accounts. Eerst in het spel, daarna in het echt.",stappen:[
+ "Sla de drie aanvallen hierboven af en leg de eed af.",
+ "Nu in het echt. Schrijf op papier voor welke drie accounts jij een sleutel hebt. Bijvoorbeeld je mail, je game en school. Schrijf er <b>geen</b> wachtwoorden bij.",
+ "Je mail is de belangrijkste toren: daarmee kun je andere wachtwoorden opnieuw instellen. Bedenk er samen met je vader of moeder een eigen wachtzin voor van minstens vier woorden. Bewaar hem op een veilige plek thuis.",
+ "Zet samen <b>tweestapsverificatie</b> aan voor je mail.",
+ "Haal de brug op als je wegloopt: houd <kbd>Windows</kbd> ingedrukt en druk op <kbd>L</kbd>. Je laptop zit meteen op slot.",
+ "Laat iemand thuis de belegering spelen. Hoeveel aanvallen slaat die in \u00e9\u00e9n keer af? Leg uit wat er misging."]},
+{band:"Start",kleur:"#d9a62e",titel:"De geheime rol",doel:"Je bewaart je voortgang in je eigen map, zodat je altijd verder kunt.",stappen:[
+ 'Klik op <button type="button" class="btn alt klein" data-f="rol">Voortgang bewaren</button> Je browser zet nu een bestand op je laptop: <b>ninja-voortgang</b>.',
+ "Houd <kbd>Windows</kbd> ingedrukt en druk op <kbd>E</kbd>. Klik links op <b>Downloads</b>. Zie je ninja-voortgang? Staan er meer, neem dan de nieuwste.",
+ "Klik het bestand \u00e9\u00e9n keer aan en knip het met <kbd>Ctrl</kbd> + <kbd>X</kbd>. Ga naar je <b>Bureaublad</b>, open je map <b>Dojo</b> en plak het met <kbd>Ctrl</kbd> + <kbd>V</kbd>.",
+ "Zoek nu het bestand van dit spel: <b>ninja-dojo</b>. Kijk op je bureaublad of in Downloads. Verhuis het op dezelfde manier naar je map Dojo. Staat het er al? Mooi, dan ben je klaar.",
+ "Sluit dit venster helemaal. Open je map Dojo en dubbelklik op <b>ninja-dojo</b>. Je bent terug!",
+ 'Klik op <button type="button" class="btn alt klein" data-f="terug">Voortgang laden</button> Kies in je map Dojo het bestand <b>ninja-voortgang</b>. Lukt dat, dan gaan alle vinkjes vanzelf aan.']},
+{band:"Bonus",kleur:"#d9a62e",titel:"De schaduwkopie",doel:"Je leert de sneltoetsen die je elke dag gebruikt.",stappen:[
+ "Doe de zes oefeningen hierboven.",
+ "Nu met een echt bestand. Open je map Dojo, klik \u00e9\u00e9n keer op je tekening <b>ster</b> en druk op <kbd>Ctrl</kbd> + <kbd>C</kbd> en daarna op <kbd>Ctrl</kbd> + <kbd>V</kbd>. Je hebt nu een reservekopie.",
+ "Spring tussen je vensters: houd <kbd>Alt</kbd> vast en tik op <kbd>Tab</kbd>. Laat los bij het venster dat je wilt.",
+ "Open je tekening <b>ster</b> in Paint, teken er iets bij en druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Hij bewaart meteen, zonder iets te vragen. Doe dit elke keer als je iets af hebt wat je niet kwijt wilt.",
+ "Druk op <kbd>Windows</kbd> + <kbd>L</kbd>. Je laptop zit op slot. Open hem weer met je pincode. Doe dit altijd als je wegloopt."]}
+];
+var Z=[
+{v:"Je wilt weten hoe hard een kat kan rennen. Wat typ je?",o:[["kat","Dan krijg je alles over katten. Voeg toe wat je precies wilt weten."],["hoe snel rent een kat",""],["ik moet voor school iets weten over een kat help","Te veel woorden die er niet toe doen. Houd alleen de belangrijke over."]],g:1,w:"Kort, en precies wat je wilt weten."},
+{v:"Dit zijn de resultaten. Waar klik je als eerste op?",o:[["Advertentie: het snelste kattenspeelgoed, nu goedkoop!","Dit is reclame. Iemand betaalt om bovenaan te staan."],["10 katten die SNELLER zijn dan een auto! Nummer 4 is gek!","Dit wil vooral dat jij klikt. Hoofdletters en uitroeptekens zijn geen bewijs."],["Forum: mijn kat Snorrie is de snelste van het dorp","Leuk, maar dit is wat \u00e9\u00e9n persoon vindt."],["Dierenencyclopedie: de huiskat, lichaam en snelheid",""]],g:3,w:"Deze site gaat over jouw vraag en wil uitleggen, niet verkopen."},
+{v:"De ene site zegt 48 kilometer per uur, de andere 300. Wat nu?",o:[["Ik kies het hoogste getal","Spannender is niet hetzelfde als waar."],["Ik zoek er een derde site bij",""],["Ik kies de site die er het mooist uitziet","Een mooie site kan ook onzin vertellen."]],g:1,w:"Zeggen meer goede bronnen hetzelfde, dan kun je het beter vertrouwen. En denk na: 300 is zo hard als een snelle trein."},
+{v:"Je vindt een mooie foto van een kat. Mag die op je poster?",o:[["Ja, alles op internet is gratis","Nee. Een foto is van de maker, ook op internet."],["Alleen als de maker het goedvindt, en ik zet zijn naam erbij",""],["Ja, als ik hem een beetje verander","Dan is het nog steeds het werk van iemand anders."]],g:1,w:"Een eigen tekening mag altijd. Daarom is je eigen ninja zo handig!"}];
+var T7=[
+["Het hoofd","Kies in Krita links het <b>rondje</b>. Houd <kbd>Shift</kbd> ingedrukt en sleep van linksboven naar rechtsonder. Dan wordt het een echte cirkel."],
+["De kijkspleet","Weer het rondje, nu zonder Shift. Sleep een platte ovaal midden in het hoofd."],
+["Kleur","Kies een kleur en druk op <kbd>F</kbd> voor het emmertje. Klik in het hoofd. Kies daarna een huidskleur en klik in de kijkspleet. <b>Klik hier op het vel om het te proberen.</b>"],
+["De ogen","Twee kleine cirkels, met Shift. Vul ze zwart. Druk op <kbd>B</kbd> voor je penseel en zet in elk oog een wit puntje."],
+["Boze wenkbrauwen","Kies het <b>rechte lijntje</b>. Trek twee schuine strepen, van boven aan de buitenkant naar beneden bij de neus. Nu kijkt hij gevaarlijk."],
+["Het lijf","Kies de <b>rechthoek</b> voor het lijf en voor de band om zijn middel. Twee platte ovalen zijn de voeten. Vul alles met het emmertje."],
+["De slierten","Druk op <kbd>B</kbd>. Zoek bij de opties van het penseel naar <b>Vloeiend maken</b> en kies <b>Stabilisator</b>. Trek elke sliert langzaam, in \u00e9\u00e9n beweging. De lijn wordt vanzelf mooi."]];
+var B=[
+{van:"Pakketdienst Snel <info@pakje-snel-8841.xyz>",t:"Je pakket wacht! Betaal binnen 1 uur 1,95 euro, anders gaat het terug. KLIK HIER",vals:true,w:"Je moet haast maken, je moet betalen en het adres is raar. Verwacht je echt een pakket? Kijk dan zelf op de website van de winkel."},
+{van:"Bibliotheek",t:"Het boek dat je leende moet vrijdag terug zijn. Je kunt het inleveren bij de balie.",vals:false,w:"Geen haast, geen link en niemand vraagt om geld of een wachtwoord. Twijfel je toch? Vraag het aan de balie."},
+{van:"Venster op een website",t:"PAS OP! Je laptop heeft 5 virussen! Bel nu dit nummer!",vals:true,w:"Een website kan niet zien of jij een virus hebt. Dit is bangmakerij. Sluit het tabblad en bel niet."},
+{van:"Chat in een game",t:"Wil je 10.000 gratis munten? Stuur me je wachtwoord, dan zet ik ze erop.",vals:true,w:"Je wachtwoord geef je nooit aan iemand in een chat. Gratis munten zijn het lokaas."},
+{van:"Gymleraar, via de schoolapp",t:"Morgen gymmen we buiten. Neem je sportschoenen mee.",vals:false,w:"Het komt via de schoolapp, het past bij school en er wordt niets geheims gevraagd."},
+{van:"Onbekend nummer",t:"Hoi, met mij, dit is mijn nieuwe nummer! Je krijgt zo een code. Stuur die snel door!",vals:true,w:"Zo'n code is een sleutel, vaak van jouw account. Stuur hem nooit door. Bel je vriend op het oude nummer."}
+];
+var KEY="ninja-dojo",st={naam:"",klaar:0,open:0,v:[[],[],[],[],[]],rij:null};
+var bezig=false,db=null;
+function geldig(o){return o&&o.v&&o.v.length===5}
+function laad(){try{var o=JSON.parse(localStorage.getItem(KEY));if(geldig(o)){st=o;return true}}catch(e){}return false}
+var rond=location.hash==="#rondkijken",gevonden=rond||laad();if(rond)st={naam:"",klaar:5,open:0,v:[[],[],[],[],[]],rij:null,g:{won:5,fout:{},tempo:[1,1,1,1,1],stil:false}};
+/* Tweede bewaarplek: bij een los geopend bestand is localStorage niet altijd betrouwbaar. */
+function schrijfDb(){if(db)try{db.transaction("s","readwrite").objectStore("s").put(JSON.stringify(st),1)}catch(e){}}
+function openDb(){if(rond)return;try{var q=indexedDB.open(KEY,1);
+ q.onupgradeneeded=function(){q.result.createObjectStore("s")};
+ q.onsuccess=function(){db=q.result;if(bezig){schrijfDb();return}
+  var g=db.transaction("s").objectStore("s").get(1);
+  g.onsuccess=function(){try{var o=JSON.parse(g.result||"null");if(!bezig&&geldig(o)&&(!gevonden||(o.n||0)>(st.n||0))){st=o;gevonden=true;$("naam").value=st.naam;alles(null,true)}}catch(e){}}}}catch(e){}}
+function save(){if(rond)return;bezig=true;st.n=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}schrijfDb()}
+function vk(i){return i===5?(st.b=st.b||[]):i===6?(st.b2=st.b2||[]):i===7?(st.b3=st.b3||[]):i===8?(st.b4=st.b4||[]):i===9?(st.b5=st.b5||[]):st.v[i]}
+function heb(i){return i===5?!!st.bk:i===6?!!st.bk2:i===7?!!st.bk3:i===8?!!st.bk4:i===9?!!st.bk5:i<st.klaar}
+function netjes(o){if(!geldig(o))return null;var u={naam:String(o.naam||"").slice(0,16),klaar:Math.max(0,Math.min(5,o.klaar|0)),open:0,v:[0,1,2,3,4].map(function(i){return (Array.isArray(o.v[i])?o.v[i]:[]).map(Boolean)}),rij:Array.isArray(o.rij)?o.rij.filter(function(x){return x>=0&&x<6&&x%1===0}):null,b:(Array.isArray(o.b)?o.b:[]).map(Boolean),bk:!!o.bk,b2:(Array.isArray(o.b2)?o.b2:[]).map(Boolean),bk2:!!o.bk2,b3:(Array.isArray(o.b3)?o.b3:[]).map(Boolean),bk3:!!o.bk3,a:o.a?avNet(o.a):null,b4:(Array.isArray(o.b4)?o.b4:[]).map(Boolean),bk4:!!o.bk4,b5:(Array.isArray(o.b5)?o.b5:[]).map(Boolean),bk5:!!o.bk5,k:Math.max(0,Math.min(6,o.k|0)),z:Math.max(0,Math.min(4,o.z|0))};
+ u.open=Math.min(4,u.klaar);if(o.g){var f={};Object.keys(o.g.fout||{}).forEach(function(k){if(/^[a-z]$/.test(k))f[k]=Math.min(4,+o.g.fout[k]||0)});u.g={won:Math.max(0,Math.min(5,o.g.won|0)),fout:f,tempo:[0,1,2,3,4].map(function(i){return Math.max(.5,Math.min(2.6,+((o.g.tempo||[])[i])||1))}),stil:!!o.g.stil}}return u}
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var fb=null,gevierd=false;
+
+function beltSvg(c){return '<svg viewBox="0 0 32 14" aria-hidden="true"><g fill="#231a33"><path d="M0 1h32v7H0z"/><path d="M12 0h8v9h-8zM9 7h6v7H9zM17 7h6v7h-6z"/></g><g fill="'+c+'"><path d="M1 2h30v5H1z"/><path d="M10 8h4v5h-4zM18 8h4v5h-4z"/></g><path d="M12 1h8v7h-8z" fill="#231a33"/><path d="M13 2h6v5h-6z" fill="'+c+'"/>'+(c==="#15111d"?'<path d="M1 4h11v1H1zM20 4h11v1H20z" fill="#d9a62e"/>':'')+'</svg>'}
+function belts(){
+ $("belts").innerHTML=M.slice(0,5).map(function(m,i){
+  var s=i<st.klaar?"verdiend":i===st.klaar?"nu bezig":"op slot";
+  return '<li><button type="button" class="belt" data-i="'+i+'"'+(i>st.klaar?" disabled":"")+' aria-current="'+(i===st.open)+'">'+beltSvg(m.kleur)+m.band+'<small>'+s+'</small></button></li>'}).join("");
+ var x=st.klaar>=2;$("bonus").disabled=!x;$("bonus").setAttribute("aria-current",st.open===5);$("bonus").innerHTML='<b>De ninjaposter</b><small>'+(st.bk?"verdiend: de dojokat woont nu bij jou":x?"teken een ninja met je muis":"open met de gele band")+'</small>';
+ x=st.klaar>=3;$("bonus2").disabled=!x;$("bonus2").setAttribute("aria-current",st.open===6);$("bonus2").innerHTML='<b>Het spoor zoeken</b><small>'+(st.bk2?"verdiend: de nachtuil waakt mee":x?"vind iets dat echt klopt":"open met de oranje band")+'</small>';
+ x=st.klaar>=1;$("bonus3").disabled=!x;$("bonus3").setAttribute("aria-current",st.open===7);$("bonus3").innerHTML='<b>De vesting</b><small>'+(st.bk3?"verdiend: de vestingdraak":x?"bescherm je accounts":"open met de witte band")+'</small>';
+ x=st.klaar>=1;$("bonus4").disabled=!x;$("bonus4").setAttribute("aria-current",st.open===8);$("bonus4").innerHTML='<b>De geheime rol</b><small>'+(st.bk4?"verdiend: je voortgang is veilig":x?"bewaar je voortgang: doe deze eerst":"open met de witte band")+'</small>';
+ $("bonus5").disabled=!x;$("bonus5").setAttribute("aria-current",st.open===9);$("bonus5").innerHTML='<b>De schaduwkopie</b><small>'+(st.bk5?"verdiend: je spiekbrief":x?"leer handige sneltoetsen":"open met de witte band")+'</small>';$("spiekknop").hidden=!(st.bk5||rond);nachten();kast()}
+var zk=null;
+function speur(){var q=Z[st.z|0];if(!q)return '<div class="msg"><b>Spoor gevolgd! Nu met een echte vraag van jou.</b></div>';var ok=zk===q.g;
+ return '<div class="msg"><p><b>'+((st.z|0)+1)+' van 4.</b> '+q.v+'</p><div class="keuze">'+q.o.map(function(o,j){return '<button type="button" data-z="'+j+'"'+(ok?" disabled":"")+' class="'+(zk===j?(ok?"goed":"fout"):"")+'">'+o[0]+'</button>'}).join("")+'</div>'+(zk===null?"":'<p role="status">'+(ok?"<b>Goed gespeurd!</b> "+q.w:q.o[zk][1]+" Probeer het nog eens.")+'</p>')+(ok?'<button type="button" class="btn alt" id="zv">Verder</button>':"")+'</div>'}
+function spel(){
+ if(!st.rij)st.rij=[0,1,2,3,4,5];
+ if(fb!==null){var b=B[fb.i];return '<div class="msg"><p><b>'+(fb.goed?"Raak!":"Mis!")+' Dit bericht is '+(b.vals?"vals":"te vertrouwen")+'.</b> '+b.w+(fb.goed?"":" Je krijgt dit bericht straks nog een keer.")+'</p><button type="button" class="btn alt" id="verder">Verder</button></div>'}
+ if(!st.rij.length)return '<div class="msg"><b>Alle zes ontmaskerd!</b></div>';
+ var m=B[st.rij[0]];
+ return '<div class="msg"><div class="from">Van: '+esc(m.van)+'</div><p>'+esc(m.t)+'</p><div class="foot"><button type="button" class="btn alt" data-k="0">Te vertrouwen</button><button type="button" class="btn" data-k="1">Vals</button><span>Nog '+st.rij.length+'</span></div></div>'}
+function card(){
+ var i=st.open,m=M[i],v=vk(i),af=heb(i),h;
+ if(gevierd){
+  var n=st.naam?esc(st.naam):"Ninja",laatste=i===4;
+  if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte ninja\u2019s spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime rol is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe band verdiend? Bewaar dan weer een nieuwe rol. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de vestingdraak hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de Nachtwacht. Glipt er een schim langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per nacht.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de nachtuil waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de dojokat heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de Nachtwacht.</p>';else
+  h='<h2 tabindex="-1" id="kop">'+n+', je hebt de '+(laatste?"zwarte":{0:"witte",1:"gele",2:"oranje",3:"groene"}[i])+' band!</h2><p class="goal">'+(laatste?"Alle vijf de missies zijn klaar. Vanaf nu ben jij de sensei.":"Laat iemand zien wat je gemaakt of geleerd hebt.")+'</p>'+(laatste?"":'<button type="button" class="btn" id="volg">Naar de volgende missie</button>');
+ }else{
+  h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():"")+'<ol class="steps">'+m.stappen.map(function(s,j){
+   var auto=(m.spel||i===6||i===7||i===9)&&j===0;
+   return '<li><label><input type="checkbox" data-j="'+j+'"'+(v[j]||af?" checked":"")+(auto||af?" disabled":"")+'><span>'+s+'</span></label>'+(auto&&!af?(i===7||i===9?"":i===6?speur():spel()):"")+'</li>'}).join("")+'</ol>';
+  h+='<div class="foot">'+(af?(i===5?"<b>De kat is al van jou.</b>":i===6?"<b>De uil is al van jou.</b>":i===7?"<b>De draak is al van jou.</b>":i===8?"<b>De rol is al van jou.</b>":i===9?"<b>De spiekbrief is al van jou.</b>":"<b>Deze band heb je al.</b>"):'<button type="button" class="btn" id="klaar"'+(tel(i)<m.stappen.length?" disabled":"")+'>'+(i===5?"Poster klaar!":i===6?"Spoor gevonden!":i===7?"Vesting veilig!":i===8?"Rol veilig!":i===9?"Geef mij die spiekbrief!":"Band verdienen")+'</button><span>'+(tel(i)<m.stappen.length?"Vink eerst alle stappen af.":"Alles raak!")+'</span>')+'</div>';
+ }
+ $("card").innerHTML=h;if(i===5&&!gevierd)velStart();if(i===7&&!gevierd)vPan();if(i===9&&!gevierd)kPan()}
+function tel(i){return heb(i)?M[i].stappen.length:M[i].stappen.filter(function(_,j){return vk(i)[j]}).length}
+function alles(focus,stil){belts();card();if(!stil)save();if(focus){var e=$(focus);if(e)e.focus({preventScroll:true})}}
+
+$("belts").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;st.open=+b.dataset.i;gevierd=false;fb=null;vlieg=[];alles("kop")});
+$("card").addEventListener("change",function(e){var j=e.target.dataset.j;if(j===undefined)return;vk(st.open)[j]=e.target.checked;if(e.target.checked)gooi();belts();save();
+ var n=tel(st.open)<M[st.open].stappen.length,k=$("klaar");k.disabled=n;k.nextSibling.textContent=n?"Vink eerst alle stappen af.":"Alles raak!"});
+$("card").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.k!==undefined){var i=st.rij.shift(),goed=B[i].vals===(b.dataset.k==="1");if(!goed)st.rij.push(i);if(!st.rij.length)st.v[2][0]=true;fb={i:i,goed:goed};if(goed)gooi();alles("verder")}
+ else if(b.id==="verder"){fb=null;alles();var q=document.querySelector("[data-k]");if(q)q.focus({preventScroll:true})}
+ else if(b.dataset.z!==undefined){zk=+b.dataset.z;alles(zk===Z[st.z|0].g?"zv":null);if(zk!==Z[st.z|0].g){var zb=document.querySelector('[data-z="'+zk+'"]');if(zb)zb.focus({preventScroll:true})}else gooi()}
+ else if(b.id==="zv"){st.z=(st.z|0)+1;zk=null;if(st.z>=Z.length)vk(6)[0]=true;alles();var zq=document.querySelector("[data-z]");if(zq)zq.focus({preventScroll:true})}
+ else if(b.dataset.f==="rol"){e.preventDefault();$("bewaar").click()}
+ else if(b.dataset.f==="spiek")spiek(true);
+ else if(b.dataset.f==="kopnieuw")kPan(true);
+ else if(b.dataset.f==="kweer"){st.k=0;save();kPan(true)}
+ else if(b.dataset.f==="kverder"){st.k=(st.k|0)+1;if(st.k>=KO.length&&!heb(9)){vk(9)[0]=true;alles()}else save();kPan(true)}
+ else if(b.dataset.f==="terug"){e.preventDefault();$("lbestand").click()}
+ else if(b.dataset.f){try{A=A||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}vKnop(b.dataset.f)}
+ else if(b.dataset.vel)velKnop(b.dataset.vel);
+ else if(b.id==="klaar"){if(st.open===5)st.bk=true;else if(st.open===6)st.bk2=true;else if(st.open===7)st.bk3=true;else if(st.open===8)st.bk4=true;else if(st.open===9)st.bk5=true;else st.klaar=Math.max(st.klaar,st.open+1);gevierd=true;sprong=60;alles("kop");scrollTo(0,0)}
+ else if(b.id==="volg"){st.open=st.open===0&&!st.bk4?8:Math.min(4,st.open===8?st.klaar:st.open+1);gevierd=false;vlieg=[];alles("kop");scrollTo(0,0)}});
+$("bonus").addEventListener("click",function(){st.open=5;gevierd=false;fb=null;vlieg=[];alles("kop")});
+$("bonus5").addEventListener("click",function(){st.open=9;gevierd=false;fb=null;vlieg=[];alles("kop")});
+$("spiekknop").addEventListener("click",function(){spiek(true)});$("spdicht").addEventListener("click",function(){spiek(false)});$("spprint").addEventListener("click",function(){print()});
+$("spiekbrief").addEventListener("keydown",function(e){if(e.key==="Escape")spiek(false);else if(e.key==="Tab"){e.preventDefault();($("spprint")===document.activeElement?$("spdicht"):$("spprint")).focus()}});
+$("bonus4").addEventListener("click",function(){st.open=8;gevierd=false;fb=null;vlieg=[];alles("kop")});
+$("bonus3").addEventListener("click",function(){st.open=7;gevierd=false;fb=null;vlieg=[];alles("kop")});
+$("bonus2").addEventListener("click",function(){st.open=6;gevierd=false;fb=null;zk=null;vlieg=[];alles("kop")});
+function kastOpen(o){$("kast").hidden=!o;$("kleed").setAttribute("aria-expanded",o);kast();spiegel()}
+$("kleed").addEventListener("click",function(){kastOpen($("kast").hidden)});
+$("dicht").addEventListener("click",function(){kastOpen(false);$("kleed").focus()});
+$("rijen").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var a=avNet(st.a);a[b.dataset.a[0]]=+b.dataset.a.slice(1);st.a=a;save();kast();document.querySelector('[data-a="'+b.dataset.a+'"]').focus({preventScroll:true});spiegel()});
+$("gooi").addEventListener("click",function(){var a={};KEUS.forEach(function(q){var l=q[2].map(function(o,i){return i}).filter(function(i){return mag2(q[2][i])});a[q[0]]=l[Math.floor(Math.random()*l.length)]});st.a=a;save();kast();spiegel()});
+/* oefenvel */
+var vs=0,lijn=[],nu=null,vol=false;
+function vel(){return '<div class="vel"><canvas id="vel" width="800" height="800" role="img" aria-label="Oefenvel: trek de stippellijn over met je muis"></canvas><div><h3 id="vt"></h3><p id="vu"></p><p class="tip">Trek de rode stippellijn over met je muis. Foutje? Wis het. In Krita doe je dat met <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</p><p class="nb"><b>Let op:</b> in jouw Krita kan een knop anders heten of ergens anders zitten. Zoek iets wat erop lijkt en probeer het uit. Dat hoort erbij.</p><div class="foot"><button type="button" class="btn alt" data-vel="terug">Terug</button><button type="button" class="btn alt" data-vel="wis">Wis</button><button type="button" class="btn" data-vel="verder">Verder</button></div></div></div>'}
+function velKnop(k){if(k==="wis"){lijn=[];vol=false}else{vs=k==="terug"?Math.max(0,vs-1):vs>=7?0:vs+1;lijn=[];vol=false}velTeken()}
+function vorm(x,n,vul){function el(a,b,c2,d,f){x.beginPath();x.ellipse(a,b,c2,d,0,0,7);if(f){x.fillStyle=f;x.fill()}x.stroke()}function re(a,b,w,h,f){x.beginPath();x.rect(a,b,w,h);if(f){x.fillStyle=f;x.fill()}x.stroke()}
+ if(n===0)el(200,140,108,108,vul&&"#4456a6");
+ if(n===1)el(200,145,84,36,vul&&"#eab488");
+ if(n===3){el(166,147,13,13,vul&&"#15111d");el(234,147,13,13,vul&&"#15111d");if(vul){x.fillStyle="#fff";[170,238].forEach(function(q){x.beginPath();x.arc(q,142,4,0,7);x.fill()})}}
+ if(n===4){[[136,112,186,130],[264,112,214,130]].forEach(function(q){x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(q[2],q[3]);x.stroke()})}
+ if(n===5){el(166,366,32,14,vul&&"#2c3a7a");el(234,366,32,14,vul&&"#2c3a7a");re(140,249,120,112,vul&&"#4456a6");re(140,296,120,22,vul&&"#d9a62e")}
+ if(n===6){var lw=x.lineWidth;[[303,112,340,60,358,122,388,84],[303,124,340,108,350,168,384,150]].forEach(function(q){x.beginPath();x.moveTo(q[0],q[1]);x.bezierCurveTo(q[2],q[3],q[4],q[5],q[6],q[7]);if(vul){x.lineWidth=11;x.stroke();x.strokeStyle="#d9a62e";x.lineWidth=5;x.stroke();x.strokeStyle="#15111d";x.lineWidth=lw}else x.stroke()})}}
+function velTeken(){var k=$("vel");if(!k)return;var x=k.getContext("2d"),i;x.setTransform(2,0,0,2,0,0);x.fillStyle="#fff";x.fillRect(0,0,400,400);x.lineCap=x.lineJoin="round";x.lineWidth=6;x.strokeStyle="#15111d";x.setLineDash([]);
+ var kl2=vs>2||vol;if(vs>6)vorm(x,6,true);for(i=0;i<vs&&i<6;i++)vorm(x,i,i<2?kl2:true);
+ if(vs<7&&vs!==2){x.setLineDash([2,10]);x.strokeStyle="#c4261c";x.lineWidth=4;vorm(x,vs,false);x.setLineDash([])}
+ x.strokeStyle="#1d6b62";x.lineWidth=6;lijn.forEach(function(l){x.beginPath();x.moveTo(l[0][0],l[0][1]);l.forEach(function(p){x.lineTo(p[0],p[1])});x.stroke()});
+ $("vt").textContent=vs<7?(vs+1)+" van 7: "+T7[vs][0]:"Daar staat hij!";$("vu").innerHTML=vs<7?T7[vs][1]:"Jij kunt nu een ninja tekenen met je muis. Op naar Krita!";
+ var b=document.querySelectorAll("[data-vel]");b[0].disabled=!vs;b[1].disabled=vs>6;b[2].textContent=vs<7?"Verder":"Opnieuw"}
+function velStart(){velTeken();var k=$("vel");function pt(e){var r3=k.getBoundingClientRect();return [(e.clientX-r3.left)*400/r3.width,(e.clientY-r3.top)*400/r3.height]}
+ k.onpointerdown=function(e){if(vs>6)return;if(vs===2){vol=true;velTeken();return}e.preventDefault();k.setPointerCapture(e.pointerId);nu=pt(e);lijn.push([nu,nu]);velTeken()};
+ k.onpointermove=function(e){if(!nu)return;var p=pt(e);nu=[nu[0]+(p[0]-nu[0])*.35,nu[1]+(p[1]-nu[1])*.35];lijn[lijn.length-1].push(nu);velTeken()};
+ k.onpointerup=k.onpointercancel=function(e){if(nu&&e.type==="pointerup")lijn[lijn.length-1].push(pt(e));nu=null;velTeken()}}
+/* voortgang meenemen */
+$("bewaar").addEventListener("click",function(){if(st.klaar&&!heb(8)){vk(8)[0]=true;if(st.open===8&&!gevierd)alles()}save();var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"}));a.download="ninja-voortgang.json";a.click();melding("Bewaard als ninja-voortgang in je map Downloads. Verhuis hem naar je map Dojo.")});
+$("laad").addEventListener("click",function(){$("lbestand").click()});
+$("lbestand").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;f.text().then(function(t2){var o=null;try{o=netjes(JSON.parse(t2))}catch(e){}if(!o){melding("Dit is geen voortgang van de dojo. Kies het bestand ninja-voortgang.");return}
+ /* samenvoegen: laden kan nooit iets afpakken wat je al had */
+ var nu2=st,rol=nu2.klaar&&!heb(8)&&o.klaar;o.klaar=Math.max(o.klaar,nu2.klaar);o.naam=o.naam||nu2.naam;o.a=o.a||nu2.a;o.v=o.v.map(function(q,i){return [0,1,2,3,4,5,6].map(function(j){return !!(q[j]||nu2.v[i][j])})});["bk","bk2","bk3","bk4","bk5"].forEach(function(q){o[q]=!!(o[q]||nu2[q])});["b","b2","b3","b4","b5"].forEach(function(q){var a2=nu2[q]||[];if(a2.filter(Boolean).length>o[q].filter(Boolean).length)o[q]=a2});o.z=Math.max(o.z,nu2.z|0);o.k=Math.max(o.k,nu2.k|0);if(nu2.g){if(o.g)o.g.won=Math.max(o.g.won,nu2.g.won);else o.g=nu2.g}if(nu2.v[2][0]||(nu2.rij&&!nu2.rij.length))o.rij=[];
+ var bij8=nu2.open===8||(o.b4[0]&&!o.bk4);st=o;st.open=Math.min(4,st.klaar);if(bij8&&!st.bk4){st.b4=[true,true,true,true,true,true];st.open=8}
+ gevierd=false;fb=null;vlieg=[];$("naam").value=st.naam;alles();melding("Welkom terug"+(st.naam?", "+st.naam:"")+"! Alles staat er weer.")})});
+function melding(s2){$("meld").textContent=s2}
+$("naam").value=st.naam;
+$("naam").addEventListener("input",function(){st.naam=this.value.trim();save();if(gevierd)card()});
+var zeker=false;
+$("reset").addEventListener("click",function(){if(!zeker){zeker=true;this.textContent="Zeker weten? Klik nog een keer, dan is alles weg.";return}
+ zeker=false;this.textContent="Opnieuw beginnen";st={naam:"",klaar:0,open:0,v:[[],[],[],[],[]],rij:null};zk=null;vs=0;lijn=[];vol=false;gevierd=false;fb=null;vlieg=[];$("naam").value="";alles()});
+$("reset").addEventListener("blur",function(){zeker=false;this.textContent="Opnieuw beginnen"});
+
+/* ===== De Nachtwacht ===== */
+var NA=[
+{naam:"De stille tuin",uitleg:"Leg je linker wijsvinger op de <b>F</b> en je rechter op de <b>J</b>. Voel je de streepjes? Kijk zo min mogelijk naar je handen. Typ de letter die de schim draagt.",aantal:18,sec:11,
+ lucht:["#10173a","#1b2452","#2c3570","#47498a","#6b5f9e"],maan:"#f4efcf",ver:"#262e66",mid:"#171c42",grond:"#0d1029",rand:"#4f62b5",weer:"vuur",lijf:"#0b0d1f",rim:"#8fb4ff",oog:"#ffe27a"},
+{naam:"Het bamboebos",uitleg:"Nu doen alle letters mee. Weet je een letter niet te vinden? Wacht even, dan licht de toets op.",aantal:24,sec:10,
+ lucht:["#06231f","#0b3a33","#145247","#2a7360","#5b9b78"],maan:"#e7f7c9",ver:"#0f463c",mid:"#08302a",grond:"#041713",rand:"#4fa67e",weer:"blad",lijf:"#04140f",rim:"#9bf0b4",oog:"#ffb84d"},
+{naam:"De regenpoort",uitleg:"De schimmen dragen hele woorden. Typ ze letter voor letter. Elke letter is een werpster.",aantal:14,sec:19,
+ lucht:["#141a24","#222c3b","#344256","#4c5f74","#6d8092"],maan:"#cfdbe6",ver:"#2b3747",mid:"#1b2330",grond:"#0c1118",rand:"#7d98b3",weer:"regen",lijf:"#080b10",rim:"#b5d3f0",oog:"#7ff0ff"},
+{naam:"De sneeuwpas",uitleg:"Geheime combinaties! Houd <b>Ctrl</b> ingedrukt en druk op de letter. <b>C</b> is kopi\u00ebren, <b>X</b> is knippen, <b>V</b> is plakken, <b>Z</b> is terugdraaien en <b>A</b> is alles kiezen.",aantal:16,sec:14,
+ lucht:["#1a1740","#2f2a66","#54479a","#8770bd","#c3a3d4"],maan:"#fff6ff",ver:"#6a5ba6",mid:"#3a327a",grond:"#cfd8f0",rand:"#ffffff",weer:"sneeuw",lijf:"#120e30",rim:"#e8dcff",oog:"#ff8fb3"},
+{naam:"De Vervalser",uitleg:"Hij stuurt valse berichten naar de dojo. Sla ze weg met alles wat je hebt geleerd. En kijk goed wie er achter dat masker zit.",aantal:11,sec:32,
+ lucht:["#1d0510","#3d0a1a","#6e1424","#a8282c","#d9583a"],maan:"#ffb08a",ver:"#4a0f20",mid:"#2b0814",grond:"#140309",rand:"#e0663f",weer:"vonk",lijf:"#0e0206",rim:"#ff9a76",oog:"#ffe27a"}];
+var WD="map muis ster dojo scherm toets ninja bestand venster opslaan kopie laptop zoeken pijl klik rechts tekst plaatje usb game vinger hoek wissen enter internet".split(" ");
+var LOK=["gratis","snel","klik","prijs","betaal","winnaar"],SC=[["kopi\u00ebren","c"],["plakken","v"],["knippen","x"],["terugdraaien","z"],["alles kiezen","a"]],ZIN="mijn wachtwoord deel ik nooit";
+var VI={};[["qaz","linker pink","#e2574c"],["wsx","linker ringvinger","#f0913a"],["edc","linker middelvinger","#e8c93c"],["rfvtgb","linker wijsvinger","#58b368"],["yhnujm","rechter wijsvinger","#3fa7b5"],["ik","rechter middelvinger","#5b7fe0"],["ol","rechter ringvinger","#9a6fe0"],["p","rechter pink","#d667b0"]].forEach(function(v){v[0].split("").forEach(function(l){VI[l]=v})});
+var SCH=["....DDDDDD....","..DDDDDDDDDD..",".DDDDDDDDDDDD.",".DDDDDDDDDDDD.","DDEEDDDDEEDDDD","DDEEDDDDEEDDDD","DDDDDDDDDDDDDD","DDDDDDDDDDDDDD",".DDDDDDDDDDDD.","DDDDDDDDDDDDDD","DDDDDDDDDDDDDD","DD.DDD.DDD.DDD","D...DD..DD...D","....D....D...."];
+var BRF=["RRRRRRRRRRRRRR","RWWWWWWWWWWWWR","RRWWWWWWWWWWRR","RWRWWWWWWWWRWR","RWWRWWWWWWRWWR","RWWWRWWWWRWWWR","RWWWWRRRRWWWWR","RWWWWWWWWWWWWR","RWWWWWWWWWWWWR","RRRRRRRRRRRRRR"];
+var MSK=["RR..............RR","RRR............RRR",".RWW..........WWR.",".WWWWWWWWWWWWWWWW.",".WWWWWWWWWWWWWWWW.","WWWRRWWWWWWWWRRWWW","WWRRRRWWWWWWRRRRWW","WWWXXXWWWWWWXXXWWW","WWWXXWWWWWWWWXXWWW","WWWWWWWWXXWWWWWWWW",".WWWWWWWXXWWWWWWW.",".WWRWWWWWWWWWWRWW.","..WRRWWWWWWWWRRW..","...WRRRRRRRRRRW...","....WWWWWWWWWW....","......WWWWWW......"];
+var TAN=["..BB......BB..",".BTTB....BTTB.",".BTTTBBBBTTTB.",".BTTTTTTTTTTB.","BTKKKTTTTKKKTB","BTKWKKTTKKWKTB","BTTKKTKKTKKTTB","BTTTTTKKTTTTTB",".BTTTTTTTTTTB.","..BBTTTTTTBB..",".BTTTLLLLTTTB.",".BTTLLLLLLTTB.","..BBB.BB.BBB.."];
+var spelOpen=false,S=null,lo=document.createElement("canvas"),L=lo.getContext("2d"),hi=$("wereld").getContext("2d"),bg=null;
+function G(){return st.g||(st.g={won:0,fout:{},tempo:[1,1,1,1,1],stil:false})}
+function mag(i){return st.klaar>=i&&G().won>=i}
+function nachten(){
+ $("nachten").innerHTML=NA.map(function(n,i){var ok=mag(i),won=i<G().won;
+  return '<li><button type="button" class="nacht" data-n="'+i+'"'+(ok?"":" disabled")+'><canvas width="24" height="24" aria-hidden="true"></canvas><b>'+(ok?n.naam:"Nacht "+(i+1))+'</b>'+(won?"bewaakt":ok?"speel":st.klaar<i?"open met de "+["","witte","gele","oranje","groene"][i]+" band":"eerst nacht "+i)+'</button></li>'}).join("");
+ $("nachten").querySelectorAll("canvas").forEach(function(k,i){var x=k.getContext("2d"),q;for(q=-10;q<=10;q++){var w=Math.floor(Math.sqrt(100-q*q));x.fillStyle=mag(i)?NA[i].maan:"#4a5390";x.fillRect(12-w,12+q,w*2,1)}
+  x.fillStyle="rgba(20,26,63,.22)";[[7,8,4,3],[14,6,3,2],[13,14,5,4],[6,16,3,2]].forEach(function(p){x.fillRect(p[0],p[1],p[2],p[3])});if(i<G().won){x.fillStyle="#b3341f";[[7,12],[8,13],[9,14],[10,15],[11,14],[12,13],[13,12],[14,11],[15,10],[16,9]].forEach(function(p){x.fillRect(p[0],p[1],2,3)})}})}
+/* geluid: alles wordt ter plekke gemaakt */
+var A=null,stap=0,straks=0,wijs=[];
+function toon(f,d,ty,v,to,wacht){if(!A||G().stil)return;var o=A.createOscillator(),g=A.createGain(),s=A.currentTime+(wacht||0);o.type=ty;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(A.destination);o.start(s);o.stop(s+d)}
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+function componeer(n){var z=n*97+13,sc=[62,63,67,69,70,74,75,79],p=3;function rnd(){z=(z*1103515245+12345)%2147483648;return z/2147483648}wijs=[];for(var i=0;i<64;i++){p=Math.max(0,Math.min(7,p+Math.floor(rnd()*5)-2));wijs.push(rnd()<(i%4===0?.85:.42)?sc[p]:0)}for(i=32;i<48;i++)wijs[i]=wijs[i-32];stap=0;straks=0}
+function muziek(){if(!A||!S||S.fase!=="spel"||S.pauze)return;if(straks<A.currentTime)straks=A.currentTime+.05;while(straks<A.currentTime+.15){var w=straks-A.currentTime,m=wijs[stap%64];if(m)toon(hz(m),.28,"square",.022,0,w);if(stap%8===0)toon(hz([38,38,34,33][Math.floor(stap/16)%4]),.6,"triangle",.09,0,w);if(stap%4===2)toon(1800,.03,"square",.006,900,w);stap++;straks+=S.n===4?.14:.185-S.n*.01}}
+/* tekenen */
+function px(x,y,w,h,f){L.fillStyle=f;L.fillRect(Math.round(x),Math.round(y),w,h)}
+function plaat(R,k,s,flits){var e=document.createElement("canvas");e.width=R[0].length*s;e.height=R.length*s;var x=e.getContext("2d");R.forEach(function(rij,j){for(var i=0;i<rij.length;i++){var c=rij[i];if(c===".")continue;var rand=c==="D"&&(i===0||rij[i-1]==="."||!R[j-1]||R[j-1][i]===".");x.fillStyle=flits||(rand?k.rim:k[c]);x.fillRect(i*s,j*s,s,s)}});return e}
+function pagode(x,y,n,b,f,licht){for(var i=0;i<n;i++){var w=b-i*8,h=14;for(var j=0;j<6;j++)px(x-w/2-6+j*2,y-h-j,w+12-j*4,1,f);px(x-w/2-8,y-h-2,3,2,f);px(x+w/2+5,y-h-2,3,2,f);px(x-w/2,y-h,w,h,f);if(licht)for(j=-1;j<2;j++)px(x+j*8-1,y-h+5,3,5,licht);y-=h+5}px(x-1,y-9,2,10,f)}
+function decor(n,W,H,P){
+ var b=document.createElement("canvas"),oud=L,i,j,g=H-24;b.width=W;b.height=H;L=b.getContext("2d");var bh=g/P.lucht.length;
+ P.lucht.forEach(function(f,k){px(0,Math.floor(k*bh),W,Math.ceil(bh)+1,f);if(k)for(i=0;i<W;i+=2){px(i+(k%2),Math.floor(k*bh)-1,1,1,f);px(i+1-(k%2),Math.floor(k*bh)-3,i%4?1:0,1,f)}});
+ for(i=0;i<90;i++)px(Math.abs(Math.sin(i*12.9898+n)*43758.5453)%1*W,Math.abs(Math.sin(i*78.233+n)*24634.6345)%1*g*.6,1,1,i%5?"rgba(255,255,255,.45)":"#fff");
+ var mr=n===4?34:24,mx=Math.round(W*.6),my=Math.round(g*.36);[[mr+9,.08],[mr+5,.13],[mr+2,.2]].forEach(function(q){L.globalAlpha=q[1];for(i=-q[0];i<=q[0];i++){var w=Math.floor(Math.sqrt(q[0]*q[0]-i*i));px(mx-w,my+i,w*2,1,P.maan)}});L.globalAlpha=1;
+ for(i=-mr;i<=mr;i++){var w=Math.floor(Math.sqrt(mr*mr-i*i));px(mx-w,my+i,w*2,1,P.maan)}
+ L.globalAlpha=.13;[[-12,-9,9,6],[4,-14,6,4],[3,4,11,8],[-15,7,6,5],[-3,-1,4,3]].forEach(function(q){px(mx+q[0],my+q[1],q[2],q[3],"#201838")});L.globalAlpha=1;
+ for(i=0;i<W;i++){var h=Math.abs(Math.sin(i*.013+n)*26+Math.sin(i*.041+n*2)*9)+16;px(i,g-Math.round(h/2)*2,1,h+2,P.ver)}
+ if(n===1)for(i=0;i<W/13;i++){var bx=i*13+(i*7)%5,bw=2+i%3;px(bx,0,bw,g,i%2?P.mid:"#0c3f35");for(j=(i*11)%17;j<g;j+=17)px(bx-1,j,bw+2,1,P.grond);px(bx+bw,(i*29)%Math.floor(g*.7),7,1,P.mid);px(bx+bw+2,(i*29)%Math.floor(g*.7)+1,7,1,P.mid)}
+ else{pagode(W*.33,g,3,46,P.mid,"#ffce6a");pagode(W*.86,g,n===2?2:4,40,P.mid,n===4?"#ff7a4a":"#ffce6a")}
+ if(n===2||n===0){var tx=W*.5;px(tx-26,g-46,5,46,"#7a2a28");px(tx+22,g-46,5,46,"#7a2a28");px(tx-36,g-52,73,5,"#7a2a28");px(tx-40,g-54,81,2,"#4a1820");px(tx-28,g-40,57,3,"#7a2a28")}
+ px(0,g,W,H-g,P.grond);px(0,g,W,2,P.rand);for(i=0;i<W;i+=9)px(i+(i*7)%6,g+5+(i*13)%14,3,1,P.rand);
+ L=oud;return b}
+function ninja2(x,y,band,s,glans){figuur(px,x,y,band,s,glans)}
+function lamp(x,y,aan){px(x+4,y-4,1,4,"#15111d");px(x+1,y,7,1,"#15111d");px(x,y+1,9,9,aan?"#ff8a3a":"#3a3448");px(x+2,y+2,5,7,aan?"#ffd98a":"#4a4458");px(x+1,y+10,7,1,"#15111d");if(aan){L.globalAlpha=.10+.03*Math.sin(S.t/170+x);px(x-9,y-6,27,24,"#ffb04a");px(x-5,y-3,19,18,"#ffb04a");L.globalAlpha=1}}
+function meet(){var k=$("wereld"),d=window.devicePixelRatio||1,w=Math.max(300,k.clientWidth*d),h=Math.max(150,k.clientHeight*d),s=Math.max(1,Math.floor(Math.min(h/150,w/330)));k.width=w;k.height=h;lo.width=Math.ceil(w/s);lo.height=Math.ceil(h/s);if(S){S.s=s;S.W=lo.width;S.H=lo.height;S.g=S.H-24;bg=decor(S.n,S.W,S.H,NA[S.n])}}
+/* verloop */
+function open(n){spelOpen=true;$("spel").hidden=false;document.body.style.overflow="hidden";try{A=A||new (window.AudioContext||window.webkitAudioContext)();A.resume()}catch(e){}
+ var P=NA[n];S={n:n,t:0,fase:"intro",vij:[],deel:[],ster:[],weer:[],lamp:4,reeks:0,best:0,goed:0,mis:0,komt:0,weg:0,schud:0,flits:0,traag:0,worp:0,boos:0,zin:0,laatste:"",misT:{},praat:"",praatT:0,beeld:n===4?plaat(BRF,{R:"#b3341f",W:"#fff4e0"},2):plaat(SCH,{D:P.lijf,E:P.oog,rim:P.rim},2),wit:plaat(n===4?BRF:SCH,{},2,"#ffffff"),masker:plaat(MSK,{R:"#c4261c",W:"#fff4e6",X:"#1d0510"},3),mwit:plaat(MSK,{},3,"#ffffff"),tan:plaat(TAN,{B:"#3a241c",T:"#a8754a",K:"#2a1814",W:"#fff",L:"#efd2a4"},3)};
+ meet();for(var i=0;i<({regen:190,sneeuw:120,vonk:80,blad:60}[P.weer]||40);i++)S.weer.push({x:Math.random()*S.W,y:Math.random()*S.H,v:.5+Math.random(),f:Math.random()*6});
+ componeer(n);$("titel").textContent="Nacht "+(n+1)+": "+P.naam;toets(null);knop();stand();
+ paneel('<h2 tabindex="-1">'+P.naam+'</h2><p>'+P.uitleg+'</p><p>Laat de vier lampen niet doven.</p><button type="button" class="btn" data-a="start">Start de wacht</button> <button type="button" class="btn alt" data-a="stop">Hoofdmenu</button>')}
+function sluit(){spelOpen=false;S=null;$("spel").hidden=true;document.body.style.overflow="";alles(null);var b=document.querySelector('.nacht:not(:disabled)');if(b)b.focus({preventScroll:true})}
+function paneel(h){$("paneel").hidden=!h;$("pin").innerHTML=h||"";if(h){var b=$("pin").querySelector("button");if(b)b.focus()}else $("wereld").focus()}
+function knop(){$("geluid").textContent=G().stil?"Geluid aan":"Geluid uit"}
+function stand(){if(!S)return;var n=S.goed+S.mis;$("stand").textContent=S.reeks>=5?"Reeks: "+S.reeks:""}
+function pauze(){if(!S||S.fase!=="spel"&&!S.pauze)return;S.pauze=!S.pauze;paneel(S.pauze?'<h2>Pauze</h2><p>De schimmen wachten op je.</p><div class="foot"><button type="button" class="btn" data-a="door">Verder</button><button type="button" class="btn alt" data-a="stop">Hoofdmenu</button></div>':"")}
+function kies(l){var F=G().fout,som=0,i;l.forEach(function(x){som+=1+Math.min(6,(F[x]||0)*2)});var r2=Math.random()*som;for(i=0;i<l.length;i++){r2-=1+Math.min(6,(F[l[i]]||0)*2);if(r2<=0)return l[i]}return l[0]}
+function nieuw(){var n=S.n,bezet=S.vij.map(function(v){return v.sc||v.w[0]}),v={i:0,y:0,f:Math.random()*6,geb:S.t};
+ function vrij(x){return bezet.indexOf(x)<0&&x!==S.laatste}
+ if(n<2)v.w=kies((n?"qwertyuiopasdfghjklzxcvbnm":"fjdksla").split("").filter(vrij));
+ else if(n===2||n===4&&S.komt<6){var lijst=n===4?[LOK[S.komt]]:WD.filter(function(w){return vrij(w[0])&&w!==S.lw});v.w=lijst[Math.floor(Math.random()*lijst.length)];S.lw=v.w}
+ else{var sc=SC.filter(function(q){return vrij(q[1])});if(n===4||S.komt<5)sc=[SC[n===4?S.komt-6:S.komt]];else sc=[sc[Math.floor(Math.random()*sc.length)]];v.w=sc[0][0];v.sc=sc[0][1]}
+ S.laatste=v.sc||v.w[0];v.x=n===4?S.W-92:S.W+4;v.y=S.g-32-(S.komt%3)*(n===4?16:13)-(n===4?6:0);S.komt++;S.vij.push(v)}
+function doel(){if(S.slot&&S.vij.indexOf(S.slot)>=0)return S.slot;return S.vij.filter(function(v){return !v.dood}).sort(function(a,b){return a.x-b.x})[0]}
+function verwacht(){if(S.fase!=="spel")return null;if(S.eind==="zin")return {k:ZIN[S.zin]};var d=doel();return d?{k:d.sc||d.w[d.i],ctrl:!!d.sc,d:d}:null}
+function toets(v){var sl=v?(v.ctrl?"^":"")+v.k:"";if(S&&S.sl===sl)return;if(S)S.sl=sl;document.querySelectorAll("#bord .aan").forEach(function(e){e.classList.remove("aan")});if(!v){$("vinger").textContent="";return}
+ var e=$("bord").querySelector('[data-t="'+v.k+'"]');if(e)e.classList.add("aan");if(v.ctrl)$("bord").querySelector('[data-t="ctrl"]').classList.add("aan");
+ $("vinger").textContent=v.ctrl?"Houd Ctrl vast en druk op "+v.k.toUpperCase():v.k===" "?"Spatie: met je duim":v.k.toUpperCase()+": "+VI[v.k][1]}
+function gooi2(x,y,klap){S.ster.push({x:92,y:S.g-30,dx:x,dy:y,klap:klap,goud:S.reeks>=10});S.worp=130;toon(900,.09,"sawtooth",.03,220)}
+function spat(b,x,y,k,n){if(rustig)return;var d=b.getContext("2d").getImageData(0,0,b.width,b.height).data;for(var j=0;j<b.height;j+=2)for(var i=0;i<b.width;i+=2){var q=(j*b.width+i)*4;if(d[q+3]&&Math.random()<k)S.deel.push({x:x+i,y:y+j,vx:.02+Math.random()*.16*n,vy:-.13+Math.random()*.16,l:500+Math.random()*700,f:"rgb("+d[q]+","+d[q+1]+","+d[q+2]+")"})}}
+function raak(){S.goed++;S.reeks++;S.best=Math.max(S.best,S.reeks);stand()}
+function mis(k){S.mis++;S.reeks=0;S.schud=rustig?0:90;if(k&&k!==" "){S.misT[k]=(S.misT[k]||0)+1;G().fout[k]=Math.min(4,(G().fout[k]||0)+1)}toon(130,.16,"square",.04,90);stand()}
+function wis(k){var F=G().fout;if(F[k]){F[k]-=.5;if(F[k]<=0)delete F[k]}}
+function zeg(s){S.praat=s;S.praatT=3400}
+function typ(k,ctrl){if(!S||S.fase!=="spel"||S.pauze)return;
+ if(S.eind){if(S.eind!=="zin"||ctrl)return;if(k===ZIN[S.zin]){S.zin++;raak();gooi2(S.W-60+Math.random()*24-12,S.g-60+Math.random()*24-12,"baas");if(S.zin===ZIN.length)S.eind="klap",S.eT=0}else mis(ZIN[S.zin]);return}
+ var lijst=S.vij.filter(function(v){return !v.dood}).sort(function(a,b){return a.x-b.x}),v=null;
+ if(ctrl)v=lijst.filter(function(q){return q.sc===k})[0];
+ else if(S.slot&&lijst.indexOf(S.slot)>=0){if(S.slot.w[S.slot.i]===k)v=S.slot}
+ else v=lijst.filter(function(q){return !q.sc&&q.w[0]===k})[0];
+ if(!v){if(!lijst.length)return;var d=doel();if(d.sc&&!ctrl&&k===d.sc){zegH("Bijna! Houd eerst Ctrl ingedrukt.");return}mis(d.sc||d.w[d.i]);return}
+ raak();wis(k);if(v.sc)v.i=v.w.length;else{v.i++;S.slot=v}
+ var af=v.i>=v.w.length;if(af){v.dood=true;S.slot=null;var W0=S.W-110;if(v.x>90+W0*.45)G().tempo[S.n]=Math.min(2.6,G().tempo[S.n]*1.035)}
+ gooi2(v.x+14,v.y+14,af?v:null)}
+function zegH(s){$("vinger").textContent=s;S.sl="?";S.hT=1500}
+function klap(v){S.vij.splice(S.vij.indexOf(v),1);S.weg++;spat(S.beeld,v.x,v.y,.8,1);S.schud=rustig?0:120;toon(420,.18,"triangle",.12,70);toon(1200+Math.min(12,S.reeks)*70,.08,"square",.025);
+ if(S.n===4){S.boos=220;if(S.weg===6)zeg("Grr! Dan maar geheime tekens!")}
+ eindig()}
+function eindig(){if(S.fase!=="spel"||S.komt<NA[S.n].aantal||S.vij.length)return;if(S.n===4){if(!S.eind){S.eind="zin";zeg("Nee! Niet aan mijn masker zitten!")}return}S.fase="uit";S.eT=0;S.traag=700;S.flits=rustig?0:180}
+function doof(v){if(st.bk3&&!S.draak){S.draak=true;S.vuur=700;S.vij.splice(S.vij.indexOf(v),1);if(S.slot===v)S.slot=null;S.weg++;spat(S.beeld,v.x,v.y,.9,.6);S.schud=rustig?0:200;toon(160,.7,"sawtooth",.1,900);eindig();return}S.vij.splice(S.vij.indexOf(v),1);if(S.slot===v)S.slot=null;S.weg++;S.lamp--;S.reeks=0;S.schud=rustig?0:260;G().tempo[S.n]=Math.max(.5,G().tempo[S.n]*.8);toon(220,.5,"sawtooth",.07,50);stand();if(S.lamp<=0){S.fase="donker";S.eT=0;S.vij=[]}else eindig()}
+function klaarN(won){var m=Object.keys(S.misT).sort(function(a,b){return S.misT[b]-S.misT[a]}).slice(0,4),n=S.n,p=Math.round(100*S.goed/Math.max(1,S.goed+S.mis));
+ toets(null);S.fase="klaar";if(won)G().won=Math.max(G().won,n+1);save();
+ var h='<h2 tabindex="-1">'+(won?(n===4?"De Vervalser is ontmaskerd!":"De dojo is veilig!"):"De lampen zijn uit")+'</h2>';
+ h+=won?'<p><b>'+p+'% raak.</b> Langste reeks: '+S.best+'.'+(m.length?' Lastige toetsen: <b>'+m.join(", ").toUpperCase()+'</b>. Die komen de volgende keer vaker langs.':' Geen enkele misser!')+'</p>':'<p>De schimmen lopen de volgende keer langzamer. Kijk naar de gele toets en neem rustig de tijd.</p>';
+ if(won&&n===4)h+='<p>Het was een wasbeerhond met een te groot masker. Als dank krijg je een zelfgemaakte achtergrond voor je bureaublad. Bewaar hem, zoek hem op in de map <b>Downloads</b>, klik er met rechts op en kies <b>Als bureaubladachtergrond instellen</b>.</p>';
+ h+='<div class="foot">'+(won&&n===4?'<button type="button" class="btn" data-a="schat">Bewaar mijn achtergrond</button>':won&&mag(n+1)?'<button type="button" class="btn" data-a="volgende">Naar nacht '+(n+2)+'</button>':"")+'<button type="button" class="btn'+(won?" alt":"")+'" data-a="weer">Nog een keer</button><button type="button" class="btn alt" data-a="stop">Hoofdmenu</button></div>';
+ if(won&&n<4&&!mag(n+1))h+='<p style="margin-top:14px">Nacht '+(n+2)+' gaat open met de '+["witte","gele","oranje","groene"][n]+' band.</p>';
+ paneel(h);if(won)[62,67,69,74,79].forEach(function(q,i){toon(hz(q),.3,"square",.05,0,i*.11)})}
+function schat(){var W=480,H=270,P={lucht:["#2a2f6b","#5a3f86","#a3527f","#e67a5c","#ffc06a"],maan:"#fff1c4",ver:"#6b3a6e",mid:"#3a2150",grond:"#1d1330",rand:"#ffb35a"},b=decor(4,W,H,P),k=document.createElement("canvas"),oud=L;k.width=1920;k.height=1080;L=b.getContext("2d");
+ for(var i=0;i<14;i++)px(96-i*5,205+i*3,120+i*10,3,i%2?"#241636":"#2e1c44");px(26,246,260,24,"#1d1330");ninja2(120,206-N.length*5,M[Math.max(0,st.klaar-1)].kleur,5);
+ for(i=0;i<60;i++)px((i*83)%W,(i*47)%230,2+i%2,1+i%2,i%3?"#ffb7c5":"#ffd9e0");L=oud;var x=k.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(b,0,0,1920,1080);if(st.naam){x.font="32px Pixel";x.fillStyle="#ffce6a";x.textAlign="right";x.fillText(st.naam,1870,1050)}
+ k.toBlob(function(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="ninja-achtergrond.png";a.click()})}
+function stapS(dt){var d=dt,P=NA[S.n],i;S.t+=d;if(S.traag>0){S.traag-=d;d*=.3}
+ ["vuur","schud","flits","worp","boos","praatT","hT"].forEach(function(q){if(S[q]>0)S[q]-=dt});
+ S.weer.forEach(function(p){var w=P.weer;if(w==="regen"){p.x-=.05*dt;p.y+=.32*p.v*dt}else if(w==="vonk"){p.x+=Math.sin(S.t/400+p.f)*.02*dt;p.y-=.03*p.v*dt}else if(w==="vuur"){p.x+=Math.sin(S.t/900+p.f)*.012*dt;p.y+=Math.cos(S.t/700+p.f*2)*.008*dt}else{p.x+=(Math.sin(S.t/800+p.f)*.02-.012)*dt;p.y+=.022*p.v*dt}p.x=(p.x+S.W)%S.W;p.y=(p.y+S.H)%S.H});
+ S.deel=S.deel.filter(function(p){p.l-=d;p.vy+=.00022*d;p.x+=p.vx*d;p.y+=p.vy*d;return p.l>0});
+ S.ster=S.ster.filter(function(p){var dx=p.dx-p.x,dy=p.dy-p.y,a=Math.sqrt(dx*dx+dy*dy),v=.75*dt;p.r=(p.r||0)+dt;if(a<=v){if(p.klap==="baas"){S.boos=160;toon(500,.1,"triangle",.09,120)}else if(p.klap)klap(p.klap);else toon(600,.06,"triangle",.07,300);return false}p.x+=dx/a*v;p.y+=dy/a*v;return true});
+ if(!S)return;
+ if(S.fase==="spel"){var T=G().tempo[S.n],v=(S.W-110)/(P.sec*1000)*T,leef=S.vij.length,lst=S.vij[leef-1],mx=S.n===4?1+(T>1.3):1+(T>.95)+(T>1.4)+(T>1.9);
+  if(S.komt<P.aantal&&!(S.n===4&&S.komt===6&&leef)&&(leef===0||leef<mx&&lst.x<S.W*(T>1.4?.72:.6)))nieuw();
+  S.vij.slice().forEach(function(q){if(!q.dood)q.x-=v*d;if(q.x<84&&!q.dood)doof(q)});
+  if(S.fase==="spel"){var w=verwacht(),geb=w&&w.d?S.t-w.d.geb:9e9,wacht=S.n===0?0:S.n===1?1800:S.n===2?1500:S.komt<=5&&S.n===3?0:2600;if(w&&w.d&&w.d===S.slot)geb=S.t-(S.lt||0);if(!(S.hT>0))toets(w&&(geb>wacht)?w:null);$("spel").dataset.doel=w?(w.ctrl?"^":"")+w.k:""}
+  if(S.eind==="klap"){S.eT+=dt;if(S.eT>450&&!S.onth){S.onth=true;S.flits=rustig?0:260;S.traag=600;spat(S.masker,S.W-88,S.g-86,.9,.8);S.schud=rustig?0:400;toon(80,.9,"sawtooth",.12,30);zeg("Ok\u00e9, ok\u00e9. Je hebt me door...")}if(S.eT>4200)klaarN(true)}
+ }else if(S.fase==="uit"){S.eT+=dt;if(S.eT>1500)klaarN(true)}else if(S.fase==="donker"){S.eT+=dt;if(S.eT>1300)klaarN(false)}}
+function beeld(){var P=NA[S.n],W=S.W,H=S.H,g=S.g,i;L.drawImage(bg,0,0);
+ S.weer.forEach(function(p){var w=P.weer;if(w==="regen")px(p.x,p.y,1,6,"rgba(190,215,240,.55)");else if(w==="sneeuw")px(p.x,p.y,p.v>1?2:1,p.v>1?2:1,"#fff");else if(w==="blad")px(p.x,p.y,3,1,"#9bd67a");else if(w==="vonk")px(p.x,p.y,1,2,"#ffb04a");else if(p.y<g&&Math.sin(S.t/300+p.f)>0){L.globalAlpha=.25;px(p.x-1,p.y-1,3,3,"#ffe27a");L.globalAlpha=1;px(p.x,p.y,1,1,"#fff6b0")}});
+ /* poort en lampen */
+ px(4,g-78,4,78,"#3b1f3f");px(76,g-78,4,78,"#3b1f3f");px(0,g-82,86,4,"#5a2a3e");for(i=0;i<4;i++)lamp(12+i*17,g-72,i<S.lamp);if(st.bk)kat(px,50,g-96);if(st.bk2)uil(px,16,g-102);if(st.bk3){var dy=g-112+Math.sin(S.t/420)*5;draak(px,92,dy,true);if(S.vuur>0){for(i=0;i<26;i++)px(122+i*3+Math.random()*4,dy+6+i*2.6+Math.random()*(4+i/2),3+i/8,3,["#fff2b0","#ffce3a","#ff7a2a","#c4261c"][Math.min(3,Math.floor(i/7))])}}
+ var band=st.klaar?M[st.klaar-1].kleur:"#9a8f86",hop=S.fase==="uit"&&!rustig?Math.abs(Math.sin(S.eT/200))*10:0,ny=g-40-hop+(S.t%900<450?0:1),nx=40+(S.worp>0?5:0);
+ px(42,g,34,2,"rgba(0,0,0,.45)");if(S.reeks>=10&&!rustig){for(i=0;i<7;i++){var a=S.t/90+i*1.7;px(nx+4+(i*5)%30,ny+34-((a*5)%40),2,3,i%2?"#ffce3a":"#ff7a2a")}}
+ if(S.worp>70&&!rustig){L.globalAlpha=.3;ninja2(nx-7,ny,band,2,"#9fb4ff");L.globalAlpha=1}
+ ninja2(nx,ny,band,2);if(S.worp>0)px(nx+30,ny+22,9,3,huid());
+ if(S.n===4){var bx=W-88,by=g-86+Math.sin(S.t/420)*(S.eind?1:4);if(!S.onth){for(i=0;i<38;i++){var bw=26+i*.7+Math.sin(S.t/180+i/4)*2;px(bx+27-bw/1.5,by+42+i,bw*1.33,1,i%7<2?"#2b0814":"#170308")}L.drawImage(S.boos>150?S.mwit:S.masker,Math.round(bx+(S.boos>0?Math.sin(S.t/12)*2:0)),Math.round(by));
+   var sch=S.eind?6+Math.floor(S.zin/3):Math.floor(S.weg/2);for(i=0;i<sch;i++)px(bx+27+[0,2,3,1,-2,-4,6,8,10,12,-7,-9,-12,14,16,5][i],by+6+[0,3,6,9,12,15,8,11,13,17,17,20,22,20,24,27][i],3,3,"#1d0510")}
+  else L.drawImage(S.tan,Math.round(bx+6),g-39)}
+ S.vij.forEach(function(v){var y=v.y+Math.sin(S.t/260+v.f)*3;v.ty=y;px(v.x+3,g+1,22,2,"rgba(0,0,0,.35)");if(S.n<4){L.globalAlpha=.25;L.drawImage(S.beeld,Math.round(v.x+6),Math.round(y));L.globalAlpha=1}L.drawImage(v.dood?S.wit:S.beeld,Math.round(v.x),Math.round(y))});
+ S.deel.forEach(function(p){if(p.l>220||p.l%60>30)px(p.x,p.y,2,2,p.f)});
+ S.ster.forEach(function(p){var f=p.goud?"#ffd24a":"#e8edf5",x=Math.round(p.x),y=Math.round(p.y);if(Math.floor(p.r/40)%2){px(x-1,y-5,3,11,f);px(x-5,y-1,11,3,f)}else for(var q=-4;q<=4;q++){px(x+q,y+q,2,2,f);px(x+q,y-q,2,2,f)}L.globalAlpha=.4;px(x-14,y,9,1,f);L.globalAlpha=1});
+ if(S.fase==="donker"){L.globalAlpha=Math.min(.7,S.eT/1300);px(0,0,W,H,"#05060f");L.globalAlpha=1}
+ if(S.flits>0){L.globalAlpha=Math.min(.75,S.flits/260);px(0,0,W,H,"#fff");L.globalAlpha=1}
+ var s=S.s,sx=S.schud>0?Math.round(Math.sin(S.t/9)*S.schud/90):0;hi.imageSmoothingEnabled=false;hi.setTransform(1,0,0,1,0,0);hi.fillStyle="#0a0c1c";hi.fillRect(0,0,$("wereld").width,$("wereld").height);hi.drawImage(lo,sx*s,0,W*s,H*s);
+ function bordje(t2,n,x,y,gr,slot){hi.font=gr*s+"px Pixel";var cw=gr*s,b=t2.length*cw+8*s,X=Math.max(4*s,Math.min(x*s-b/2,W*s-b-4*s)),Y=Math.max(3*s,y*s);hi.fillStyle=slot?"#ffce3a":"#f4efcf";hi.fillRect(X-s,Y-s,b+2*s,(gr+8)*s);hi.fillStyle="#0d1029";hi.fillRect(X,Y,b,(gr+6)*s);hi.textBaseline="top";for(var i=0;i<t2.length;i++){hi.fillStyle=i<n?"#6b76b0":i===n&&slot?"#ffce3a":"#ffffff";hi.fillText(t2[i],X+4*s+i*cw,Y+3.5*s)}}
+ if(S.fase==="spel"){S.vij.forEach(function(v){if(!v.dood)bordje(S.n<2?v.w.toUpperCase():v.w,v.i,v.x+14,v.ty-(S.n<2?20:16),S.n<2?12:8,v===doel())});
+  if(S.eind==="zin")bordje(ZIN,S.zin,W/2,g-104,8,true)}
+ if(S.praatT>0&&S.fase==="spel"){hi.font=6*s+"px Pixel";var lb=S.praat.length*6*s+10*s;hi.fillStyle="#fff4e6";hi.fillRect(W*s-lb-6*s,4*s,lb,15*s);hi.fillStyle="#8c1c12";hi.textBaseline="top";hi.fillText(S.praat,W*s-lb-s,9*s)}}
+var vt=0;
+function lusS(nu){if(spelOpen&&S){var dt=Math.min(50,nu-(vt||nu));if(!S.pauze){stapS(dt);muziek()}if(S)beeld()}vt=nu;requestAnimationFrame(lusS)}
+$("bord").innerHTML=["qwertyuiop","asdfghjkl","^zxcvbnm"].map(function(rij){return "<div>"+rij.split("").map(function(l){return l==="^"?'<i class="breed" data-t="ctrl">Ctrl</i>':'<i data-t="'+l+'" style="--v:'+VI[l][2]+'">'+l.toUpperCase()+(l==="f"||l==="j"?"\u0332":"")+'</i>'}).join("")+"</div>"}).join("")+'<div><i class="spatie" data-t=" ">spatie</i></div>';
+$("nachten").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&!b.disabled)open(+b.dataset.n)});
+$("pin").addEventListener("click",function(e){var b=e.target.closest("button"),a=b&&b.dataset.a,n=S&&S.n;if(!a)return;
+ if(a==="start"){S.fase="spel";S.lt=0;paneel("");if(n===4)zeg("Wie trapt er in mijn berichten?")}else if(a==="door")pauze();else if(a==="stop")sluit();else if(a==="weer")open(n);else if(a==="volgende")open(n+1);else if(a==="schat")schat()});
+$("menu").addEventListener("click",function(){if(S)sluit()});
+$("pauze").addEventListener("click",function(){if(S&&S.fase==="spel")pauze();else if(S&&S.fase==="intro")$("pin").querySelector("button").focus()});
+$("geluid").addEventListener("click",function(){G().stil=!G().stil;knop();save();if(S&&S.fase==="spel"&&!S.pauze)$("wereld").focus()});
+addEventListener("keydown",function(e){if(!spelOpen||!S)return;
+ if(e.key==="Escape"){e.preventDefault();if(S.fase==="spel")pauze();else if(S.fase==="intro"||S.fase==="klaar")sluit();return}
+ if(e.key==="Tab"){var k=[].slice.call($("spel").querySelectorAll("button")).filter(function(b){return b.offsetParent}),i=k.indexOf(document.activeElement);e.preventDefault();if(k.length)k[(i+(e.shiftKey?-1:1)+k.length)%k.length].focus();return}
+ if(S.fase!=="spel"||S.pauze||e.altKey)return;var l=e.key.toLowerCase();
+ if(e.ctrlKey||e.metaKey){if("cvxza".indexOf(l)>=0&&l.length===1){e.preventDefault();if(!e.repeat){S.lt=S.t;typ(l,true)}}return}
+ if(l.length!==1||document.activeElement.tagName==="BUTTON"&&l===" ")return;e.preventDefault();if(e.repeat)return;S.lt=S.t;typ(l,false)},true);
+addEventListener("blur",function(){if(S&&S.fase==="spel"&&!S.pauze)pauze()});
+addEventListener("resize",function(){if(S)meet()});
+if(document.fonts&&document.fonts.load)document.fonts.load("8px Pixel");
+requestAnimationFrame(lusS);
+
+/* ===== Kleedkamer: lagen over een basisfiguur ===== */
+var PAK=[["blauw","#4456a6","#6c80d0"],["rood","#a5332d","#d4625a"],["groen","#2f7a48","#58aa70"],["paars","#6b3f94","#9a6cc4"],["grijs","#4a5060","#767e92"],["wit","#c9d2e4","#f2f6ff"],["goud","#c8921f","#ffd65c",function(){return st.klaar>=5},"zwarte band"]];
+var HUID=["#ffdcc0","#eab488","#c98a5a","#94603a","#5f3b25"];
+var KEUS=[
+ ["p","Pak",PAK.map(function(q){return [q[0],q[3],q[4]]})],
+ ["h","Huid",[["1"],["2"],["3"],["4"],["5"]]],
+ ["k","Hoofd",[["kap"],["strohoed"],["staart"],["hoorns",function(){return G().won>=3},"nacht 3"],["kattenoren",function(){return !!st.bk},"ninjaposter"]]],
+ ["o","Ogen",[["gewoon"],["streng"],["vizier",function(){return !!st.bk2},"spoor zoeken"],["gloed",function(){return G().won>=5},"nacht 5"]]],
+ ["r","Rug",[["niets"],["zwaard"],["stok"],["cape",function(){return !!st.bk3},"de vesting"]]]];
+var AV0={p:0,h:1,k:0,o:0,r:0};
+function av(){return st.a||AV0}
+function huid(){return HUID[av().h]}
+function mag2(o){return !o[1]||rond||o[1]()}
+function avNet(a){var u={};KEUS.forEach(function(q){var v=a&&a[q[0]];u[q[0]]=v>=0&&v<q[2].length&&v%1===0?v:AV0[q[0]]});return u}
+function figuur(q,x,y,band,s,glans,a,knip){a=a||av();var P=PAK[a.p],K=P[1],k=P[2],O="#140f22",H=HUID[a.h],i,j,wap=Math.floor(Date.now()/280)%2;
+ function z(cx,cy,f,w,h){q(x+cx*s,y+cy*s,s*(w||1),s*(h||1),glans||f)}
+ if(a.r===3)for(j=0;j<9;j++){var br=3+Math.floor(j*.6)+(j>5?wap:0);z(5-br,10+j,a.p===1?"#2b2f55":"#a5232b",br+2);z(5-br,10+j,a.p===1?"#454b80":"#d4484f")}
+ if(a.r===1||a.r===2)for(i=0;i<20;i++){var lx=-2+i,ly=19-Math.round(i*.62);if(a.r===2)z(lx,ly,i%5?"#8a5a34":"#5b3a24",1,2);else z(lx,ly,i<14?"#2a2030":i===14?"#e8b93a":i%2?"#d9d2e8":"#8c1f28",1,i===14?3:2)}
+ if(a.k===2){[[3,1,2],[1,2,3],[0,3,3],[-1,4,2],[-1,5,2],[-2,6,2],[-2,7,2],[-1,8+wap,1]].forEach(function(p){z(p[0],p[1],"#5b3323",p[2]);z(p[0],p[1],"#83502f")})}
+ if(a.k===4)[4,12].forEach(function(b){z(b+1,-2,O,2);z(b,-1,O,4);z(b+1,-1,K,2);z(b,0,O,4);z(b+1,0,"#ef9bb0",2);z(b,1,K,4)});
+ for(j=0;j<N.length;j++)for(i=0;i<18;i++){var p=N[j][i];if(p===".")continue;var f=p==="B"?band:p==="K"?K:p==="k"?k:p==="S"?H:p==="W"?"#ffffff":O;
+  if((p==="W"||p==="E")&&a.o!==2){if(j===6&&knip)f=H;else if(j===6&&a.o===1)f=O;else if(a.o===3)f=p==="W"?"#fff2a0":"#ff5a2a"}z(i,j,f)}
+ if(a.o===2){z(6,6,O,9,2);z(7,6,"#3fd0e0",7);z(7,7,"#1f8a9e",7);z(8+Math.floor(Date.now()/420)%6,6,"#d9fbff")}
+ if(a.k===3)[[4,1],[13,-1]].forEach(function(b){var d=b[1],m=b[0];z(m,0,"#f3e6cb",2);z(m-(d>0?1:-1)*(d>0?1:1)+(d>0?1:0),-1,"#f3e6cb",1);z(d>0?m-1:m+2,-1,"#f3e6cb");z(d>0?m-1:m+2,-2,"#d9b98a");z(m,1,"#c79a66",2)});
+ if(a.k===1){z(9,-4,"#8f6a2c",2);z(7,-3,"#d9ac55",6);z(5,-2,"#e8c06c",10);z(3,-1,"#d9ac55",14);z(1,0,"#e8c06c",18);z(-1,1,"#d9ac55",22);z(0,2,"#8f6a2c",20);for(i=0;i<5;i++)z(2+i*4,i%2,"#b98a3c")}}
+function kast(){var e=$("kast");if(e.hidden)return;var a=av();
+ $("rijen").innerHTML=KEUS.map(function(q){return '<fieldset><legend>'+q[1]+'</legend><div class="opt">'+q[2].map(function(o,i){var ok=mag2(o);return '<button type="button" data-a="'+q[0]+i+'" aria-pressed="'+(a[q[0]]===i)+'"'+(ok?"":" disabled")+' aria-label="'+q[1]+" "+o[0]+(ok?"":", krijg je met "+o[2])+'"><canvas width="64" height="64"></canvas>'+(q[0]==="h"?"":'<small>'+(ok?o[0]:o[2])+'</small>')+'</button>'}).join("")+'</div></fieldset>'}).join("");
+ var bd=st.klaar?M[st.klaar-1].kleur:"#9a8f86";
+ $("rijen").querySelectorAll("button").forEach(function(b){var x=b.querySelector("canvas").getContext("2d"),c2={};for(var w in a)c2[w]=a[w];c2[b.dataset.a[0]]=+b.dataset.a.slice(1);figuur(function(X,Y,W,H,f){x.fillStyle=f;x.fillRect(X,Y,W,H)},14,14,bd,2,b.disabled?"#b9ab92":"",c2)})}
+function spiegel(){var k=$("spiegel");if(!k||$("kast").hidden)return;var x=k.getContext("2d"),bd=st.klaar?M[st.klaar-1].kleur:"#9a8f86",n=Date.now();function q(X,Y,W,H,f){x.fillStyle=f;x.fillRect(X,Y,W,H)}
+ q(0,0,200,220,"#8a3560");q(0,60,200,60,"#bd4a55");q(0,120,200,50,"#e36f48");for(var i=-46;i<=46;i+=4){var w=Math.floor(Math.sqrt(2116-i*i)/4)*4;q(104-w,90+i,w*2,4,"#ffdf9a")}q(0,184,200,36,"#2c1b38");q(0,184,200,4,"#7c4a44");
+ if(st.bk4){q(24,120,44,18,"#f3e6cb");q(24,120,6,18,"#b3341f");q(62,120,6,18,"#b3341f")}
+ figuur(q,46,64+(n%900<450||rustig?0:3),bd,6,"",null,n%3300<150)}
+/* ===== De schaduwkopie ===== */
+var KO=[
+["Kopi\u00ebren en plakken","Dubbelklik links op het woord. Houd <kbd>Ctrl</kbd> vast en druk op <kbd>C</kbd>. Klik in het lege vak en druk op <kbd>Ctrl</kbd> + <kbd>V</kbd>.","schaduw","Nu heb je er twee. Dat is kopi\u00ebren: het origineel blijft staan."],
+["Alles tegelijk","Klik links in de tekst en druk op <kbd>Ctrl</kbd> + <kbd>A</kbd>. Nu is alles gekozen. Kopieer het en plak het rechts.","De maan is helder.\nDe dojo slaapt.\nAlleen de kat is wakker.","In \u00e9\u00e9n keer alles, zonder slepen met je muis."],
+["Knippen","De rookbom ligt op de verkeerde plek. Kies het woord, druk op <kbd>Ctrl</kbd> + <kbd>X</kbd> en plak het rechts.","rookbom","Links is hij weg. Dat is het verschil: knippen verhuist, kopi\u00ebren verdubbelt."],
+["Terugdraaien","Oefen een ongeluk. Kies links alles, druk op <kbd>Delete</kbd> en schrik niet. Druk dan op <kbd>Ctrl</kbd> + <kbd>Z</kbd>.","Dit is mijn belangrijkste werk.","Alles is terug! Onthoud deze. Hij redt je nog vaak."],
+["Schermfoto","Houd <kbd>Windows</kbd> en <kbd>Shift</kbd> vast en druk op <kbd>S</kbd>. Je scherm wordt donker. Sleep een vak om je ninja bovenaan. De foto lijkt weg, maar hij zit in het geheugen. Klik in het vak hieronder en plak hem met <kbd>Ctrl</kbd> + <kbd>V</kbd>.","","Daar is je foto! Hij blijft op je laptop. Zo kun je ook laten zien wat er misgaat."],
+["Half scherm","Houd <kbd>Windows</kbd> vast en druk op het <b>pijltje links</b>. Zie je kleine plaatjes van andere vensters? Druk dan op <kbd>Esc</kbd>. Maak je venster daarna weer groot met <kbd>Windows</kbd> + <b>pijltje omhoog</b>. Soms moet dat twee keer.","","Zo zet je twee vensters naast elkaar. Handig als je iets moet overnemen."]];
+var kg=null,kWin=null;addEventListener("resize",function(){if(kWin)kWin()});
+function kopie(){return '<div class="vest" id="kopie"></div>'}
+function kPan(focus){var e=$("kopie");if(!e)return;var i=st.k|0,q=KO[i];kg={plak:false,leeg:false,ok:false};
+ if(!q){e.innerHTML='<h3>Alle zes gelukt!</h3><p>Doe hieronder nog de laatste stappen. Dan krijg je je spiekbrief.</p><div class="foot"><button type="button" class="btn alt" data-f="kweer">Oefen opnieuw</button></div>';if(focus)e.querySelector("button").focus({preventScroll:true});return}
+ e.innerHTML='<h3>'+(i+1)+' van 6: '+q[0]+'</h3><p>'+q[1]+'</p><div class="vakken"'+(i>=3?' style="grid-template-columns:1fr"':'')+'>'+(i===5?'<div class="meter"><span id="mt"></span></div>':'<textarea id="vl" rows="3" spellcheck="false" aria-label="Linkervak"'+(i===4?' placeholder="Klik hier en plak je foto"':"")+'>'+q[2]+'</textarea>')+(i===4?'<img id="foto" alt="Jouw schermfoto" hidden>':"")+(i>=3?"":'<textarea id="vr" rows="3" spellcheck="false" aria-label="Rechtervak" placeholder="Plak hier"></textarea>')+'</div><p id="kz" role="status"></p><div class="foot"><button type="button" class="btn alt" data-f="kopnieuw">Zet terug</button><button type="button" class="btn" data-f="kverder" disabled>Verder</button>'+(i>3?'<button type="button" class="btn alt" data-f="kverder">Lukt niet, sla over</button>':"")+'</div>';
+ var l=$("vl"),r2=$("vr");if(r2)r2.addEventListener("paste",function(){kg.plak=true});
+ function klaarK(){$("kz").innerHTML="<b>Raak!</b> "+q[3];kg.ok=true;gooi();toon(900,.1,"square",.04,1400);e.querySelector('[data-f="kverder"]').disabled=false;var so=e.querySelectorAll('[data-f="kverder"]')[1];if(so)so.hidden=true}
+ kWin=null;
+ if(i===4){e.oninput=null;l.addEventListener("paste",function(v){var f=[].slice.call((v.clipboardData||{}).files||[]).filter(function(x){return /^image\//.test(x.type)})[0];v.preventDefault();if(!f){$("kz").textContent="Er zit nog geen foto in het geheugen. Probeer Windows + Shift + S nog eens en sleep een vak.";return}var im=$("foto");im.src=URL.createObjectURL(f);im.hidden=false;if(!kg.ok)klaarK()});if(focus)l.focus({preventScroll:true});return}
+ if(i===5){e.oninput=null;kWin=function(){var d=outerWidth/screen.availWidth,m=$("mt");if(!m){kWin=null;return}m.style.width=Math.min(100,Math.round(d*100))+"%";if(kg.ok)return;if(d<.7){kg.half=true;$("kz").textContent="Half scherm! Nu weer groot met Windows + pijltje omhoog."}else if(d>.93&&kg.half)klaarK()};kWin();if(focus)e.querySelector("button").focus({preventScroll:true});return}
+ function na(){if(kg.ok)return;var a=l.value,b=r2?r2.value.replace(/\r/g,"").trim():"",g=false,s="";
+  if(i===3){if(!a.trim())kg.leeg=true;g=kg.leeg&&a===q[2];s=kg.leeg&&!g?"Weg! Nu Ctrl + Z.":""}
+  else if(b){var goed=b===q[2];g=goed&&kg.plak&&(i!==2||!a.trim())&&(i===2||a===q[2]);
+   if(!g)s=goed&&!kg.plak?"Je hebt het getypt. Slim, maar probeer het nu met plakken.":i===2&&goed?"Links staat hij er nog. Gebruik Ctrl + X in plaats van Ctrl + C.":i!==2&&goed?"Links is er iets veranderd. Klik op Zet terug en gebruik Ctrl + C.":"Bijna. Er staat rechts nog niet precies hetzelfde. Klik op Zet terug en probeer het nog eens."}
+  $("kz").innerHTML=g?"<b>Raak!</b> "+q[3]:s;if(g){kg.ok=true;gooi();toon(900,.1,"square",.04,1400);var v=e.querySelector('[data-f="kverder"]');v.disabled=false}}
+ e.oninput=function(){setTimeout(na,0)};if(focus)l.focus({preventScroll:true})}
+var SPK=[["Kopi\u00ebren en herstellen",[["Ctrl + C","kopi\u00ebren"],["Ctrl + X","knippen"],["Ctrl + V","plakken"],["Ctrl + A","alles kiezen"],["Ctrl + Z","terugdraaien"]]],
+["Werk bewaren en vinden",[["Ctrl + S","opslaan"],["Ctrl + F","zoeken op de pagina"],["F2","bestand andere naam geven"]]],
+["Op internet",[["Ctrl + T","nieuw tabblad"],["Ctrl + W","tabblad sluiten"],["Ctrl + Shift + T","gesloten tabblad terug"],["F5","pagina opnieuw laden"],["Ctrl + plus of min","groter of kleiner"],["Ctrl + 0","weer normale grootte"]]],
+["Je laptop",[["Alt + Tab","ander venster"],["Windows + E","je mappen openen"],["Windows + pijltjes","venster links, rechts of groot"],["Windows + D","naar het bureaublad"],["Windows + Shift + S","schermfoto maken"],["Windows + L","laptop op slot"],["Windows + punt","emoji\u2019s"]]]];
+function spiek(o){var e=$("spiekbrief");e.hidden=!o;document.body.classList.toggle("spiekt",!!o);if(!o){var b0=$("spiekknop");if(!b0.hidden)b0.focus({preventScroll:true});return}
+ $("spnaam").textContent=st.naam?"Spiekbrief van "+st.naam:"Spiekbrief";
+ $("splijst").innerHTML=SPK.map(function(g){return '<section><h3>'+g[0]+'</h3><dl>'+g[1].map(function(t2){return '<div><dt>'+t2[0].split(" + ").map(function(k){return "<kbd>"+k+"</kbd>"}).join(" + ")+'</dt><dd>'+t2[1]+'</dd></div>'}).join("")+'</dl></section>'}).join("");
+ var x=$("spninja").getContext("2d");x.clearRect(0,0,150,150);figuur(function(X,Y,W,H,f){x.fillStyle=f;x.fillRect(X,Y,W,H)},30,30,st.klaar?M[st.klaar-1].kleur:"#9a8f86",5,"");$("spdicht").focus()}
+/* ===== De Vesting ===== */
+var DRK=["..G.........G...",".GGG.......GG...","GEGGG.....GGG...","GGGGGG.GGGGGG...","..GGGGGGGGGG....","...GGYYYGGGGG...","...GGYYYYGG.GG..","....GG..GG...GG.","....G...G.....GG"];
+function draak(q,x,y,om){var fl=Math.floor(Date.now()/260)%2,k={G:"#3f9b4b",Y:"#f6c343",E:"#ffffff"};function z(i,j,f){q(x+(om?15-i:i)*2,y+j*2,2,2,f)}
+ for(var i=0;i<6;i++)for(var j=0;j<3;j++)if(j<=i/2)z(7+i-(j?1:0),fl?3-j-Math.floor(i/3):4+j,"#c4261c");
+ DRK.forEach(function(rij,j){for(var i=0;i<16;i++)if(rij[i]!==".")z(i,j,k[rij[i]])})}
+var F=null,vbg=null,V={w:0,n:[],zwak:"",ph:"rust",t:0,deel:[],sl:[0,0,0],om:[0,0,0],zeg:"",mis:false},WR="kaas fiets draak lamp regen pizza robot wolk taart zebra sok maan kwal bezem tijger noot".split(" "),SLK=["#e2574c","#3fa7b5","#f6c343","#9a6fe0"],TOR=["mail","game","school"],KANS=[1,7776,60466176,470184984576,3656158440062976];
+var DUUR=["","minder dan 1 tel","ongeveer 1 minuut","ruim 5 dagen","ruim 100 jaar"];
+function vest(){return '<div class="vest"><canvas id="vest" width="960" height="390" role="img" aria-label="Een pixelvesting die wordt belegerd door schimmen"></canvas><div id="vpan"></div></div>'}
+function vk2(t2,d,kl2){return '<button type="button" class="btn '+(kl2||"alt")+'" data-f="'+d+'">'+t2+'</button>'}
+function vPan(focus){var e=$("vpan");if(!e)return;var w=V.w,h="",n=V.n.length,bz=V.ph==="aanval"||V.ph==="val"||V.ph==="houdt";
+ if(w===0){h='<h3>Aanval 1: de stormram</h3><p>'+(V.zeg||"De schimmen raden je wachtwoord. Hun ram probeert er een miljoen per seconde. Kies je muur en laat ze komen.")+'</p><div class="foot">';
+  if(!bz)h+=V.klaar?vk2("Volgende aanval","door",""):vk2("ninja123","z1")+vk2("sam2014","z2")+(n<4?vk2(n?"Nog een woord":"Draai aan de woordrol","woord"):"")+(n?vk2("Laat ze komen!","ram",""):"");h+='</div>'+(n?'<p class="tip">De som gaat uit van een lijst met 7776 woorden. De woorden hier zijn een voorbeeld. Verzin voor het echt altijd je eigen woorden, en typ je echte wachtwoord nooit in een spelletje.</p>':"")}
+ else if(w===1){var uniek=V.sl[0]!==V.sl[1]&&V.sl[1]!==V.sl[2]&&V.sl[0]!==V.sl[2];h='<h3>Aanval 2: de sleuteldief</h3><p>'+(V.zeg||"Je gebruikt \u00e9\u00e9n sleutel voor drie torens. Dan wordt de gamesite gehackt. De dief heeft jouw sleutel.")+'</p><div class="foot">';
+  if(!bz)h+=V.klaar?vk2("Volgende aanval","door",""):(V.gez?TOR.map(function(q,i){return '<button type="button" class="btn sleutel" data-f="s'+i+'" style="--s:'+SLK[V.sl[i]]+'">Andere sleutel: '+q+'</button>'}).join(""):"")+(!V.gez||uniek?vk2(V.gez?"Laat hem nog eens komen":"Kijk wat hij doet","dief",""):"");h+='</div>'}
+ else if(w===2){h='<h3>Aanval 3: de valse bode</h3><p>'+(V.zeg||"Een bode met een masker staat voor je brug. Hij heeft je wachtwoord al gestolen. \u201cHoi, ik ben van de helpdesk. Geef me snel de code van je telefoon, dan los ik het op!\u201d")+'</p><div class="foot">';
+  if(!bz)h+=V.klaar?vk2("Laatste proef","door",""):vk2("Hier is de code","c0")+vk2("Mijn code geef ik nooit","c1")+vk2("Alleen de eerste drie cijfers","c2");h+='</div>'}
+ else if(w===3){h='<h3>De laatste proef: de eed</h3><p>'+(V.zeg||"Nu weet jij hoe aanvallers denken. Je kent toevallig het wachtwoord van een klasgenoot. Wat doet een ninja?")+'</p><div class="foot">';
+  h+=V.klaar?vk2("Ik beloof het","eed",""):vk2("Even inloggen, voor de grap","e0")+vk2("Niet inloggen, wel waarschuwen","e1")+vk2("Doorvertellen aan de klas","e2");h+='</div>'}
+ else h='<h3>De vesting staat!</h3><p>Lange wachtzin. Voor elke toren een eigen sleutel. Code nooit weggeven. Zet dit nu ook op je echte accounts, met de stappen hieronder.</p><div class="foot">'+vk2("Speel opnieuw","weer")+'</div>';
+ e.innerHTML=h;if(focus){var b=e.querySelector("button");if(b)b.focus({preventScroll:true})}}
+function vGa(ph){V.ph=ph;V.t=0}
+function vKnop(a){var g=function(s,k){V.zeg=s;V.klaar=!!k};
+ if(a[0]==="z"){V.zwak=a==="z1"?"ninja123":"sam2014";V.n=[];V.zeg="Daar komt de ram...";vGa("aanval")}
+ else if(a==="woord"){var o=WR.filter(function(q){return V.n.indexOf(q)<0});V.zwak="";V.n.push(o[Math.floor(Math.random()*o.length)]);V.zeg="Een nieuwe laag op je muur: <b>"+V.n.join(" ")+"</b>.";V.bons=1}
+ else if(a==="ram"){V.zeg="Daar komt de ram...";vGa("aanval")}
+ else if(a==="dief"){V.om=[0,0,0];V.zeg="De dief probeert elke deur...";vGa("aanval")}
+ else if(a[0]==="s"){var i=+a[1];V.sl[i]=(V.sl[i]+1)%4;V.om=[0,0,0];V.zeg="Geef elke toren een andere kleur sleutel."}
+ else if(a[0]==="c"){V.goed=a==="c1";V.zeg=V.goed?"\u201cMaar... het is dringend!\u201d":"\u201cDank je wel, sukkel!\u201d";vGa("aanval")}
+ else if(a==="e1")g("Zo hoort het. Vertel je klasgenoot dat hij een nieuw wachtwoord moet kiezen. Er zijn hackers die bedrijven helpen om lekken te vinden, <b>met toestemming</b>. Beloof je dat jij ook alleen aan die kant staat?",1);
+ else if(a==="e0")g("Stop! Zonder toestemming inloggen op het account van iemand anders is hacken. Dat is strafbaar, ook als grap. Kies opnieuw.");
+ else if(a==="e2")g("Dan kan iedereen erin en raakt je klasgenoot misschien alles kwijt. Kies opnieuw.");
+ else if(a==="door"||a==="eed"){V.w++;V.zeg="";V.klaar=false;V.gez=false;V.sl=[0,0,0];V.om=[0,0,0];vGa("rust");if(V.w===4){vk(7)[0]=true;gooi();[62,67,69,74,79].forEach(function(q,i){toon(hz(q),.3,"square",.05,0,i*.11)});alles();vPan(true);return}}
+ else if(a==="weer")V={w:0,n:[],zwak:"",ph:"rust",t:0,deel:[],sl:[0,0,0],om:[0,0,0],zeg:""};
+ vPan(true)}
+function vKlaar(){var n=V.n.length;
+ if(V.w===0){if(V.zwak)V.zeg=V.zwak==="ninja123"?"<b>Meteen kapot!</b> Dit wachtwoord staat op de lijst die elke aanvaller als eerste probeert.":"<b>Meteen kapot!</b> Een naam met een jaartal is makkelijk te raden. Zeker als iemand jou kent.";else if(n<4)V.zeg="<b>De muur valt.</b> "+(n===1?"E\u00e9n woord":n+" woorden")+": "+DUUR[n]+" raden. Maak hem hoger!";else{V.zeg="<b>De muur houdt!</b> Vier willekeurige woorden: dan zijn ze "+DUUR[4]+" bezig. Elk woord erbij maakt het raden duizenden keren moeilijker.";V.klaar=true}}
+ else if(V.w===1){if(V.gez&&V.om[0]+V.om[2]===0){V.zeg="<b>Alleen de gametoren is weg.</b> Je mail en school zijn veilig. \u00c9\u00e9n lek is nu \u00e9\u00e9n probleem. Die ene sleutel vervang je meteen.";V.klaar=true}else V.zeg="<b>Alle drie de torens zijn weg!</b> Door \u00e9\u00e9n lek. Klik op de torens en geef ze elk een eigen sleutel.";V.gez=true}
+ else if(V.w===2){if(V.goed){V.zeg="<b>Plons!</b> Hij had je wachtwoord, en toch kwam hij er niet in. Dat is tweestapsverificatie: je wachtwoord \u00e9n een code. Een echte helpdesk vraagt nooit om die code.";V.klaar=true}else V.zeg="<b>De brug gaat open.</b> Met jouw code is hij binnen. Ook een stukje van de code is te veel. Probeer het opnieuw."}
+ vGa("rust");vPan(true)}
+function steen(x,y,w,h,f,f2){px(x,y,w,h,f);for(var j=0;j<h;j+=6)for(var i=(j%12?4:0);i<w;i+=10)px(x+i,y+j,Math.min(9,w-i),1,f2),px(x+i,y+j,1,Math.min(6,h-j),f2)}
+function toren(x,w,h,kleur,om,g){steen(x,g-h,w,h,"#7a7fae","#5b5f8c");for(var i=0;i<w;i+=8)px(x+i,g-h-5,5,5,"#7a7fae");px(x+w/2-6,g-17,12,17,om?"#120c1c":kleur||"#8a5a34");if(!om){px(x+w/2-6,g-17,12,2,"#2a1c30");px(x+w/2+2,g-9,2,2,"#ffe9a8")}px(x+w/2,g-h-21,1,17,"#2a1c30");px(x+w/2+1,g-h-21+(Math.floor(Date.now()/300)%2),11,7,om?"#15111d":kleur||"#c4261c")}
+function vTeken(dt){var k=$("vest");if(!k){F=null;return}if(!F||F.canvas!==k){F=k.getContext("2d");F.setTransform(3,0,0,3,0,0)}
+ var oud=L,g=108,i,W=320,p;if(!vbg)vbg=decor(4,W,132,{lucht:["#141338","#2a2360","#4b3a86","#8a4f92","#d9738a"],maan:"#fff0c9",ver:"#3b3070",mid:"#251d4c",grond:"#1a1433",rand:"#7f6fc0"});if(!V.schim)V.schim=plaat(SCH,{D:"#0b0d1f",E:"#ffe27a",rim:"#b9a8ff"},2),V.msk=plaat(MSK,{R:"#c4261c",W:"#fff4e6",X:"#1d0510"},2);
+ V.t+=dt;L=F;F.imageSmoothingEnabled=false;var sch=V.schud>0&&!rustig?Math.sin(V.t/12)*2:0;if(V.schud>0)V.schud-=dt;F.save();F.translate(sch,0);F.drawImage(vbg,0,0);
+ var w=V.w,n=V.n.length,t2=V.t,band=st.klaar?M[st.klaar-1].kleur:"#9a8f86",mur=V.zwak?1:n;
+ function tk(s,x,y,f,al){F.font="6px Pixel";F.textBaseline="top";F.textAlign=al||"left";F.fillStyle=f;F.fillText(s,x,y)}
+ function brok(x,y,b,h){for(var a=0;a<b;a+=5)for(var j=0;j<h;j+=5)V.deel.push({x:x+a,y:y+j,vx:-.03-Math.random()*.08,vy:-.12+Math.random()*.1,l:900+Math.random()*500,f:a%2?"#7a7fae":"#5b5f8c"})}
+ if(w===0){toren(22,62,58,null,V.ph==="val"&&t2>500,g);if(!(V.ph==="val"&&t2>500))ninja2(36,g-58-40,band,2);
+  var kap=V.ph==="val"||V.weg;if(!kap)for(i=0;i<mur;i++){steen(100,g-(i+1)*15,56,15,"#9da2cf","#6b70a3");px(102,g-(i+1)*15+3,52,10,"#2a2360");tk(V.zwak||V.n[i],128,g-(i+1)*15+5,"#ffe27a","center")}
+  var kan=V.zwak||n<4,x0=330;if(V.ph==="aanval"){var q=Math.min(1,t2/1700);x0=330-q*q*172;if(t2>1700){V.schud=350;toon(90,.4,"sawtooth",.1,40);if(kan){brok(100,g-mur*15,56,mur*15);V.weg=true;vGa("val")}else vGa("houdt");}}
+  else if(V.ph==="val"){x0=158-Math.min(1,t2/900)*70;if(t2>1500){vKlaar();V.weg=true;x0=330}}else if(V.ph==="houdt"){x0=158+t2*.16;if(t2>1500)vKlaar()}
+  if(V.ph!=="rust"){var hob=V.ph==="houdt"?-Math.abs(Math.sin(t2/160))*26:Math.sin(t2/70)*2;px(x0-2,g-17+hob,86,7,"#5b3a24");px(x0-6,g-19+hob,8,11,"#9aa0b5");for(i=0;i<3;i++)F.drawImage(V.schim,Math.round(x0+8+i*27),Math.round(g-28+hob*(i%2?1:.6)));
+   var tot=V.zwak?1:KANS[n],r2=V.ph==="aanval"?Math.min(1,t2/1700):1;px(176,8,138,24,"#0d1029");tk("gokken:",181,12,"#b9c0e6");tk(Math.max(1,Math.floor(tot*Math.pow(r2,6))).toLocaleString("nl-NL"),309,21,"#ffce3a","right")}}
+ else if(w===1){for(i=0;i<3;i++){var tx=[70,160,250][i];toren(tx,44,56,SLK[V.sl[i]],V.om[i],g);px(tx-2,g-44,48,11,"#0d1029");tk(TOR[i],tx+22,g-41,"#fff","center")}if(!V.om[0])ninja2(74,g-96,band,2);
+  if(V.ph==="aanval"){var dx=-30+t2*.085;F.drawImage(V.schim,Math.round(dx),Math.round(g-28+Math.sin(t2/90)*2));px(dx+27,g-16,8,3,SLK[V.sl[1]]);px(dx+33,g-18,4,6,SLK[V.sl[1]]);for(i=0;i<3;i++)if(!V["b"+i]&&dx>[70,160,250][i]+4){V["b"+i]=1;if(V.sl[i]===V.sl[1]){V.om[i]=1;V.schud=200;toon(150,.3,"sawtooth",.07,60);brok([70,160,250][i],g-60,40,8)}else toon(700,.12,"square",.03,500)}if(dx>335){V.b0=V.b1=V.b2=0;vKlaar()}}}
+ else if(w===2){toren(18,70,66,null,V.ph==="aanval"&&!V.goed&&t2>1700,g);ninja2(36,g-106,band,2);px(88,g,92,24,"#2f6fa8");for(i=0;i<9;i++)px(90+i*10+(Math.floor(V.t/300)+i)%3,g+4+(i*5)%15,5,1,"#8fd3f0");
+  var op=V.ph==="aanval"&&!V.goed?Math.min(1,t2/900):0,ha=(1-op)*88;for(i=0;i<44;i++){var rr=i*2.1,an=(1-op)*Math.PI/2;px(88+Math.cos(an)*rr,g-1-Math.sin(an)*rr,3,3,i%4?"#8a5a34":"#5b3a24")}
+  var mx=205,my=g-44+Math.sin(V.t/400)*3;if(V.ph==="aanval"){if(V.goed){mx=205-Math.min(1,t2/700)*70;my=t2<700?my-Math.sin(t2/700*Math.PI)*20:my+Math.min(60,(t2-700)*.14);if(t2>1000&&!V.pl){V.pl=1;V.schud=200;toon(300,.4,"triangle",.1,60);for(i=0;i<40;i++)V.deel.push({x:140+Math.random()*24,y:g,vx:-.06+Math.random()*.12,vy:-.2+Math.random()*.1,l:900,f:"#8fd3f0"})}if(t2>1900){V.pl=0;V.nat=1;vKlaar()}}else{mx=205-Math.max(0,t2-900)*.13;if(t2>2100)vKlaar()}}
+  if(!(V.klaar&&V.nat)&&my<g+4){F.drawImage(V.msk,Math.round(mx),Math.round(my));px(mx+9,my+32,18,Math.max(0,g-my-32),"#2b0814")}if(V.ph==="aanval"&&V.goed&&t2>700){px(88,g+1,92,24,"rgba(47,111,168,.75)")}}
+ else if(w===3){toren(200,60,64,"#8a5a34",true,g);px(222,g-16,16,16,"#ffd98a");F.globalAlpha=.25;px(206,g-8,48,10,"#ffd98a");F.globalAlpha=1;ninja2(110,g-60,band,3);}
+ else{toren(40,50,48,"#3fa7b5",0,g);toren(110,60,60,"#f6c343",0,g);toren(190,50,48,"#e2574c",0,g);ninja2(122,g-100,band,2);draak(px,250+Math.sin(V.t/700)*14,30+Math.sin(V.t/400)*6);for(i=0;i<14;i++){var fa=(V.t/18+i*37)%150;F.globalAlpha=.9;px((i*53)%W,130-fa,3,4,i%2?"#ffce3a":"#ff8a3a");F.globalAlpha=1}}
+ V.deel=V.deel.filter(function(p){p.l-=dt;p.vy+=.0003*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;px(p.x,p.y,3,3,p.f);return p.l>0});
+ if(V.ph==="rust"&&(n||V.zwak)&&V.w===0&&V.bons){V.bons=0;V.weg=false;V.schud=90;toon(180,.12,"triangle",.1,90)}
+ F.restore();L=oud}
+var vvt=0;function vLus(nu){var dt=Math.min(50,nu-(vvt||nu));vvt=nu;if(!spelOpen&&$("vest"))vTeken(dt);if(!spelOpen)spiegel();requestAnimationFrame(vLus)}
+/* pixelscene */
+var c=$("scene").getContext("2d"),t=0,sprong=0,vlieg=[],worp=0,rustig=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var N=["......OOOOOOOO....",".....OKkkKKKKKO...","....OKkKKKKKKKKO..","BB..BBBBBBBBBBBB..",".BBBBBBBBBBBBBBB..","B...OSSSSSSSSSSO..","....OSSSWESSWESO..","....OSSSWESSWESO..","....OKKKKKKKKKKO..",".....OKKKKKKKKO...","......OKKKKKKO....",".....OKkKKKKKKO...","....OKKkKKKKKKKO..","....OKOKKKKKKOKO..","....OSOBBBBBBOSO..","......OBBBBBBO....","......OKKBBKKO....","......OKKOOKKO....",".....OKKKOOKKKO...",".....OOOOOOOOOO..."];
+var kl={O:"#140f22",K:"#4456a6",k:"#6c80d0",S:"#eab488",W:"#ffffff",E:"#140f22"};
+function r(x,y,w,h,f){c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function ninja(x,y,band){figuur(r,x,y,band,2,"",null,t%200<8)}
+function ster(x,y,d){c.fillStyle="#e8edf5";if(d%2){r(x-1,y-5,3,11,"#e8edf5");r(x-5,y-1,11,3,"#e8edf5")}else{for(var i=-4;i<=4;i++){r(x+i,y+i,2,2,"#e8edf5");r(x+i,y-i,2,2,"#e8edf5")}}r(x,y,1,1,"#231a33")}
+function plek(n){return [[388,60],[379,68],[397,69],[388,76],[380,55],[397,54],[388,67]][n%7]}
+var KAT=["K..K......KK","KKKK......K.","KEKE.....KK.","KKKKKKKKKK..",".KKKKKKKKK..",".KKKKKKKKK..",".K.K...K.K.."];
+function kat(q,x,y){KAT.forEach(function(rij,j){for(var i=0;i<12;i++){var p=rij[i];if(p===".")continue;var dx=j<2&&i>8&&Math.floor(Date.now()/500)%2?1:0;q(x+(i+dx)*2,y+j*2,2,2,p==="E"?(Date.now()%3700<160?"#15111d":"#ffce3a"):"#15111d")}})}
+var UIL=["K......K","KKKKKKKK","KEEKKEEK","KEKKKKEK","KKKYYKKK","KBBBBBBK","KBKBBKBK","KBBBBBBK",".KBBBBK.","..Y..Y.."];
+function uil(q,x,y){var d=Date.now()%4300<170;UIL.forEach(function(rij,j){for(var i=0;i<8;i++){var p=rij[i];if(p!==".")q(x+i*2,y+j*2,2,2,p==="E"?(d?"#5b3a2a":"#ffce3a"):p==="Y"?"#f0913a":p==="B"?"#c99a6b":"#5b3a2a")}})}
+function gooi(){if(rustig)return;worp=14;vlieg.push({x:232,y:66})}
+function berg(b,h,f){for(var i=0;i<h;i+=2)r(b-i*2,90-h+i,i*4+2,2,f)}
+function teken(){
+ var i;["#3a2150","#5a2a5e","#8a3560","#bd4a55","#e36f48","#f49a4c"].forEach(function(f,k){r(0,k*16,480,16,f)});
+ [[40,10],[92,22],[150,8],[262,14],[330,6],[440,20],[205,26]].forEach(function(s,k){if((t+k*37)%160>14)r(s[0],s[1],2,2,"#ffe9c2")});
+ for(i=-17;i<=17;i++){var w=Math.floor(Math.sqrt(17*17-i*i));r(300-w,42+i,w*2,1,"#ffdf9a")}
+ berg(90,46,"#6b2f5c");berg(190,34,"#6b2f5c");berg(420,52,"#6b2f5c");
+ /* dojo */
+ r(26,62,84,34,"#3b1f3f");r(32,68,72,28,"#f6d08a");for(i=0;i<5;i++)r(32+i*17,68,3,28,"#3b1f3f");r(32,80,72,2,"#3b1f3f");
+ for(i=0;i<7;i++)r(34-i*4+8,48+i*2,68+i*8-16,2,"#231a33");r(12,58,6,4,"#231a33");r(118,58,6,4,"#231a33");r(48,42,40,6,"#231a33");
+ r(0,96,480,24,"#2c1b38");r(0,96,480,3,"#7c4a44");for(i=0;i<480;i+=40)r(i+(i%80?12:0),106,20,2,"#40294d");
+ /* doel */
+ r(385,80,7,18,"#5b3226");for(i=-20;i<=20;i++){[[20,"#231a33"],[18,"#f3e6cb"],[13,"#b3341f"],[7,"#f3e6cb"],[3,"#b3341f"]].forEach(function(q){if(Math.abs(i)<=q[0]){var w=Math.floor(Math.sqrt(q[0]*q[0]-i*i));r(389-w,64+i,w*2+1,1,q[1])}})}
+ var vast=gevierd?M[st.open].stappen.length:tel(st.open)-vlieg.length;for(i=0;i<vast;i++){var p=plek(i);ster(p[0],p[1],i)}
+ vlieg.forEach(function(s){ster(s.x,s.y,Math.floor(t/3))});
+ var hop=sprong>0?Math.abs(Math.sin(sprong/60*Math.PI*2))*14:0,adem=!hop&&t%80<40?1:0;
+ var band=st.klaar?M[st.klaar-1].kleur:"#9a8f86";
+ if(st.bk)kat(r,152,82);if(st.bk2)uil(r,246,76);if(st.bk3)draak(r,290+Math.sin(t/60)*8,60+Math.sin(t/35)*4);r(196,96,32,2,"#1d1128");if(st.bk4){r(192,78-hop,14,7,"#f3e6cb");r(192,78-hop,2,7,"#b3341f");r(204,78-hop,2,7,"#b3341f")}ninja(194+(worp>0?5:0),57-hop+(hop?0:adem-1),band)}
+function lus(){if(spelOpen){requestAnimationFrame(lus);return}t++;if(sprong>0)sprong--;if(worp>0)worp--;vlieg.forEach(function(s){s.x+=7});vlieg=vlieg.filter(function(s){return s.x<384});if(t%2===0||vlieg.length)teken();requestAnimationFrame(lus)}
+alles(null,true);
+$("rond").hidden=!rond;addEventListener("hashchange",function(){location.reload()});
+requestAnimationFrame(vLus);
+openDb();
+if(rustig){t=20;teken();setInterval(function(){sprong=0;teken()},300)}else lus();
+})();
+</script>
+</body>
+</html>

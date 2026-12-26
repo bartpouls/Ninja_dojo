@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninja-dojo: vijf missies</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<div id="rond" hidden>Je kijkt rond: alles is open en er wordt niets bewaard. <a href="#">Zelf beginnen</a></div>
+<canvas id="scene" width="480" height="120" role="img" aria-label="Een pixel-ninja gooit werpsterren naar een doelwit"></canvas>
+<main>
+  <div class="top">
+    <h1>Vijf missies, vijf banden</h1>
+    <label class="name">Jouw ninjanaam <input id="naam" maxlength="16" autocomplete="off" placeholder="niet je echte"></label>
+    <button type="button" class="btn alt klein" id="kleed" aria-expanded="false" aria-controls="kast">Kleed je ninja aan</button>
+  </div>
+  <section class="card" id="kast" aria-label="Kleedkamer" hidden>
+    <div class="kast"><div><canvas id="spiegel" width="200" height="220" role="img" aria-label="Jouw ninja"></canvas><button type="button" class="btn alt klein" id="gooi">Verras me</button><button type="button" class="btn klein" id="dicht">Klaar</button></div><div id="rijen"></div></div>
+    <p class="tip2">De kleur van je band verdien je met missies. Grijze spullen krijg je ook door iets te halen: eronder staat wat.</p>
+  </section>
+  <ul class="belts" id="belts"></ul>
+  <div class="bonussen"><button type="button" class="belt bonus" id="bonus4"></button><button type="button" class="belt bonus" id="bonus5"></button><button type="button" class="belt bonus" id="bonus3"></button><button type="button" class="belt bonus" id="bonus"></button><button type="button" class="belt bonus" id="bonus2"></button></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <section class="wacht" aria-labelledby="wk">
+    <h2 id="wk">De Nachtwacht</h2>
+    <p>'s Nachts sluipen er schimmen naar de dojo. Jij houdt ze tegen met je toetsenbord. Elke band opent een nieuwe nacht.</p>
+    <ul class="nachten" id="nachten"></ul>
+  </section>
+  <p class="rule"><b>Dojo-regel:</b> zie je iets geks of engs op internet? Stop en haal er een volwassene bij. Jij hebt niets fout gedaan.</p>
+  <details><summary>Rookbom! Er gaat iets mis op mijn laptop</summary><ol>
+    <li><b>Stop.</b> Klik niet meteen verder. Lees wat er op het scherm staat.</li>
+    <li><b>Denk terug.</b> Wat deed je net? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het vaak terug.</li>
+    <li><b>Probeer &eacute;&eacute;n ding.</b> Sluit bijvoorbeeld het venster en open het opnieuw. Kijk of het werkt voordat je iets anders probeert.</li>
+    <li><b>Vraag hulp.</b> Maak een schermfoto met <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> en laat die zien. Vertel wat je al geprobeerd hebt. Zo doen echte ninja's dat.</li></ol></details>
+  <p id="meld" role="status"></p>
+  <footer>
+    <span class="acties"><button id="bewaar" type="button">Voortgang bewaren</button><button id="laad" type="button">Voortgang laden</button><button id="spiekknop" type="button" hidden>Spiekbrief</button><button id="reset" type="button">Opnieuw beginnen</button><input type="file" id="lbestand" accept=".json,application/json" hidden></span>
+    <span class="colofon">@@LOGO@@ Ontwerp: Bart Pouls</span>
+  </footer>
+</main>
+<div id="spiekbrief" role="dialog" aria-modal="true" aria-labelledby="spnaam" hidden><div class="blad">
+  <div class="spkop"><canvas id="spninja" width="150" height="150" aria-hidden="true"></canvas><div><h2 id="spnaam">Spiekbrief</h2><p>Houd de eerste toets vast en tik dan op de volgende.</p></div></div>
+  <div id="splijst"></div>
+  <div class="spvoet"><span class="knoppen"><button type="button" class="btn" id="spprint">Afdrukken</button> <button type="button" class="btn alt" id="spdicht">Terug</button></span><span class="colofon">@@LOGO2@@ Ontwerp: Bart Pouls</span></div>
+</div></div>
+<div id="spel" role="dialog" aria-modal="true" aria-label="De Nachtwacht" hidden>
+  <div id="balk"><button type="button" id="menu">&larr; Hoofdmenu</button><span class="t" id="titel"></span><span id="stand"></span><button type="button" id="geluid"></button><button type="button" id="pauze">Pauze (Esc)</button></div>
+  <div id="veld"><canvas id="wereld" tabindex="-1"></canvas><div id="paneel"><div id="pin"></div></div></div>
+  <div id="bord" aria-hidden="true"></div>
+  <div id="vinger" role="status"></div>
+</div>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

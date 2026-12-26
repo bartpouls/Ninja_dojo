@@ -1,0 +1,89 @@
+(function(){
+"use strict";
+function BL(){return '<span class="stapels">'+[].map.call(arguments,function(g){return '<span class="stapel">'+g.map(function(b){return '<span class="blok '+b[0]+'">'+b[1]+'</span>'}).join("")+'</span>'}).join("")+'</span>'}
+var M=[
+{band:"Wit",kleur:"#ffffff",titel:"De geheime schuilplaats",doel:"Je maakt een map, bewaart er iets in en vindt het terug.",stappen:[
+ "Klik met de <b>rechter</b>muisknop op een leeg stuk bureaublad. Kies <b>Nieuw</b> en dan <b>Map</b>.",
+ "Typ als naam <b>Dojo</b> en druk op <kbd>Enter</kbd>. Dit is jouw schuilplaats.",
+ "Druk op de <kbd>Windows</kbd>-toets, typ <b>Paint</b> en druk op <kbd>Enter</kbd>. Teken een werpster.",
+ "Houd <kbd>Ctrl</kbd> ingedrukt en druk op <kbd>S</kbd>. Kies links <b>Bureaublad</b>, open de map <b>Dojo</b>, noem je tekening <b>ster</b> en klik op <b>Opslaan</b>.",
+ "Sluit alles af. Kun je je ster terugvinden en openen?"]},
+{band:"Geel",kleur:"#ffce3a",titel:"Het ninjadossier",doel:"Je maakt een verslag met tekst en een tekening.",stappen:[
+ "Teken in Paint je eigen ninja. Foutje? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het terug.",
+ "Bewaar hem als <b>ninja</b> in je map Dojo.",
+ "Open <b>LibreOffice Writer</b>. Typ drie zinnen: hoe je ninja heet, wat hij goed kan en waar hij bang voor is.",
+ "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Kies je ninja.",
+ "Bewaar het verslag als <b>dossier</b> in je map Dojo."]},
+{band:"Oranje",kleur:"#f07a1c",titel:"Ontmasker de vervalser",doel:"Je herkent berichten die je willen foppen.",spel:true,stappen:[
+ "Bekijk de zes berichten hieronder. Zijn ze te vertrouwen of vals?",
+ "Vertel iemand aan welke drie dingen jij een vals bericht herkent."]},
+{band:"Groen",kleur:"#3f9b4b",titel:"Bouw je eigen ninjagame",doel:"Je programmeert een figuur die een ster kan pakken.",stappen:[
+ "Ga naar <a href='https://scratch.mit.edu/projects/editor/' target='_blank' rel='noopener'>Scratch</a>. Je hebt geen account nodig. Is het in het Engels? Klik linksboven op de wereldbol.",
+ "Kies rechtsonder een figuur die jij stoer vindt. Voeg daarna nog een figuur toe: een ster. De kat mag je weggooien.",
+ "Klik rechtsonder op je <b>eerste figuur</b>. Sleep deze blokken naar het midden en klik ze aan elkaar. De kleur helpt je zoeken."+BL([["g","wanneer <u>pijltje rechts</u> is ingedrukt"],["b","verander x met <u>10</u>"]],[["g","wanneer <u>pijltje links</u> is ingedrukt"],["b","verander x met <u>-10</u>"]]),
+ "Geef dezelfde figuur een startplek aan de linkerkant."+BL([["g","wanneer op <i class='vlag'></i> wordt geklikt"],["b","ga naar x: <u>-150</u> y: <u>0</u>"]]),
+ "Klik nu rechtsonder op de <b>ster</b>. Die krijgt zijn eigen blokken en zijn eigen startplek, rechts."+BL([["g","wanneer op <i class='vlag'></i> wordt geklikt"],["b","ga naar x: <u>150</u> y: <u>0</u>"],["p","verschijn"],["o","wacht tot <em>raak ik <u>jouw figuur</u>?</em>"],["p","verdwijn"]])+"<span class='bij'>Het lichtblauwe blok past in het gat van <b>wacht tot</b>. Kies daarin je eerste figuur.</span>",
+ "Klik op de groene vlag en pak de ster! Zie je geen ster? Kijk of de blokken bij de <b>ster</b> staan en of beide startplekken kloppen.",
+ "Klik op <b>Bestand</b> en dan <b>Opslaan op je computer</b>. Zet je game in je map Dojo en maak een kopie op een usb-stick."]},
+{band:"Zwart",kleur:"#15111d",titel:"Word de sensei",doel:"Je leert iemand anders wat jij nu kunt.",stappen:[
+ "Kies de missie die jij het leukst vond.",
+ "Zoek een leerling: je vader, moeder, oom, oma of een vriend.",
+ "Leg de missie uit. Jouw leerling bedient de muis. Jij komt er niet aan!",
+ "Bedenk zelf een zesde missie voor je leerling."]},
+{band:"Bonus",kleur:"#d9a62e",titel:"De ninjaposter",doel:"Je tekent met de muis een ninja en maakt er een poster van.",stappen:[
+ "Teken de ninja eerst na op het oefenvel hierboven. Zeven kleine stappen, dan staat hij er.",
+ "Open <b>Krita</b>. Kies <b>Bestand</b> en dan <b>Nieuw</b>. Maak hem 2000 pixels breed en 2000 pixels hoog.",
+ "Zet Krita en dit vel naast elkaar: klik op Krita, houd <kbd>Windows</kbd> ingedrukt en druk op het <b>pijltje rechts</b>. Kies daarna dit venster voor links.",
+ "Teken je ninja in Krita, met dezelfde zeven stappen. Verzin zelf iets erbij: een zwaard, een litteken, een kat.",
+ "Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd> en bewaar hem als <b>posterninja</b> in je map Dojo. Hierin kun je later verder tekenen.",
+ "Kies nu <b>Bestand</b> en dan <b>Exporteren</b>. Kies <b>PNG</b> en weer je map Dojo. Dit is het plaatje dat andere programma's kunnen openen.",
+ "Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
+ "Bewaar hem als <b>poster</b> in je map Dojo. Loop drie grote stappen achteruit. Kun je alles nog lezen?"]},
+{band:"Bonus",kleur:"#d9a62e",titel:"Het spoor zoeken",doel:"Je vindt een antwoord op internet en controleert of het klopt.",stappen:[
+ "Volg eerst het spoor hieronder. Vier vragen.",
+ "Bedenk iets wat je altijd al wilde weten. Typ drie of vier zoekwoorden bovenin Vivaldi en druk op <kbd>Enter</kbd>.",
+ "Bekijk eerst de hele lijst voordat je klikt. Sla advertenties over. Van wie is de website?",
+ "Zoek hetzelfde antwoord op <b>twee</b> websites. Zeggen ze hetzelfde? Zo niet, zoek er een derde bij.",
+ "Schrijf je antwoord op in <b>LibreOffice Writer</b>, met de namen van de websites eronder. Bewaar het als <b>spoor</b> in je map Dojo."]},
+{band:"Bonus",kleur:"#d9a62e",titel:"De vesting",doel:"Je verdedigt je accounts. Eerst in het spel, daarna in het echt.",stappen:[
+ "Sla de drie aanvallen hierboven af en leg de eed af.",
+ "Nu in het echt. Schrijf op papier voor welke drie accounts jij een sleutel hebt. Bijvoorbeeld je mail, je game en school. Schrijf er <b>geen</b> wachtwoorden bij.",
+ "Je mail is de belangrijkste toren: daarmee kun je andere wachtwoorden opnieuw instellen. Bedenk er samen met je vader of moeder een eigen wachtzin voor van minstens vier woorden. Bewaar hem op een veilige plek thuis.",
+ "Zet samen <b>tweestapsverificatie</b> aan voor je mail.",
+ "Haal de brug op als je wegloopt: houd <kbd>Windows</kbd> ingedrukt en druk op <kbd>L</kbd>. Je laptop zit meteen op slot.",
+ "Laat iemand thuis de belegering spelen. Hoeveel aanvallen slaat die in \u00e9\u00e9n keer af? Leg uit wat er misging."]},
+{band:"Start",kleur:"#d9a62e",titel:"De geheime rol",doel:"Je bewaart je voortgang in je eigen map, zodat je altijd verder kunt.",stappen:[
+ 'Klik op <button type="button" class="btn alt klein" data-f="rol">Voortgang bewaren</button> Je browser zet nu een bestand op je laptop: <b>ninja-voortgang</b>.',
+ "Houd <kbd>Windows</kbd> ingedrukt en druk op <kbd>E</kbd>. Klik links op <b>Downloads</b>. Zie je ninja-voortgang? Staan er meer, neem dan de nieuwste.",
+ "Klik het bestand \u00e9\u00e9n keer aan en knip het met <kbd>Ctrl</kbd> + <kbd>X</kbd>. Ga naar je <b>Bureaublad</b>, open je map <b>Dojo</b> en plak het met <kbd>Ctrl</kbd> + <kbd>V</kbd>.",
+ "Zoek nu het bestand van dit spel: <b>ninja-dojo</b>. Kijk op je bureaublad of in Downloads. Verhuis het op dezelfde manier naar je map Dojo. Staat het er al? Mooi, dan ben je klaar.",
+ "Sluit dit venster helemaal. Open je map Dojo en dubbelklik op <b>ninja-dojo</b>. Je bent terug!",
+ 'Klik op <button type="button" class="btn alt klein" data-f="terug">Voortgang laden</button> Kies in je map Dojo het bestand <b>ninja-voortgang</b>. Lukt dat, dan gaan alle vinkjes vanzelf aan.']},
+{band:"Bonus",kleur:"#d9a62e",titel:"De schaduwkopie",doel:"Je leert de sneltoetsen die je elke dag gebruikt.",stappen:[
+ "Doe de zes oefeningen hierboven.",
+ "Nu met een echt bestand. Open je map Dojo, klik \u00e9\u00e9n keer op je tekening <b>ster</b> en druk op <kbd>Ctrl</kbd> + <kbd>C</kbd> en daarna op <kbd>Ctrl</kbd> + <kbd>V</kbd>. Je hebt nu een reservekopie.",
+ "Spring tussen je vensters: houd <kbd>Alt</kbd> vast en tik op <kbd>Tab</kbd>. Laat los bij het venster dat je wilt.",
+ "Open je tekening <b>ster</b> in Paint, teken er iets bij en druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Hij bewaart meteen, zonder iets te vragen. Doe dit elke keer als je iets af hebt wat je niet kwijt wilt.",
+ "Druk op <kbd>Windows</kbd> + <kbd>L</kbd>. Je laptop zit op slot. Open hem weer met je pincode. Doe dit altijd als je wegloopt."]}
+];
+var Z=[
+{v:"Je wilt weten hoe hard een kat kan rennen. Wat typ je?",o:[["kat","Dan krijg je alles over katten. Voeg toe wat je precies wilt weten."],["hoe snel rent een kat",""],["ik moet voor school iets weten over een kat help","Te veel woorden die er niet toe doen. Houd alleen de belangrijke over."]],g:1,w:"Kort, en precies wat je wilt weten."},
+{v:"Dit zijn de resultaten. Waar klik je als eerste op?",o:[["Advertentie: het snelste kattenspeelgoed, nu goedkoop!","Dit is reclame. Iemand betaalt om bovenaan te staan."],["10 katten die SNELLER zijn dan een auto! Nummer 4 is gek!","Dit wil vooral dat jij klikt. Hoofdletters en uitroeptekens zijn geen bewijs."],["Forum: mijn kat Snorrie is de snelste van het dorp","Leuk, maar dit is wat \u00e9\u00e9n persoon vindt."],["Dierenencyclopedie: de huiskat, lichaam en snelheid",""]],g:3,w:"Deze site gaat over jouw vraag en wil uitleggen, niet verkopen."},
+{v:"De ene site zegt 48 kilometer per uur, de andere 300. Wat nu?",o:[["Ik kies het hoogste getal","Spannender is niet hetzelfde als waar."],["Ik zoek er een derde site bij",""],["Ik kies de site die er het mooist uitziet","Een mooie site kan ook onzin vertellen."]],g:1,w:"Zeggen meer goede bronnen hetzelfde, dan kun je het beter vertrouwen. En denk na: 300 is zo hard als een snelle trein."},
+{v:"Je vindt een mooie foto van een kat. Mag die op je poster?",o:[["Ja, alles op internet is gratis","Nee. Een foto is van de maker, ook op internet."],["Alleen als de maker het goedvindt, en ik zet zijn naam erbij",""],["Ja, als ik hem een beetje verander","Dan is het nog steeds het werk van iemand anders."]],g:1,w:"Een eigen tekening mag altijd. Daarom is je eigen ninja zo handig!"}];
+var T7=[
+["Het hoofd","Kies in Krita links het <b>rondje</b>. Houd <kbd>Shift</kbd> ingedrukt en sleep van linksboven naar rechtsonder. Dan wordt het een echte cirkel."],
+["De kijkspleet","Weer het rondje, nu zonder Shift. Sleep een platte ovaal midden in het hoofd."],
+["Kleur","Kies een kleur en druk op <kbd>F</kbd> voor het emmertje. Klik in het hoofd. Kies daarna een huidskleur en klik in de kijkspleet. <b>Klik hier op het vel om het te proberen.</b>"],
+["De ogen","Twee kleine cirkels, met Shift. Vul ze zwart. Druk op <kbd>B</kbd> voor je penseel en zet in elk oog een wit puntje."],
+["Boze wenkbrauwen","Kies het <b>rechte lijntje</b>. Trek twee schuine strepen, van boven aan de buitenkant naar beneden bij de neus. Nu kijkt hij gevaarlijk."],
+["Het lijf","Kies de <b>rechthoek</b> voor het lijf en voor de band om zijn middel. Twee platte ovalen zijn de voeten. Vul alles met het emmertje."],
+["De slierten","Druk op <kbd>B</kbd>. Zoek bij de opties van het penseel naar <b>Vloeiend maken</b> en kies <b>Stabilisator</b>. Trek elke sliert langzaam, in \u00e9\u00e9n beweging. De lijn wordt vanzelf mooi."]];
+var B=[
+{van:"Pakketdienst Snel <info@pakje-snel-8841.xyz>",t:"Je pakket wacht! Betaal binnen 1 uur 1,95 euro, anders gaat het terug. KLIK HIER",vals:true,w:"Je moet haast maken, je moet betalen en het adres is raar. Verwacht je echt een pakket? Kijk dan zelf op de website van de winkel."},
+{van:"Bibliotheek",t:"Het boek dat je leende moet vrijdag terug zijn. Je kunt het inleveren bij de balie.",vals:false,w:"Geen haast, geen link en niemand vraagt om geld of een wachtwoord. Twijfel je toch? Vraag het aan de balie."},
+{van:"Venster op een website",t:"PAS OP! Je laptop heeft 5 virussen! Bel nu dit nummer!",vals:true,w:"Een website kan niet zien of jij een virus hebt. Dit is bangmakerij. Sluit het tabblad en bel niet."},
+{van:"Chat in een game",t:"Wil je 10.000 gratis munten? Stuur me je wachtwoord, dan zet ik ze erop.",vals:true,w:"Je wachtwoord geef je nooit aan iemand in een chat. Gratis munten zijn het lokaas."},
+{van:"Gymleraar, via de schoolapp",t:"Morgen gymmen we buiten. Neem je sportschoenen mee.",vals:false,w:"Het komt via de schoolapp, het past bij school en er wordt niets geheims gevraagd."},
+{van:"Onbekend nummer",t:"Hoi, met mij, dit is mijn nieuwe nummer! Je krijgt zo een code. Stuur die snel door!",vals:true,w:"Zo'n code is een sleutel, vaak van jouw account. Stuur hem nooit door. Bel je vriend op het oude nummer."}
+];
