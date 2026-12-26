@@ -105,7 +105,7 @@ function klaarN(won){var m=Object.keys(S.misT).sort(function(a,b){return S.misT[
  if(won&&n<4&&!mag(n+1))h+='<p style="margin-top:14px">Nacht '+(n+2)+' gaat open met de '+["witte","gele","oranje","groene"][n]+' band.</p>';
  paneel(h);if(won)[62,67,69,74,79].forEach(function(q,i){toon(hz(q),.3,"square",.05,0,i*.11)})}
 function schat(){var W=480,H=270,P={lucht:["#2a2f6b","#5a3f86","#a3527f","#e67a5c","#ffc06a"],maan:"#fff1c4",ver:"#6b3a6e",mid:"#3a2150",grond:"#1d1330",rand:"#ffb35a"},b=decor(4,W,H,P),k=document.createElement("canvas"),oud=L;k.width=1920;k.height=1080;L=b.getContext("2d");
- for(var i=0;i<14;i++)px(96-i*5,205+i*3,120+i*10,3,i%2?"#241636":"#2e1c44");px(26,246,260,24,"#1d1330");ninja2(120,206-N.length*5,M[Math.max(0,st.klaar-1)].kleur,5);
+ for(var i=0;i<14;i++)px(96-i*5,205+i*3,120+i*10,3,i%2?"#241636":"#2e1c44");px(26,246,260,24,"#1d1330");ninja2(120,206-N.length*5,bandKleur(),5);
  for(i=0;i<60;i++)px((i*83)%W,(i*47)%230,2+i%2,1+i%2,i%3?"#ffb7c5":"#ffd9e0");L=oud;var x=k.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(b,0,0,1920,1080);if(st.naam){x.font="32px Pixel";x.fillStyle="#ffce6a";x.textAlign="right";x.fillText(st.naam,1870,1050)}
  k.toBlob(function(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="ninja-achtergrond.png";a.click()})}
 function stapS(dt){var d=dt,P=NA[S.n],i;S.t+=d;if(S.traag>0){S.traag-=d;d*=.3}
@@ -124,7 +124,7 @@ function beeld(){var P=NA[S.n],W=S.W,H=S.H,g=S.g,i;L.drawImage(bg,0,0);
  S.weer.forEach(function(p){var w=P.weer;if(w==="regen")px(p.x,p.y,1,6,"rgba(190,215,240,.55)");else if(w==="sneeuw")px(p.x,p.y,p.v>1?2:1,p.v>1?2:1,"#fff");else if(w==="blad")px(p.x,p.y,3,1,"#9bd67a");else if(w==="vonk")px(p.x,p.y,1,2,"#ffb04a");else if(p.y<g&&Math.sin(S.t/300+p.f)>0){L.globalAlpha=.25;px(p.x-1,p.y-1,3,3,"#ffe27a");L.globalAlpha=1;px(p.x,p.y,1,1,"#fff6b0")}});
  /* poort en lampen */
  px(4,g-78,4,78,"#3b1f3f");px(76,g-78,4,78,"#3b1f3f");px(0,g-82,86,4,"#5a2a3e");for(i=0;i<4;i++)lamp(12+i*17,g-72,i<S.lamp);if(st.bk)kat(px,50,g-96);if(st.bk2)uil(px,16,g-102);if(st.bk3){var dy=g-112+Math.sin(S.t/420)*5;draak(px,92,dy,true);if(S.vuur>0){for(i=0;i<26;i++)px(122+i*3+Math.random()*4,dy+6+i*2.6+Math.random()*(4+i/2),3+i/8,3,["#fff2b0","#ffce3a","#ff7a2a","#c4261c"][Math.min(3,Math.floor(i/7))])}}
- var band=st.klaar?M[st.klaar-1].kleur:"#9a8f86",hop=S.fase==="uit"&&!rustig?Math.abs(Math.sin(S.eT/200))*10:0,ny=g-40-hop+(S.t%900<450?0:1),nx=40+(S.worp>0?5:0);
+ var band=bandKleur(),hop=S.fase==="uit"&&!rustig?Math.abs(Math.sin(S.eT/200))*10:0,ny=g-40-hop+(S.t%900<450?0:1),nx=40+(S.worp>0?5:0);
  px(42,g,34,2,"rgba(0,0,0,.45)");if(S.reeks>=10&&!rustig){for(i=0;i<7;i++){var a=S.t/90+i*1.7;px(nx+4+(i*5)%30,ny+34-((a*5)%40),2,3,i%2?"#ffce3a":"#ff7a2a")}}
  if(S.worp>70&&!rustig){L.globalAlpha=.3;ninja2(nx-7,ny,band,2,"#9fb4ff");L.globalAlpha=1}
  ninja2(nx,ny,band,2);if(S.worp>0)px(nx+30,ny+22,9,3,huid());
