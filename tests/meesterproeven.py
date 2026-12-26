@@ -1,18 +1,18 @@
 """Speelt de meesterproeven door en controleert dat oude voortgang blijft staan.
 
-Nodig: pip install playwright, en Chrome. Gebruik: python3 tests/speel.py [map voor schermfoto's]
+Nodig: pip install playwright, en Chrome. Gebruik: python tests/meesterproeven.py [map voor schermfoto's]
 """
-import json, re, sys, tempfile
+import json, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from hulp import SPEL, start
 
-SPEL = (Path(__file__).parent.parent / "ninja-dojo.html").resolve().as_uri()
 UIT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
 OUD = {"naam": "Vos", "klaar": 4, "v": [[], [], [], [], [True]], "rij": [], "bk": True, "bk4": True, "a": {"p": 2, "h": 1, "k": 1, "o": 0, "r": 1},
        "g": {"won": 2, "fout": {}, "tempo": [1, 1, 1, 1, 1], "stil": True}}
 
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome")
+    b = start(p)
     g = b.new_page(viewport={"width": 1366, "height": 1000})
     fouten = []
     g.on("pageerror", lambda e: fouten.append(str(e)))

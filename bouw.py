@@ -1,6 +1,6 @@
 """Plakt alles uit src/ en middelen/ samen tot een los bestand: ninja-dojo.html
 
-Gebruik: python3 bouw.py
+Gebruik: python bouw.py
 """
 import base64
 from pathlib import Path
@@ -23,5 +23,5 @@ pagina = pagina.replace(
     'with Reserved Font Name "Press Start 2P"., SIL Open Font License 1.1 -->\n<style>',
     1,
 )
-(HIER / "ninja-dojo.html").write_text(pagina, encoding="utf8")
+(HIER / "ninja-dojo.html").write_bytes(pagina.encode("utf8"))
 print("ninja-dojo.html", len(pagina) // 1024, "kB")

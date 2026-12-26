@@ -1,0 +1,44 @@
+# Ninja-dojo: werkafspraken
+
+Pixelgame waarmee een beginner (11 tot 14 jaar) zijn eerste Windows-laptop leert gebruiken. Praat en schrijf Nederlands. De eigenaar is geen programmeur: leg uit in gewone taal, met exacte klikstappen.
+
+## Hoe het in elkaar zit
+
+- `ninja-dojo.html` wordt gemaakt door `bouw.py`. Nooit met de hand aanpassen. Wijzig in `src/` en bouw opnieuw.
+- `src/js/` wordt op bestandsnaam achter elkaar geplakt tot één script. Alles deelt dezelfde variabelen, er zijn geen modules of losse pakketten.
+- Het resultaat is één bestand dat zonder internet werkt. Dus geen externe scripts, lettertypen of afbeeldingen.
+- `index.html` stuurt alleen door naar `ninja-dojo.html`. De website is GitHub Pages vanaf `main`: wat je pusht, staat binnen een paar minuten live bij spelers.
+
+## Voortgang van spelers: nooit stukmaken
+
+Spelers hebben al voortgang staan in hun browser en in `ninja-voortgang.json`.
+
+- `st.klaar` is het aantal banden, `st.v[0..4]` de vinkjes. Bonusmissies 5 tot en met 9 hebben eigen velden (`b`, `bk` en verder). Missies vanaf 10 staan in `st.m[nummer]`.
+- Een vinkje hoort bij het volgnummer van een stap. Voeg nieuwe stappen dus achteraan toe en verander het aantal of de volgorde van bestaande stappen niet.
+- Een nieuw veld moet ook in `netjes()` (controleert geladen bestanden) en in het samenvoegen in `05-bewaren-en-laden.js`. Laden mag nooit iets afpakken.
+- Verander `KEY` niet.
+
+## Een missie toevoegen
+
+1. Zet de missie achteraan in `M` in `01-missies.js`, met `band`, `kleur`, `titel`, `kort`, `doel` en `stappen`.
+2. Zet het nummer in `PROEF` in `10-meesterproeven.js`. De tegel, het bewaren en de gouden streep volgen dan vanzelf. Let op: de kroon vraagt om alle proeven, dus wie hem al had raakt hem kwijt. Los dat op.
+3. Is er een spelonderdeel bij, volg dan het patroon van `codePan` of `orakelPan`.
+
+## Regels voor de inhoud
+
+- Eerst het probleem: wat kan de speler na deze missie op zijn eigen laptop? Elke missie eindigt met een echte handeling, niet alleen in het spel.
+- Eén thema per missie. Korte zinnen, je-vorm, geen jargon zonder uitleg. Geen straf of angst.
+- Bij een fout: zeg wat er misging en laat opnieuw proberen.
+- Vraag nooit om een echt wachtwoord, een echte naam of andere persoonsgegevens.
+- Controleer namen van knoppen bij de bron. Scratch: het npm-pakket `scratch-l10n`, bestand `editor/blocks/nl.json`. Kun je het niet controleren, zeg dat dan.
+- Deze repo is openbaar. Zet er niets in over echte spelers, hun school of familie.
+- Geen datum in het spel. Het logo komt uit `middelen/logo.svg` en wordt niet nagetekend.
+
+## Werkwijze
+
+1. Kijk bij iets nieuws eerst op GitHub wat er al is en meld kort wat bruikbaar is.
+2. Stel de kleinste versie voor en wacht op akkoord voordat je bouwt.
+3. Bouw: `python bouw.py`
+4. Test: `python tests/alles.py snel`, en zonder `snel` als je aan `06-nachtwacht.js` of `07-kleedkamer.js` zat. Breid de test uit voor wat je toevoegt.
+5. Bekijk een schermfoto, ook op 390 pixels breed.
+6. Vraag akkoord voordat je naar `main` pusht.
