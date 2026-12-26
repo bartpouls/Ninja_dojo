@@ -14,6 +14,7 @@ Pixelgame waarmee een beginner (11 tot 14 jaar) zijn eerste Windows-laptop leert
 Spelers hebben al voortgang staan in hun browser en in `ninja-voortgang.json`.
 
 - `st.klaar` is het aantal banden, `st.v[0..4]` de vinkjes. Bonusmissies 5 tot en met 9 hebben eigen velden (`b`, `bk` en verder). Missies vanaf 10 staan in `st.m[nummer]`.
+- De volgorde van de banden staat in `BAND` in `02-voortgang.js`. Blauw en bruin (missies 14 en 15) kwamen later en staan in `st.m`. `st.klaar` telt dus alleen wit, geel, oranje, groen en zwart. Wie zwart al had, houdt zwart.
 - Een vinkje hoort bij het volgnummer van een stap. Voeg nieuwe stappen dus achteraan toe en verander het aantal of de volgorde van bestaande stappen niet.
 - Een nieuw veld moet ook in `netjes()` (controleert geladen bestanden) en in het samenvoegen in `05-bewaren-en-laden.js`. Laden mag nooit iets afpakken.
 - Verander `KEY` niet.
@@ -21,7 +22,7 @@ Spelers hebben al voortgang staan in hun browser en in `ninja-voortgang.json`.
 ## Een missie toevoegen
 
 1. Zet de missie achteraan in `M` in `01-missies.js`, met `band`, `kleur`, `titel`, `kort`, `doel` en `stappen`.
-2. Zet het nummer in `PROEF` in `10-meesterproeven.js`. De tegel, het bewaren en de gouden streep volgen dan vanzelf. Let op: de kroon vraagt om alle proeven, dus wie hem al had raakt hem kwijt. Los dat op.
+2. Zet het nummer in `PROEF` in `10-meesterproeven.js`. De tegel, het bewaren en de gouden streep volgen dan vanzelf. Let op: de kroon vraagt om alle proeven, dus wie hem al had raakt hem kwijt. Los dat op. Wordt het geen proef maar een band, zet het nummer dan in `BAND` en `INM` en regel in `bandOpen()` wanneer hij opengaat.
 3. Is er een spelonderdeel bij, volg dan het patroon van `codePan` of `orakelPan`.
 
 ## Regels voor de inhoud

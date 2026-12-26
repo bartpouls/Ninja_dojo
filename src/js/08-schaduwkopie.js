@@ -29,4 +29,4 @@ var SPK=[["Kopi\u00ebren en herstellen",[["Ctrl + C","kopi\u00ebren"],["Ctrl + X
 function spiek(o){var e=$("spiekbrief");e.hidden=!o;document.body.classList.toggle("spiekt",!!o);if(!o){var b0=$("spiekknop");if(!b0.hidden)b0.focus({preventScroll:true});return}
  $("spnaam").textContent=st.naam?"Spiekbrief van "+st.naam:"Spiekbrief";
  $("splijst").innerHTML=SPK.map(function(g){return '<section><h3>'+g[0]+'</h3><dl>'+g[1].map(function(t2){return '<div><dt>'+t2[0].split(" + ").map(function(k){return "<kbd>"+k+"</kbd>"}).join(" + ")+'</dt><dd>'+t2[1]+'</dd></div>'}).join("")+'</dl></section>'}).join("");
- var x=$("spninja").getContext("2d");x.clearRect(0,0,150,150);figuur(function(X,Y,W,H,f){x.fillStyle=f;x.fillRect(X,Y,W,H)},30,30,st.klaar?M[st.klaar-1].kleur:"#9a8f86",5,"");$("spdicht").focus()}
+ var x=$("spninja").getContext("2d");x.clearRect(0,0,150,150);figuur(function(X,Y,W,H,f){x.fillStyle=f;x.fillRect(X,Y,W,H)},30,30,bandKleur(),5,"");$("spdicht").focus()}

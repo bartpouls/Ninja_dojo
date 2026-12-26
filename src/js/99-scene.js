@@ -26,7 +26,7 @@ function teken(){
  var vast=gevierd?M[st.open].stappen.length:tel(st.open)-vlieg.length;for(i=0;i<vast;i++){var p=plek(i);ster(p[0],p[1],i)}
  vlieg.forEach(function(s){ster(s.x,s.y,Math.floor(t/3))});
  var hop=sprong>0?Math.abs(Math.sin(sprong/60*Math.PI*2))*14:0,adem=!hop&&t%80<40?1:0;
- var band=st.klaar?M[st.klaar-1].kleur:"#9a8f86";
+ var band=bandKleur();
  if(st.bk)kat(r,152,82);if(st.bk2)uil(r,246,76);if(st.bk3)draak(r,290+Math.sin(t/60)*8,60+Math.sin(t/35)*4);r(196,96,32,2,"#1d1128");if(st.bk4){r(192,78-hop,14,7,"#f3e6cb");r(192,78-hop,2,7,"#b3341f");r(204,78-hop,2,7,"#b3341f")}ninja(194+(worp>0?5:0),57-hop+(hop?0:adem-1),band)}
 function lus(){if(spelOpen){requestAnimationFrame(lus);return}t++;if(sprong>0)sprong--;if(worp>0)worp--;vlieg.forEach(function(s){s.x+=7});vlieg=vlieg.filter(function(s){return s.x<384});if(t%2===0||vlieg.length)teken();requestAnimationFrame(lus)}
 alles(null,true);

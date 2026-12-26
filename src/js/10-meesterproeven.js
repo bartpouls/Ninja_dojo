@@ -1,18 +1,18 @@
 /* ===== Meesterproeven: open met de groene band =====
    Missie 10 en hoger. Voortgang staat in st.m[nummer] = {v:[vinkjes], ok:gehaald} */
-var PROEF=[10,11,12,13];
+var PROEF=[10,11,12,13],INM=PROEF.concat([14,15]); /* INM: alles wat in st.m staat, ook de blauwe en bruine band */
 function mp(i){st.m=st.m||{};return st.m[i]=st.m[i]||{v:[],ok:false}}
 function strepen(){return PROEF.filter(function(i){return st.m&&st.m[i]&&st.m[i].ok}).length}
-function mpNet(m){var u={};PROEF.forEach(function(i){var q=m&&m[i];u[i]={v:q&&Array.isArray(q.v)?q.v.map(Boolean):[],ok:!!(q&&q.ok),s:Math.max(0,Math.min(3,q&&q.s|0))}});return u}
-function mpSamen(a,b){a=mpNet(a);b=mpNet(b);PROEF.forEach(function(i){a[i].ok=a[i].ok||b[i].ok;a[i].s=Math.max(a[i].s,b[i].s);if(b[i].v.filter(Boolean).length>a[i].v.filter(Boolean).length)a[i].v=b[i].v});return a}
+function mpNet(m){var u={};INM.forEach(function(i){var q=m&&m[i];u[i]={v:q&&Array.isArray(q.v)?q.v.map(Boolean):[],ok:!!(q&&q.ok),s:Math.max(0,Math.min(3,q&&q.s|0))}});return u}
+function mpSamen(a,b){a=mpNet(a);b=mpNet(b);INM.forEach(function(i){a[i].ok=a[i].ok||b[i].ok;a[i].s=Math.max(a[i].s,b[i].s);if(b[i].v.filter(Boolean).length>a[i].v.filter(Boolean).length)a[i].v=b[i].v});return a}
 function proeven(){var x=st.klaar>=4;$("proeven").innerHTML=PROEF.map(function(i){return '<button type="button" class="belt bonus" data-p="'+i+'"'+(x?"":" disabled")+' aria-current="'+(st.open===i)+'"><b>'+M[i].titel+'</b><small>'+(heb(i)?"gehaald: gouden streep":x?M[i].kort:"open met de groene band")+'</small></button>'}).join("")}
 $("proeven").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;st.open=+b.dataset.p;gevierd=false;fb=null;vlieg=[];alles("kop")});
 function proefKlaar(n){var s=strepen(),r2=PROEF.length-s;return '<h2 tabindex="-1" id="kop">'+n+', proef gehaald!</h2><p class="goal">Er staat een nieuwe gouden streep op je band. '+(r2?"Nog "+r2+" te gaan voor de kroon.":"Alle vier! De gouden kroon ligt klaar in de kleedkamer.")+'</p>'}
-function proefVel(i){return i===11||i===12?'<div class="vest" id="proef"></div>':""}
-function pPan(focus){var i=st.open,e=$("proef");if(!e)return;if(i===11)codePan(e);else orakelPan(e);if(focus){var b=e.querySelector("input,textarea:not([readonly]),button:not(:disabled)");if(b)b.focus({preventScroll:true})}}
-function pVerder(){var q=mp(st.open);q.s=(q.s|0)+1;if(q.s>=3)q.v[0]=true;pz="";C.goed=false;O.zin=[];O.goed=false;alles();pPan(true)}
+function proefVel(i){return i===11||i===12||i===15?'<div class="vest" id="proef"></div>':""}
+function pPan(focus){var i=st.open,e=$("proef");if(!e)return;if(i===11)codePan(e);else if(i===15)bitPan(e);else orakelPan(e);if(focus){var b=e.querySelector("input,textarea:not([readonly]),button:not(:disabled)");if(b)b.focus({preventScroll:true})}}
+function pVerder(){var q=mp(st.open);q.s=(q.s|0)+1;if(q.s>=3)q.v[0]=true;pz="";C.goed=false;O.zin=[];O.goed=false;LAMP.aan=[];LAMP.goed=false;LAMP.lijm=[];alles();pPan(true)}
 var pz="";
-function pBalk(s){return '<h3>'+(s+1)+' van 3: '+(st.open===11?["Lees het geheim","Kraak de code","Maak je eigen geheim"]:["Laat hem raden","Betrap het orakel","Voer het orakel"])[s]+'</h3>'}
+function pBalk(s){return '<h3>'+(s+1)+' van 3: '+(st.open===11?["Lees het geheim","Kraak de code","Maak je eigen geheim"]:st.open===15?["Lampjes","Een letter is een byte","AI leest in tokens"]:["Laat hem raden","Betrap het orakel","Voer het orakel"])[s]+'</h3>'}
 function raakP(t2){toon(900,.1,"square",.04,1400);gooi();pz="<b>Raak!</b> "+t2}
 
 /* --- De geheime code: het codewiel --- */
@@ -54,4 +54,5 @@ function pKnop(a){var e=$("proef");
  else if(a==="cles"){if(C.k===C.geheim){C.goed=true;raakP("De sleutel was "+C.geheim+". Er zijn maar 25 sleutels, dus dit slot is zwak. Daarom moet een echt wachtwoord veel meer mogelijkheden hebben.")}else pz="Lees nog eens goed. Staan er echte woorden?";codePan(e)}
  else if(a==="owoord"){oWoord();if(O.zin[O.zin.length-1]==="."){O.goed=true;raakP("Zag je dat? Hij denkt niet na over de dojo. Hij kiest steeds een woord dat vaak volgt.")}orakelPan(e);var b=e.querySelector('[data-f="owoord"]')||e.querySelector('[data-f="pverder"]');b.focus({preventScroll:true})}
  else if(a==="ozin"){O.zin=[];do oWoord();while(O.zin[O.zin.length-1]!==".");var z=O.zin.slice(0,-1).join(" ");if(BOEK.concat(O.extra).indexOf(z)>=0)pz="Deze zin staat letterlijk in zijn boeken. Probeer nog eens.";else{O.goed=true;raakP("Dit staat nergens! Toch zegt hij het alsof het waar is. Hij liegt niet: hij weet gewoon niet wat waar is.")}orakelPan(e);(e.querySelector('[data-f="ozin"]')||e.querySelector('[data-f="pverder"]')).focus({preventScroll:true})}
+ else if(/^(bit|lijm)/.test(a))bitKnop(a,e);
  else if(a==="pverder")pVerder()}

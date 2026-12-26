@@ -30,7 +30,7 @@ var M=[
  "Kies de missie die jij het leukst vond.",
  "Zoek een leerling: je vader, moeder, oom, oma of een vriend.",
  "Leg de missie uit. Jouw leerling bedient de muis. Jij komt er niet aan!",
- "Bedenk zelf een zesde missie voor je leerling."]},
+ "Bedenk zelf een nieuwe missie voor je leerling."]},
 {band:"Bonus",kleur:"#d9a62e",titel:"De ninjaposter",doel:"Je tekent met de muis een ninja en maakt er een poster van.",stappen:[
  "Teken de ninja eerst na op het oefenvel hierboven. Zeven kleine stappen, dan staat hij er.",
  "Open <b>Krita</b>. Kies <b>Bestand</b> en dan <b>Nieuw</b>. Maak hem 2000 pixels breed en 2000 pixels hoog.",
@@ -94,7 +94,21 @@ var M=[
  "Verander \u00e9\u00e9n getal en kijk naar B7. Daarom gebruik je een formule en typ je het antwoord niet zelf.",
  "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke schat is het hoogst?",
  "Bewaar hem als <b>schatkist</b> in je map Dojo.",
- "Maak nu een lijst die je echt kunt gebruiken. Sparen voor iets? Scores van een game? Jij kiest."]}
+ "Maak nu een lijst die je echt kunt gebruiken. Sparen voor iets? Scores van een game? Jij kiest."]},
+/* --- banden 5 en 6 van de reeks, zie BAND in 02-voortgang.js --- */
+{band:"Blauw",kleur:"#3f86d6",titel:"De verdwijntruc",doel:"Je past oud werk aan zonder het kwijt te raken, en haalt terug wat weg lijkt.",stappen:[
+ "Je ninja heeft iets nieuws geleerd. Open in je map Dojo je verslag <b>dossier</b>. Klik op <b>Bestand</b> en dan <b>Opslaan als</b>, en noem het <b>dossier2</b>. Het oude dossier blijft zo veilig.",
+ "Schrijf \u00e9\u00e9n nieuwe zin over je ninja en haal er \u00e9\u00e9n weg. Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Je hebt dossier2 nu <b>overschreven</b>: de vorige versie is vervangen.",
+ "Open <b>dossier</b> en <b>dossier2</b> allebei. Wat is er anders? Sluit ze daarna weer.",
+ "Nu de truc. Klik in je map Dojo \u00e9\u00e9n keer op <b>dossier2</b> en druk op <kbd>Delete</kbd>. Weg! Open de <b>Prullenbak</b> op je bureaublad, klik met de <b>rechter</b>muisknop op dossier2 en kies <b>Terugzetten</b>. Soms heet dat <b>Herstellen</b>.",
+ "Kijk in je map Dojo en open <b>dossier2</b>. Staat je nieuwe zin er nog? Doe de truc voor aan iemand thuis."]},
+{band:"Bruin",kleur:"#8a5530",titel:"De taal van je laptop",doel:"Je ontdekt hoe je laptop en een AI tekst lezen, en hoe groot een bestand is.",stappen:[
+ "Doe de drie opdrachten hierboven.",
+ "Open <b>Kladblok</b>. Typ precies deze tien letters: <b>ABCDEFGHIJ</b>. Druk niet op Enter. Bewaar het als <b>tien</b> in je map Dojo.",
+ "Klik in je map Dojo met de <b>rechter</b>muisknop op <b>tien</b> en kies <b>Eigenschappen</b>. Kijk bij <b>Grootte</b>, niet bij Grootte op schijf. Hoeveel bytes zijn het?",
+ "Zet er in Kladblok een emoji achter met <kbd>Windows</kbd> + <kbd>.</kbd> (de punt) en druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Kijk weer bij Eigenschappen. Hoeveel bytes kost een emoji?",
+ "Bekijk zo ook je tekening <b>ster</b> en je verslag <b>dossier</b>. Welke is het grootst? <b>kB</b> is ongeveer duizend bytes, <b>MB</b> een miljoen en <b>GB</b> een miljard.",
+ "Druk op <kbd>Windows</kbd> + <kbd>E</kbd> en klik links op <b>Deze pc</b>. Hoeveel GB heb je nog vrij? Leg aan iemand uit wat het verschil is tussen een byte en een token."]}
 ];
 /* staat het spel op een website, dan verhuis je geen bestand maar maak je een bladwijzer */
 if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open Vivaldi opnieuw en klik op je bladwijzer. Je bent terug!"}

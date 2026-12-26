@@ -42,7 +42,7 @@ function toren(x,w,h,kleur,om,g){steen(x,g-h,w,h,"#7a7fae","#5b5f8c");for(var i=
 function vTeken(dt){var k=$("vest");if(!k){F=null;return}if(!F||F.canvas!==k){F=k.getContext("2d");F.setTransform(3,0,0,3,0,0)}
  var oud=L,g=108,i,W=320,p;if(!vbg)vbg=decor(4,W,132,{lucht:["#141338","#2a2360","#4b3a86","#8a4f92","#d9738a"],maan:"#fff0c9",ver:"#3b3070",mid:"#251d4c",grond:"#1a1433",rand:"#7f6fc0"});if(!V.schim)V.schim=plaat(SCH,{D:"#0b0d1f",E:"#ffe27a",rim:"#b9a8ff"},2),V.msk=plaat(MSK,{R:"#c4261c",W:"#fff4e6",X:"#1d0510"},2);
  V.t+=dt;L=F;F.imageSmoothingEnabled=false;var sch=V.schud>0&&!rustig?Math.sin(V.t/12)*2:0;if(V.schud>0)V.schud-=dt;F.save();F.translate(sch,0);F.drawImage(vbg,0,0);
- var w=V.w,n=V.n.length,t2=V.t,band=st.klaar?M[st.klaar-1].kleur:"#9a8f86",mur=V.zwak?1:n;
+ var w=V.w,n=V.n.length,t2=V.t,band=bandKleur(),mur=V.zwak?1:n;
  function tk(s,x,y,f,al){F.font="6px Pixel";F.textBaseline="top";F.textAlign=al||"left";F.fillStyle=f;F.fillText(s,x,y)}
  function brok(x,y,b,h){for(var a=0;a<b;a+=5)for(var j=0;j<h;j+=5)V.deel.push({x:x+a,y:y+j,vx:-.03-Math.random()*.08,vy:-.12+Math.random()*.1,l:900+Math.random()*500,f:a%2?"#7a7fae":"#5b5f8c"})}
  if(w===0){toren(22,62,58,null,V.ph==="val"&&t2>500,g);if(!(V.ph==="val"&&t2>500))ninja2(36,g-58-40,band,2);

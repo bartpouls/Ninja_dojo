@@ -1,5 +1,5 @@
-"""Speelt de vijf banden, het valse-berichtenspel en opnieuw beginnen."""
-from hulp import PAD, SPEL, start
+"""Speelt de zeven banden, het valse-berichtenspel en opnieuw beginnen."""
+from hulp import PAD, SPEL, bits, start
 from playwright.sync_api import sync_playwright
 import os
 with sync_playwright() as p:
@@ -21,7 +21,9 @@ with sync_playwright() as p:
         g.click(f'[data-k="{k}"]'); n+=1
         if n==2: g.screenshot(path='5.png',full_page=True)
         g.click('#verder')
-    print('beurten',n); doe(); g.click('#klaar'); g.click('#volg'); g.screenshot(path='6.png',full_page=True); doe(); g.click('#klaar'); g.click('#volg'); doe(); g.click('#klaar'); g.wait_for_timeout(1500); g.screenshot(path='7.png')
+    print('beurten',n); doe(); g.click('#klaar'); g.click('#volg'); g.screenshot(path='6.png',full_page=True); doe(); g.click('#klaar'); g.click('#volg')
+    assert g.inner_text('#kop')=='De verdwijntruc'; doe(); g.click('#klaar'); assert 'blauwe band' in g.inner_text('#kop'); g.click('#volg'); assert g.inner_text('#kop')=='De taal van je laptop'; bits(g); doe(); g.click('#klaar'); assert 'bruine band' in g.inner_text('#kop'); g.click('#volg'); assert g.inner_text('#kop')=='Word de sensei'
+    doe(); g.click('#klaar'); assert 'Alle zeven' in g.inner_text('#card') and not g.query_selector('#volg'); g.wait_for_timeout(1500); g.screenshot(path='7.png')
     g.click('.belt[data-i="2"]'); print(g.inner_text('.card')[:300])
     g.click('#reset'); g.click('#reset'); assert g.input_value('#naam')=='' and g.is_disabled('.belt[data-i="1"]')
     g.set_viewport_size({'width':390,'height':800}); print('overflow',g.evaluate('document.documentElement.scrollWidth')); assert not er, er
