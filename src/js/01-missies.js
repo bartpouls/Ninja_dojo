@@ -1,6 +1,7 @@
 (function(){
 "use strict";
-function BL(){return '<span class="stapels">'+[].map.call(arguments,function(g){return '<span class="stapel">'+g.map(function(b){return '<span class="blok '+b[0]+'">'+b[1]+'</span>'}).join("")+'</span>'}).join("")+'</span>'}
+function BB(b){return '<span class="blok '+b[0]+'">'+b[1]+'</span>'+(b[2]?'<span class="bek '+b[0]+'">'+b[2].map(BB).join("")+'</span><span class="blok '+b[0]+' dicht"></span>':"")}
+function BL(){return '<span class="stapels">'+[].map.call(arguments,function(g){return '<span class="stapel">'+g.map(BB).join("")+'</span>'}).join("")+'</span>'}
 var M=[
 {band:"Wit",kleur:"#ffffff",titel:"De geheime schuilplaats",doel:"Je maakt een map, bewaart er iets in en vindt het terug.",stappen:[
  "Klik met de <b>rechter</b>muisknop op een leeg stuk bureaublad. Kies <b>Nieuw</b> en dan <b>Map</b>.",
@@ -64,8 +65,39 @@ var M=[
  "Nu met een echt bestand. Open je map Dojo, klik \u00e9\u00e9n keer op je tekening <b>ster</b> en druk op <kbd>Ctrl</kbd> + <kbd>C</kbd> en daarna op <kbd>Ctrl</kbd> + <kbd>V</kbd>. Je hebt nu een reservekopie.",
  "Spring tussen je vensters: houd <kbd>Alt</kbd> vast en tik op <kbd>Tab</kbd>. Laat los bij het venster dat je wilt.",
  "Open je tekening <b>ster</b> in Paint, teken er iets bij en druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Hij bewaart meteen, zonder iets te vragen. Doe dit elke keer als je iets af hebt wat je niet kwijt wilt.",
- "Druk op <kbd>Windows</kbd> + <kbd>L</kbd>. Je laptop zit op slot. Open hem weer met je pincode. Doe dit altijd als je wegloopt."]}
+ "Druk op <kbd>Windows</kbd> + <kbd>L</kbd>. Je laptop zit op slot. Open hem weer met je pincode. Doe dit altijd als je wegloopt."]},
+/* --- meesterproeven (10 en hoger), zie 10-meesterproeven.js --- */
+{band:"Proef",kleur:"#d9a62e",titel:"De sterrenjacht",kort:"maak je game beter",doel:"Je geeft je game punten, tijd en een echt einde.",stappen:[
+ "Open <a href='https://scratch.mit.edu/projects/editor/' target='_blank' rel='noopener'>Scratch</a>. Klik op <b>Bestand</b> en kies de regel om te laden vanaf je computer. Zoek je game in je map Dojo.",
+ "Klik op je <b>figuur</b>. Hij kan al naar links en rechts. Laat hem nu ook omhoog en omlaag lopen."+BL([["g","wanneer <u>pijltje omhoog</u> is ingedrukt"],["b","verander y met <u>10</u>"]],[["g","wanneer <u>pijltje omlaag</u> is ingedrukt"],["b","verander y met <u>-10</u>"]]),
+ "Maak een teller. Klik links op <b>Variabelen</b> en dan op <b>Maak een variabele</b>. Noem hem <b>punten</b>.",
+ "Klik op de <b>ster</b> en haal de oude blokken weg. Bouw dit. De blokken in het midden passen in de bek van <b>herhaal</b>."+BL([["g","wanneer op <i class='vlag'></i> wordt geklikt"],["r","maak <u>punten</u> <u>0</u>"],["p","verschijn"],["o","herhaal",[["b","ga naar <u>willekeurige positie</u>"],["o","wacht tot <em>raak ik <u>jouw figuur</u>?</em>"],["r","verander <u>punten</u> met <u>1</u>"]]]]),
+ "Een game heeft een einde nodig. Klik op je <b>figuur</b> en maak het stapeltje onder de vlag langer."+BL([["g","wanneer op <i class='vlag'></i> wordt geklikt"],["b","ga naar x: <u>-150</u> y: <u>0</u>"],["o","wacht <u>30</u> sec."],["p","zeg <u>Tijd!</u> <u>2</u> sec."],["o","stop <u>alle</u>"]]),
+ "Speel je game drie keer. Wat is te makkelijk of te saai? Verander <b>\u00e9\u00e9n</b> ding en speel opnieuw.",
+ "Typ bovenin de naam <b>sterrenjacht</b>. Klik op <b>Bestand</b>, <b>Opslaan op je computer</b> en zet hem in je map Dojo. Laat iemand jouw score verbreken."]},
+{band:"Proef",kleur:"#d9a62e",titel:"De geheime code",kort:"kraak en maak geheimschrift",doel:"Je leest, kraakt en maakt een geheim bericht.",stappen:[
+ "Doe de drie opdrachten met het codewiel hierboven.",
+ "Maak een geheim bericht voor iemand thuis. Plak het in <b>LibreOffice Writer</b> en druk het af, of schrijf het over op papier.",
+ "Geef de sleutel apart, dus niet op hetzelfde papier. Waarom is dat slim?",
+ "Laat de ander het bericht ontcijferen met het wiel. Lukt het zonder jouw hulp?",
+ "Open een website en kijk naar het slotje bij het adres. Dat betekent dat jullie berichten onderweg in geheimschrift gaan. Let op: ook een valse website kan een slotje hebben."]},
+{band:"Proef",kleur:"#d9a62e",titel:"Het orakel",kort:"ontdek hoe AI praat",doel:"Je ontdekt waarom AI soms onzin vertelt.",stappen:[
+ "Doe de drie opdrachten met het orakel hierboven.",
+ "Een AI-chatbot werkt in de kern ook zo: hij kiest steeds een stukje tekst dat goed past. Alleen heeft hij veel meer gelezen. Leg aan iemand uit waarom hij dan toch onzin kan vertellen.",
+ "Vraag samen met een volwassene, op hun account, iets aan een chatbot waar <b>jij</b> veel van weet. Controleer het antwoord. Klopt alles? Wat mist er?",
+ "Schrijf drie dingen op die je nooit aan een chatbot vertelt. Denk aan je adres, wachtwoorden en geheimen van anderen.",
+ "Bespreek thuis wanneer AI mag helpen met schoolwerk en wanneer je het zelf doet. Vraag ook wat je school ervan vindt."]},
+{band:"Proef",kleur:"#d9a62e",titel:"De schatkist",kort:"laat je laptop rekenen",doel:"Je maakt een lijst die zelf rekent en een grafiek tekent.",stappen:[
+ "Open <b>LibreOffice Calc</b>. Typ in vak A1 <b>Schat</b> en in vak B1 <b>Goudstukken</b>.",
+ "Verzin vijf schatten. Zet ze onder elkaar in A2 tot en met A6. Typ in kolom B hoeveel goudstukken ze waard zijn.",
+ "Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Calc telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM.",
+ "Verander \u00e9\u00e9n getal en kijk naar B7. Daarom gebruik je een formule en typ je het antwoord niet zelf.",
+ "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke schat is het hoogst?",
+ "Bewaar hem als <b>schatkist</b> in je map Dojo.",
+ "Maak nu een lijst die je echt kunt gebruiken. Sparen voor iets? Scores van een game? Jij kiest."]}
 ];
+/* staat het spel op een website, dan verhuis je geen bestand maar maak je een bladwijzer */
+if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open Vivaldi opnieuw en klik op je bladwijzer. Je bent terug!"}
 var Z=[
 {v:"Je wilt weten hoe hard een kat kan rennen. Wat typ je?",o:[["kat","Dan krijg je alles over katten. Voeg toe wat je precies wilt weten."],["hoe snel rent een kat",""],["ik moet voor school iets weten over een kat help","Te veel woorden die er niet toe doen. Houd alleen de belangrijke over."]],g:1,w:"Kort, en precies wat je wilt weten."},
 {v:"Dit zijn de resultaten. Waar klik je als eerste op?",o:[["Advertentie: het snelste kattenspeelgoed, nu goedkoop!","Dit is reclame. Iemand betaalt om bovenaan te staan."],["10 katten die SNELLER zijn dan een auto! Nummer 4 is gek!","Dit wil vooral dat jij klikt. Hoofdletters en uitroeptekens zijn geen bewijs."],["Forum: mijn kat Snorrie is de snelste van het dorp","Leuk, maar dit is wat \u00e9\u00e9n persoon vindt."],["Dierenencyclopedie: de huiskat, lichaam en snelheid",""]],g:3,w:"Deze site gaat over jouw vraag en wil uitleggen, niet verkopen."},
