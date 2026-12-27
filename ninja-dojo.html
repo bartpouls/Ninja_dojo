@@ -958,8 +958,11 @@ var N=["......OOOOOOOO....",".....OKkkKKKKKO...","....OKkKKKKKKKKO..","BB..BBBBB
 var kl={O:"#140f22",K:"#4456a6",k:"#6c80d0",S:"#eab488",W:"#ffffff",E:"#140f22"};
 function r(x,y,w,h,f){c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function ninja(x,y,band){figuur(r,x,y,band,2,"",null,t%200<8)}
-function ster(x,y,d){c.fillStyle="#e8edf5";if(d%2){r(x-1,y-5,3,11,"#e8edf5");r(x-5,y-1,11,3,"#e8edf5")}else{for(var i=-4;i<=4;i++){r(x+i,y+i,2,2,"#e8edf5");r(x+i,y-i,2,2,"#e8edf5")}}r(x,y,1,1,"#231a33")}
-function plek(n){return [[388,60],[379,68],[397,69],[388,76],[380,55],[397,54],[388,67]][n%7]}
+/* staal met een donkere rand, zodat je hem ziet op rood, op wit en in de lucht */
+var STERREN=[[".....O.....","....OWO....","....OWO....","...OWWSO...",".OOWWWSSOO.","OWWWWOSSSSO",".OOWWSSSOO.","...OSSSO...","....OSO....","....OSO....",".....O....."],["OO.....OO","OWO...OWO",".OWO.OWO.","..OWWSO..","..OWOSO..","..OWSSO..",".OSO.OSO.","OSO...OSO","OO.....OO"]];
+function ster(x,y,d){STERREN[d%2].forEach(function(rij,j){var h=rij.length>>1;for(var i=0;i<rij.length;i++)if(rij[i]!==".")r(x-h+i,y-h+j,1,1,{O:"#140f22",W:"#ffffff",S:"#a9b8d0"}[rij[i]])})}
+/* de eerste in de roos, de volgende zeven eromheen: geen missie heeft meer dan acht stappen */
+function plek(n){return [[389,64],[389,50],[395,77],[378,55],[403,67],[383,77],[400,55],[375,67]][n%8]}
 var KAT=["K..K......KK","KKKK......K.","KEKE.....KK.","KKKKKKKKKK..",".KKKKKKKKK..",".KKKKKKKKK..",".K.K...K.K.."];
 function kat(q,x,y){KAT.forEach(function(rij,j){for(var i=0;i<12;i++){var p=rij[i];if(p===".")continue;var dx=j<2&&i>8&&Math.floor(Date.now()/500)%2?1:0;q(x+(i+dx)*2,y+j*2,2,2,p==="E"?(Date.now()%3700<160?"#15111d":"#ffce3a"):"#15111d")}})}
 var UIL=["K......K","KKKKKKKK","KEEKKEEK","KEKKKKEK","KKKYYKKK","KBBBBBBK","KBKBBKBK","KBBBBBBK",".KBBBBK.","..Y..Y.."];
@@ -976,8 +979,8 @@ function teken(){
  for(i=0;i<7;i++)r(34-i*4+8,48+i*2,68+i*8-16,2,"#231a33");r(12,58,6,4,"#231a33");r(118,58,6,4,"#231a33");r(48,42,40,6,"#231a33");
  r(0,96,480,24,"#2c1b38");r(0,96,480,3,"#7c4a44");for(i=0;i<480;i+=40)r(i+(i%80?12:0),106,20,2,"#40294d");
  /* doel */
- r(385,80,7,18,"#5b3226");for(i=-20;i<=20;i++){[[20,"#231a33"],[18,"#f3e6cb"],[13,"#b3341f"],[7,"#f3e6cb"],[3,"#b3341f"]].forEach(function(q){if(Math.abs(i)<=q[0]){var w=Math.floor(Math.sqrt(q[0]*q[0]-i*i));r(389-w,64+i,w*2+1,1,q[1])}})}
- var vast=gevierd?M[st.open].stappen.length:tel(st.open)-vlieg.length;for(i=0;i<vast;i++){var p=plek(i);ster(p[0],p[1],i)}
+ r(385,80,7,18,"#5b3226");for(i=-23;i<=23;i++){[[23,"#231a33"],[21,"#f3e6cb"],[15,"#b3341f"],[8,"#f3e6cb"],[3,"#b3341f"]].forEach(function(q){if(Math.abs(i)<=q[0]){var w=Math.floor(Math.sqrt(q[0]*q[0]-i*i));r(389-w,64+i,w*2+1,1,q[1])}})}
+ var vast=gevierd?M[st.open].stappen.length:tel(st.open)-vlieg.length;for(i=0;i<vast;i++){var p=plek(i);ster(p[0],p[1],0)}
  vlieg.forEach(function(s){ster(s.x,s.y,Math.floor(t/3))});
  var hop=sprong>0?Math.abs(Math.sin(sprong/60*Math.PI*2))*14:0,adem=!hop&&t%80<40?1:0;
  var band=bandKleur();
