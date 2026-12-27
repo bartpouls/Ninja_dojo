@@ -105,7 +105,7 @@ function klaarN(won){var m=Object.keys(S.misT).sort(function(a,b){return S.misT[
  if(won&&n<4&&!mag(n+1))h+='<p style="margin-top:14px">{{Ronde}} '+(n+2)+' gaat open met de '+["witte","gele","oranje","groene"][n]+' {{band}}.</p>';
  paneel(h);if(won)[62,67,69,74,79].forEach(function(q,i){toon(hz(q),.3,"square",.05,0,i*.11)})}
 function schat(){var W=480,H=270,P={lucht:["#2a2f6b","#5a3f86","#a3527f","#e67a5c","#ffc06a"],maan:"#fff1c4",ver:"#6b3a6e",mid:"#3a2150",grond:"#1d1330",rand:"#ffb35a"},b=decor(4,W,H,P),k=document.createElement("canvas"),oud=L;k.width=1920;k.height=1080;L=b.getContext("2d");
- for(var i=0;i<14;i++)px(96-i*5,205+i*3,120+i*10,3,i%2?"#241636":"#2e1c44");px(26,246,260,24,"#1d1330");ninja2(120,206-N.length*5,bandKleur(),5);
+ for(var i=0;i<14;i++)px(96-i*5,205+i*3,120+i*10,3,i%2?"#241636":"#2e1c44");px(26,246,260,24,"#1d1330");ninja2(110,206-N.length*6,bandKleur(),6);
  for(i=0;i<60;i++)px((i*83)%W,(i*47)%230,2+i%2,1+i%2,i%3?"#ffb7c5":"#ffd9e0");L=oud;var x=k.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(b,0,0,1920,1080);if(st.naam){x.font="32px Pixel";x.fillStyle="#ffce6a";x.textAlign="right";x.fillText(st.naam,1870,1050)}
  k.toBlob(function(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="{{held}}-achtergrond.png";a.click()})}
 function stapS(dt){var d=dt,P=NA[S.n],i;S.t+=d;if(S.traag>0){S.traag-=d;d*=.3}

@@ -12,7 +12,7 @@ function av(){return st.a||AV0}
 function huid(){return HUID[av().h]}
 function mag2(o){return !o[1]||rond||o[1]()}
 function avNet(a){var u={};KEUS.forEach(function(q){var v=a&&a[q[0]];u[q[0]]=v>=0&&v<q[2].length&&v%1===0?v:AV0[q[0]]});return u}
-function figuur(q,x,y,band,s,glans,a,knip){a=a||av();var P=PAK[a.p],K=P[1],k=P[2],O="#140f22",H=HUID[a.h],i,j,wap=Math.floor(Date.now()/280)%2;
+function figuur(q,x,y,band,s,glans,a,knip){a=a||av();var tr=trap();if(tr){figuurFijn(q,x,y,band,s,glans,a,knip,tr);return}var P=PAK[a.p],K=P[1],k=P[2],O="#140f22",H=HUID[a.h],i,j,wap=Math.floor(Date.now()/280)%2;
  function z(cx,cy,f,w,h){q(x+cx*s,y+cy*s,s*(w||1),s*(h||1),glans||f)}
  if(a.r===3)for(j=0;j<9;j++){var br=3+Math.floor(j*.6)+(j>5?wap:0);z(5-br,10+j,a.p===1?"#2b2f55":"#a5232b",br+2);z(5-br,10+j,a.p===1?"#454b80":"#d4484f")}
  if(a.r===1||a.r===2)for(i=0;i<20;i++){var lx=-2+i,ly=19-Math.round(i*.62);if(a.r===2)z(lx,ly,i%5?"#8a5a34":"#5b3a24",1,2);else z(lx,ly,i<14?"#2a2030":i===14?"#e8b93a":i%2?"#d9d2e8":"#8c1f28",1,i===14?3:2)}

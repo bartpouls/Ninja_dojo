@@ -14,6 +14,7 @@ Pixelgame waarmee een beginner (11 tot 14 jaar) zijn eerste Windows-laptop leert
 - **De basis** is de leerlijn: `src/js/02-leerlijn.js`. Zeven banden, elk met één zin "wat kan ik", en missies van level 1 en level 2. Een band is een onderwerp, een level is de diepgang. Dezelfde tabel staat in `README.md`; `tests/leerlijn.py` vergelijkt ze.
 - **De schil** is de sfeer: `src/sfeer/ninja.json`. Schrijf in teksten dus `{{held}}` en niet "ninja", `{{Plek}}` en niet "Dojo". `tests/sfeer.py` vervangt alle sfeerwoorden door nepwoorden en controleert dat de rest letterlijk gelijk blijft.
 - Vraagt iemand om een andere sfeer: maak een nieuw bestand naast `ninja.json` met dezelfde sleutels en bouw met `python bouw.py src/sfeer/nieuw.json nieuw.html`. Verander de missies niet. Kies woorden met hetzelfde lidwoord (de of het). De tekeningen horen ook bij de schil, maar staan nog in de code (`06`, `07`, `09` en `99`).
+- De figuur groeit mee met de banden. Zonder band tekent `figuur()` in `07-kleedkamer.js` de grove versie, vanaf wit tekent `07-ninja-fijn.js` hem twee keer zo fijn. `trap()` bepaalt de stap uit de band, er wordt niets voor bewaard. Een nieuw kledingstuk teken je dus twee keer: grof en fijn.
 - Namen van programma's en knoppen zijn geen sfeer. Die staan gewoon in de tekst, of als `[LibreOffice-tekst, Word-tekst]`.
 
 ## Voortgang van spelers: nooit stukmaken
