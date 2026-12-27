@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 UIT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
 missies = [i for e, t, _ in LIJN for i in [e] + t]
-assert len(LIJN) == 7 and sorted(missies) == list(range(16)), missies
+assert len(LIJN) == 7 and sorted(missies) == list(range(17)), missies
 readme = (HOOFD / "README.md").read_text(encoding="utf8")
 rijen = [[c.strip().strip("*") for c in r.strip("|").split("|")] for r in readme.split("\n") if re.match(r"\| \*\*", r)]
 

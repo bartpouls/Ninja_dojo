@@ -47,7 +47,7 @@ with sync_playwright() as p:
     rol = json.loads(Path(d.value.path()).read_text()); assert rol["klaar"] == 4 and rol["m"]["14"]["ok"] and rol["m"]["15"]["ok"]
     schoon = nieuw(rol, "bestand"); assert staat(schoon)[4:] == ["verdiend", "verdiend", "nu bezig"] and kop(schoon) == "Word de sensei"
     # een oude rol laden pakt de nieuwe banden niet af
-    schoon.set_input_files("#lbestand", UIT / "oud.json"); (UIT / "oud.json").write_text(json.dumps({**LEEG, "klaar": 2, "v": [[]] * 5}))
+    (UIT / "oud.json").write_text(json.dumps({**LEEG, "klaar": 2, "v": [[]] * 5}))
     schoon.set_input_files("#lbestand", UIT / "oud.json"); schoon.wait_for_timeout(300); assert staat(schoon)[4:6] == ["verdiend"] * 2
     g.click("#volg"); g.set_viewport_size({"width": 390, "height": 800})
     for i in (14, 15, 4):
