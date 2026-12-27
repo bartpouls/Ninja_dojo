@@ -100,7 +100,7 @@ var M=[
  ["Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Calc telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM.",
   "Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Excel telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM."],
  "Verander \u00e9\u00e9n getal en kijk naar B7. Daarom gebruik je een formule en typ je het antwoord niet zelf.",
- ["Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diag{{ram}}</b> en dan <b>Voltooien</b>. Welke {{schat}} is het hoogst?",
+ ["Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke {{schat}} is het hoogst?",
   "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Aanbevolen grafieken</b> en dan <b>OK</b>. Staat dat er niet? Druk op <kbd>Alt</kbd> + <kbd>F1</kbd>. Welke {{schat}} is het hoogst?"],
  "Bewaar hem als <b>{{schatbestand}}</b> in je map {{Plek}}.",
  "Maak nu een lijst die je echt kunt gebruiken. Sparen voor iets? Scores van een game? Jij kiest."]},

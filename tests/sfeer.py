@@ -24,6 +24,11 @@ STAM = r"ninja|dojo|sensei|\bschim|werpster|vervalser|vesting|nachtwacht|orakel|
 vergeten = [t[:90] for t in teksten if re.search(STAM, t, re.I)]
 assert not vergeten, vergeten
 
+# een merk midden in een gewoon woord (Diagram met "ram") hoort daar niet; echte samenstellingen staan in de lijst
+ruw = "".join(f.read_text(encoding="utf8") for f in [*(HOOFD / "src/js").glob("*.js"), HOOFD / "src/pagina.html"])
+midden = set(re.findall(r"([A-Za-z]+)\{\{\w+\}\}", ruw)) - {"poster", "pixel", "storm", "game"}
+assert not midden, midden
+
 # 2. woorden terugzetten: dan is elke missie gelijk
 code = lambda w: "".join(chr((ord(c) - 65 + 3) % 26 + 65) for c in w.upper())  # het geheimschrift met sleutel 3
 def terug(t):
