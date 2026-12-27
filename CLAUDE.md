@@ -32,7 +32,7 @@ Spelers hebben al voortgang staan in hun browser en in `ninja-voortgang.json`.
 ## Een missie toevoegen
 
 1. Zet de missie achteraan in `M` in `01-missies.js`, met `band`, `kleur`, `titel`, `kort`, `doel` en `stappen`.
-2. Zet het nummer in `PROEF` in `10-meesterproeven.js`. Zet het ook in `LIJN` en `VANAF` in `02-leerlijn.js`, en in de tabel van `README.md`. De tegel, het bewaren en de gouden streep volgen dan vanzelf. Let op: de kroon vraagt om alle proeven, dus wie hem al had raakt hem kwijt. Los dat op. Wordt het geen proef maar een band, zet het nummer dan in `INM` en regel in `bandOpen()` wanneer hij opengaat.
+2. Zet het nummer in `PROEF` in `10-meesterproeven.js`. Zet het ook in `LIJN` en `VANAF` in `02-leerlijn.js`, en in de tabel van `README.md`. De tegel, het bewaren en de gouden streep volgen dan vanzelf. Let op: de kroon vraagt om alle proeven, dus wie hem al had raakt hem kwijt. Los dat op. Telt de missie niet mee voor de kroon (zoals 16), zet het nummer dan in `INM` in plaats van `PROEF`, en regel de tekst op de tegel (`LOON`) en na afloop (`card()`) in `03-bord.js`. Wordt het geen proef maar een band, zet het nummer dan in `INM` en regel in `bandOpen()` wanneer hij opengaat.
 3. Is er een spelonderdeel bij, volg dan het patroon van `codePan` of `orakelPan`.
 
 ## Regels voor de inhoud

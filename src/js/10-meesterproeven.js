@@ -1,6 +1,6 @@
 /* ===== Missies van level 2 met een gouden streep =====
    Missie 10 en hoger. Voortgang staat in st.m[nummer] = {v:[vinkjes], ok:gehaald} */
-var PROEF=[10,11,12,13],INM=PROEF.concat([14,15]); /* INM: alles wat in st.m staat, ook de blauwe en bruine band */
+var PROEF=[10,11,12,13],INM=PROEF.concat([14,15,16]); /* INM: alles wat in st.m staat, ook de blauwe en bruine band en missie 16. Die telt niet mee voor de kroon */
 function mp(i){st.m=st.m||{};return st.m[i]=st.m[i]||{v:[],ok:false}}
 function strepen(){return PROEF.filter(function(i){return st.m&&st.m[i]&&st.m[i].ok}).length}
 function mpNet(m){var u={};INM.forEach(function(i){var q=m&&m[i];u[i]={v:q&&Array.isArray(q.v)?q.v.map(Boolean):[],ok:!!(q&&q.ok),s:Math.max(0,Math.min(3,q&&q.s|0))}});return u}

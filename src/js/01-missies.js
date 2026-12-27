@@ -100,7 +100,7 @@ var M=[
  ["Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Calc telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM.",
   "Klik op vak B7, typ <b>=SOM(B2:B6)</b> en druk op <kbd>Enter</kbd>. Excel telt alles voor je op. Zie je een fout? Probeer dan SUM in plaats van SOM."],
  "Verander \u00e9\u00e9n getal en kijk naar B7. Daarom gebruik je een formule en typ je het antwoord niet zelf.",
- ["Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diag{{ram}}</b> en dan <b>Voltooien</b>. Welke {{schat}} is het hoogst?",
+ ["Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Diagram</b> en dan <b>Voltooien</b>. Welke {{schat}} is het hoogst?",
   "Sleep met je muis van A1 naar B6. Klik op <b>Invoegen</b>, dan <b>Aanbevolen grafieken</b> en dan <b>OK</b>. Staat dat er niet? Druk op <kbd>Alt</kbd> + <kbd>F1</kbd>. Welke {{schat}} is het hoogst?"],
  "Bewaar hem als <b>{{schatbestand}}</b> in je map {{Plek}}.",
  "Maak nu een lijst die je echt kunt gebruiken. Sparen voor iets? Scores van een game? Jij kiest."]},
@@ -118,7 +118,16 @@ var M=[
  "Klik in je map {{Plek}} met de <b>rechter</b>muisknop op <b>tien</b> en kies <b>Eigenschappen</b>. Kijk bij <b>Grootte</b>, niet bij Grootte op schijf. Hoeveel bytes zijn het?",
  "Zet er in Kladblok een emoji achter met <kbd>Windows</kbd> + <kbd>.</kbd> (de punt) en druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Kijk weer bij Eigenschappen. Hoeveel bytes kost een emoji?",
  "Bekijk zo ook je tekening <b>{{prijs}}</b> en je verslag <b>dossier</b>. Welke is het grootst? <b>kB</b> is ongeveer duizend bytes, <b>MB</b> een miljoen en <b>GB</b> een miljard.",
- "Druk op <kbd>Windows</kbd> + <kbd>E</kbd> en klik links op <b>Deze pc</b>. Hoeveel GB heb je nog vrij? Leg aan iemand uit wat het verschil is tussen een byte en een token."]}
+ "Druk op <kbd>Windows</kbd> + <kbd>E</kbd> en klik links op <b>Deze pc</b>. Hoeveel GB heb je nog vrij? Leg aan iemand uit wat het verschil is tussen een byte en een token."]},
+/* --- level 2 van zwart: geen spelonderdeel en geen gouden streep, zie LOON in 03-bord.js --- */
+{band:"Zwart",kleur:"#15111d",titel:"{{titel_versturen}}",kort:"stuur een bestand op",doel:"Je leert iemand op afstand iets, met een mail en een bestand erbij.",stappen:[
+ "Kies iemand die je kent en vraag of je een mail mag sturen. Heb je zelf geen mail? Doe het dan samen met een volwassene, op hun account.",
+ "Maak in je mail een nieuw bericht. Typ bij <b>Aan</b> het mailadres en kijk het letter voor letter na. E\u00e9n foute letter en je bericht komt niet aan, of bij een vreemde.",
+ "Typ bij <b>Onderwerp</b> in een paar woorden waar het over gaat. Schrijf in het bericht een groet en leg in drie korte stappen uit hoe jij je {{prijs}} hebt getekend en bewaard. Zet eronder van wie het komt.",
+ "Klik op de <b>paperclip</b>. Soms staat er <b>Bijvoegen</b> of <b>Toevoegen</b>. Kies in je map {{Plek}} je tekening <b>{{prijs}}</b>. Wacht tot je de naam van het bestand bij je bericht ziet staan. Zo\u2019n meegestuurd bestand heet een <b>bijlage</b>.",
+ "Lees alles nog \u00e9\u00e9n keer rustig na. Klopt het adres? Zit de bijlage erbij? Klinkt het vriendelijk als je het hardop leest? Klik dan pas op <b>Verzenden</b>.",
+ "Vraag of je bericht er is, of de bijlage opengaat en of je uitleg te volgen is. Ging er iets mis? Zoek je bericht op bij <b>Verzonden</b> of <b>Verzonden items</b>, kijk wat er fout ging en stuur een betere.",
+ "Vertel iemand welke drie dingen jij controleert voordat je iets verstuurt. Dat komt straks op de middelbare school goed van pas."]}
 ];
 /* staat het spel op een website, dan verhuis je geen bestand maar maak je een bladwijzer */
 if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open je browser opnieuw en klik op je bladwijzer. Je bent terug!"}
