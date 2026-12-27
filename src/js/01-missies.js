@@ -15,8 +15,8 @@ var M=[
  "Bewaar hem als <b>{{held}}</b> in je map {{Plek}}.",
  ["Open <b>LibreOffice Writer</b>. Typ drie zinnen: hoe je {{held}} heet, wat hij goed kan en waar hij bang voor is.",
   "Open <b>Word</b>. Kies een <b>leeg document</b> en typ drie zinnen: hoe je {{held}} heet, wat hij goed kan en waar hij bang voor is."],
- ["Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Kies je {{held}}.",
-  "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeeldingen</b>. Kies <b>Dit apparaat</b>. Kies je {{held}}."],
+ ["Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeelding</b>. Er gaat een venster open, meestal bij je afbeeldingen. Klik links op <b>Bureaublad</b>, open je map <b>{{Plek}}</b> en kies je {{held}}.",
+  "Klik bovenaan op <b>Invoegen</b> en dan <b>Afbeeldingen</b>. Kies <b>Dit apparaat</b>. Er gaat een venster open, meestal bij je afbeeldingen. Klik links op <b>Bureaublad</b>, open je map <b>{{Plek}}</b> en kies je {{held}}."],
  "Bewaar het verslag als <b>dossier</b> in je map {{Plek}}."]},
 {band:"Oranje",kleur:"#f07a1c",titel:"{{titel_vertrouwen}}",doel:"Je herkent berichten die je willen foppen.",spel:true,stappen:[
  "Bekijk de zes berichten hieronder. Zijn ze te vertrouwen of vals?",
@@ -41,8 +41,8 @@ var M=[
  "Teken je {{held}} in Krita, met dezelfde zeven stappen. Verzin zelf iets erbij: een {{voorwerp}}, een litteken, een kat.",
  "Druk op <kbd>Ctrl</kbd> + <kbd>S</kbd> en bewaar hem als <b>poster{{held}}</b> in je map {{Plek}}. Hierin kun je later verder tekenen.",
  "Kies nu <b>Bestand</b> en dan <b>Exporteren</b>. Kies <b>PNG</b> en weer je map {{Plek}}. Dit is het plaatje dat andere programma's kunnen openen.",
- ["Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
-  "Open <b>PowerPoint</b> en kies een <b>lege presentatie</b>. Zet je PNG op de dia met <b>Invoegen</b>, <b>Afbeeldingen</b> en <b>Dit apparaat</b>. Maak er een grote titel en \u00e9\u00e9n korte zin bij."],
+ ["Open <b>LibreOffice Impress</b>. Zet je PNG op een lege dia met <b>Invoegen</b> en dan <b>Afbeelding</b>. Hij staat in je map {{Plek}}. Maak er een grote titel en \u00e9\u00e9n korte zin bij.",
+  "Open <b>PowerPoint</b> en kies een <b>lege presentatie</b>. Zet je PNG op de dia met <b>Invoegen</b>, <b>Afbeeldingen</b> en <b>Dit apparaat</b>. Hij staat in je map {{Plek}}. Maak er een grote titel en \u00e9\u00e9n korte zin bij."],
  "Bewaar hem als <b>poster</b> in je map {{Plek}}. Loop drie grote stappen achteruit. Kun je alles nog lezen?"]},
 {band:"Bonus",kleur:"#d9a62e",titel:"{{titel_zoeken}}",kort:"vind iets dat echt klopt",doel:"Je vindt een antwoord op internet en controleert of het klopt.",stappen:[
  "Volg eerst het spoor hieronder. Vier vragen.",
