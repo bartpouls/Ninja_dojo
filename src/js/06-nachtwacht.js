@@ -127,7 +127,7 @@ function beeld(){var P=NA[S.n],W=S.W,H=S.H,g=S.g,i;L.drawImage(bg,0,0);
  var band=bandKleur(),hop=S.fase==="uit"&&!rustig?Math.abs(Math.sin(S.eT/200))*10:0,ny=g-40-hop+(S.t%900<450?0:1),nx=40+(S.worp>0?5:0);
  px(42,g,34,2,"rgba(0,0,0,.45)");if(S.reeks>=10&&!rustig){for(i=0;i<7;i++){var a=S.t/90+i*1.7;px(nx+4+(i*5)%30,ny+34-((a*5)%40),2,3,i%2?"#ffce3a":"#ff7a2a")}}
  if(S.worp>70&&!rustig){L.globalAlpha=.3;ninja2(nx-7,ny,band,2,"#9fb4ff");L.globalAlpha=1}
- ninja2(nx,ny,band,2);if(S.worp>0)px(nx+30,ny+22,9,3,huid());
+ ninja2(nx,ny,band,2);if(S.worp>0)px(nx+30,ny+22,9,3,av().x&8?"#e0b040":trap()>5?"#2b2742":huid());
  if(S.n===4){var bx=W-88,by=g-86+Math.sin(S.t/420)*(S.eind?1:4);if(!S.onth){for(i=0;i<38;i++){var bw=26+i*.7+Math.sin(S.t/180+i/4)*2;px(bx+27-bw/1.5,by+42+i,bw*1.33,1,i%7<2?"#2b0814":"#170308")}L.drawImage(S.boos>150?S.mwit:S.masker,Math.round(bx+(S.boos>0?Math.sin(S.t/12)*2:0)),Math.round(by));
    var sch=S.eind?6+Math.floor(S.zin/3):Math.floor(S.weg/2);for(i=0;i<sch;i++)px(bx+27+[0,2,3,1,-2,-4,6,8,10,12,-7,-9,-12,14,16,5][i],by+6+[0,3,6,9,12,15,8,11,13,17,17,20,22,20,24,27][i],3,3,"#1d0510")}
   else L.drawImage(S.tan,Math.round(bx+6),g-39)}

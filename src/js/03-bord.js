@@ -32,6 +32,7 @@ function card(){
   var n=st.naam?esc(st.naam):"{{Held}}",laatste=i===4;
   if(i>9&&!isBand(i))h=proefKlaar(n);else if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte {{helden}} spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime {{rol}} is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe {{band}} verdiend? Bewaar dan weer een nieuwe {{rol}}. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de {{burcht}}{{dier3}} hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de {{spel}}. Glipt er een {{vijand}} langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per {{ronde}}.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de {{ronde}}{{dier2}} waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de {{plek}}{{dier1}} heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de {{spel}}.</p>';else
   h='<h2 tabindex="-1" id="kop">'+n+', je hebt de '+(laatste?"zwarte":{0:"witte",1:"gele",2:"oranje",3:"groene",14:"blauwe",15:"bruine"}[i])+' {{band}}!</h2><p class="goal">'+(laatste?(volgende()===null?"Alle zeven de missies zijn klaar. ":"")+"Vanaf nu ben jij de {{meester}}.":i===14?"Overschrijven, weggooien, terughalen: jij kunt het. Ook een AI die je laptop bedient kan iets weggooien of overschrijven. Jij weet nu hoe je dat controleert en herstelt.":"Laat iemand zien wat je gemaakt of geleerd hebt.")+'</p>'+(volgende()===null?"":'<button type="button" class="btn" id="volg">Naar de volgende missie</button>');
+  if(NIEUW[i])h+='<p class="goal" id="nieuw">Nieuw in de kleedkamer: <b>'+keusNaam(i)+'</b>.</p><button type="button" class="btn alt" data-f="kast">Kleed je {{held}} aan</button>';
  }else{
   h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+kiezer(m)+'<ol class="steps">'+m.stappen.map(function(s,j){
    var auto=(m.spel||i===6||i===7||i===9||i===11||i===12||i===15)&&j===0;
@@ -57,6 +58,7 @@ $("card").addEventListener("click",function(e){var b=e.target.closest("button");
  else if(/^(c(plus|min|les)|o(woord|zin)|pverder|bit\d|lijm\d)$/.test(b.dataset.f||"")){try{A=A||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}pKnop(b.dataset.f)}
  else if(b.dataset.f==="spiek")spiek(true);
  else if(b.dataset.f==="kopnieuw")kPan(true);
+ else if(b.dataset.f==="kast"){kastOpen(true);$("kast").scrollIntoView();$("dicht").focus({preventScroll:true})}
  else if(b.dataset.f==="kweer"){st.k=0;save();kPan(true)}
  else if(b.dataset.f==="kverder"){st.k=(st.k|0)+1;if(st.k>=KO.length&&!heb(9)){vk(9)[0]=true;alles()}else save();kPan(true)}
  else if(b.dataset.f==="terug"){e.preventDefault();$("lbestand").click()}
@@ -69,5 +71,5 @@ $("spiekbrief").addEventListener("keydown",function(e){if(e.key==="Escape")spiek
 function kastOpen(o){$("kast").hidden=!o;$("kleed").setAttribute("aria-expanded",o);kast();spiegel()}
 $("kleed").addEventListener("click",function(){kastOpen($("kast").hidden)});
 $("dicht").addEventListener("click",function(){kastOpen(false);$("kleed").focus()});
-$("rijen").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var a=avNet(st.a);a[b.dataset.a[0]]=+b.dataset.a.slice(1);st.a=a;save();kast();document.querySelector('[data-a="'+b.dataset.a+'"]').focus({preventScroll:true});spiegel()});
-$("gooi").addEventListener("click",function(){var a={};KEUS.forEach(function(q){var l=q[2].map(function(o,i){return i}).filter(function(i){return mag2(q[2][i])});a[q[0]]=l[Math.floor(Math.random()*l.length)]});st.a=a;save();kast();spiegel()});
+$("rijen").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var a=avNet(st.a);var rw=b.dataset.a[0],nr=+b.dataset.a.slice(1);a[rw]=rw==="x"?a.x^1<<nr:nr;st.a=a;save();kast();document.querySelector('[data-a="'+b.dataset.a+'"]').focus({preventScroll:true});spiegel()});
+$("gooi").addEventListener("click",function(){var a={};KEUS.forEach(function(q){var l=q[2].map(function(o,i){return i}).filter(function(i){return mag2(q[2][i])});a[q[0]]=q[0]==="x"?l.reduce(function(s,i){return s+(Math.random()<.5?1<<i:0)},0):l[Math.floor(Math.random()*l.length)]});st.a=a;save();kast();spiegel()});

@@ -7,12 +7,12 @@ function tonen(c,l){l=l||"#dfe6ff";return [meng(c,"#120c26",.72),meng(c,"#1a1238
 var FIJN={},FIJNN=0;
 /* tekent uit het geheugen: elke combinatie wordt maar een keer uitgerekend */
 function figuurFijn(q,x,y,band,s,glans,a,knip,tr){
- var fase=rustig?0:Math.floor(Date.now()/140)%8,k=[tr,band,a.p,a.h,a.k,a.o,a.r,knip?1:0,fase,strepen()].join(),R=FIJN[k],h=s/2;
+ var fase=rustig?0:Math.floor(Date.now()/140)%8,k=[tr,band,a.p,a.h,a.k,a.o,a.r,a.x|0,knip?1:0,fase,strepen()].join(),R=FIJN[k],h=s/2;
  if(!R){if(FIJNN>150){FIJN={};FIJNN=0}FIJNN++;R=FIJN[k]=maakFijn(band,a,knip,tr,fase)}
  R.forEach(function(p){var x0=Math.round(p[0]*h),y0=Math.round(p[1]*h);q(x+x0,y+y0,Math.round((p[0]+p[2])*h)-x0,Math.round((p[1]+1)*h)-y0,glans||p[3])})}
 function maakFijn(band,a,knip,tr,fase){
- var g={},O="#140f22",pak=PAK[a.p][1],K=tonen(pak),H=tonen(HUID[a.h],"#fff0dc"),B=tonen(band),D=tonen("#2b2742"),G=tonen("#d9a531","#fff3c0"),W=tonen("#cfc4b0"),wap=fase*Math.PI/4;
- var los=tr<3,wind=tr>3,plaat2=tr>4,hand=tr>5,mees=tr>6,i,j;
+ var g={},x9=a.x|0,O=a.p===7?"#120a2c":"#140f22",pak=PAK[a.p][1],K=tonen(pak),H=tonen(HUID[a.h],"#fff0dc"),B=tonen(band),D=tonen("#2b2742"),G=tonen("#d9a531","#fff3c0"),W=tonen("#cfc4b0"),wap=fase*Math.PI/4;
+ var los=tr<3,wind=tr>3,plaat2=tr>4,hand=tr>5,mees=tr>6,goud=x9&8,i,j;
  /* maten: kop = halve breedte van het hoofd, ky = midden, by = bovenkant hoofdband, ox/oy/ow/oh = ogen */
  var cx=20,kop=[0,11.5,11.5,10.2,9.4,8.8,8.2,7.7][tr],ky=los?10:kop+1.2,by=los?6:5,sch=[0,0,0,6,6.6,6.9,7.1,7.4][tr],sy=los?22:Math.min(ky+kop+1.6,19.6),st1=wind?1:0;
  var oy=los?12:10,ow=los?4:3,oh=los?4:3,oog=los?[14,22]:[17,23];
@@ -29,6 +29,7 @@ function maakFijn(band,a,knip,tr,fase){
  /* achter de figuur: rug, haar, oren, linten */
  if(a.r===3){var C=tonen(a.p===1?"#3a4070":"#b52d33");vul(-3,sy,30,37,function(x,y){var u=(y-sy)/(37-sy),l=11-u*(12+Math.sin(wap)*1.2),r=28-u*2,w=(x-l)/(r-l);if(w<0||w>1||y>36+Math.sin(x*.9+wap)*.9)return 0;var z=Math.sin(x*1.1+u*3);return C[z>.55?4:z<-.45?2:3]})}
  if(a.r===1){lid(-2,38,24,20.5,1.3,1.5,tonen("#3b2d4a"));lid(25,20,34,13.5,1.2,1.2,tonen("#8c1f28"));for(i=0;i<4;i++)put(26+i*2.3,19-i*1.7,"#efe6d8");lid(23,17.5,27,23,.9,.9,G)}
+ if(a.r===4){var leer=tonen("#9a5b34","#ffe2b0"),hx=los?31:cx+sch+4,hy=los?17:15;lid(cx,31,hx,hy+3,3,3,leer);lid(hx-2,hy+5.5,hx-1,hy+4,3.2,3.2,tonen("#b3341f"));lid(hx+.5,hy+1,hx+1.8,hy-1,2.2,2.2,tonen("#efe0bd","#ffffff"));put(hx+2,hy-1,"#a8895a");lid(cx-kop+2,27,cx-kop,30,2.8,2.8,leer)}
  if(a.r===2){var hout=tonen("#8a5a34","#ffe2b0");lid(-3,38.5,37,12,1.2,1.2,hout);for(i=0;i<3;i++){put(-1+i,38-i*.6,hout[1]);put(33+i,14.5-i*.6,hout[1])}}
  if(a.k===2){var haar=tonen("#6b4028","#ffcf9a"),dz=Math.sin(wap)*1.2;lid(cx-2,1,cx-kop+1,1,1.8,2.2,haar);lid(cx-kop+1,1,cx-kop-4,7,2.2,2.6,haar);lid(cx-kop-4,7,cx-kop-5-dz,16,2.6,.8,haar);vak(cx-4,-1,2,3,B[3])}
  if(a.k===4)[-1,1].forEach(function(d){var ex=cx+d*kop*.62;vul(ex-4,-6,ex+4,5,function(x,y){var u=Math.abs(x-ex-d*(5-y)*.12),w=(y+6)*.42;return u>w?0:u<w-1.6&&y>-3?"#ef9bb0":K[d<0?4:2]})});
@@ -43,7 +44,7 @@ function maakFijn(band,a,knip,tr,fase){
     var l=m==="B"?-(x-17)/12-(y===9||y===30?.45:0):y<21?-(x-19)/11*.7-(y-9)/10*.6:-(x-19)/9*.75-(y-29)/11*.5,T=m==="K"?K:m==="S"?H:B,f=T[l>.75?5:l>.25?4:l>-.3?3:l>-.75?2:1];
     if(m==="S"&&y===10)f=H[1];if(m==="K"&&y===16)f=K[x<26?4:3];if(m==="K"&&y>21&&y<28&&(x+y===43||x-y===-6))f=K[1];put(x,y,f)})}
  }else{
-  var ax=cx-sch,bx=cx+sch,mouw=wind?W:K,vuist=hand?D:H,broek=hand&&!mees?tonen(meng(pak,"#1a1530",.5)):K;
+  var ax=cx-sch,bx=cx+sch,mouw=wind?W:K,vuist=goud?G:hand?D:H,broek=hand&&!mees?tonen(meng(pak,"#1a1530",.5)):K;
   lid(bx-.5,sy+2,bx+2+st1,sy+7,2.6,2.3,K,.35);lid(bx+2+st1,sy+7,bx+1+st1,28,2.2,1.9,mouw,.35);bol(bx+1+st1,29.4,1.9,1.8,vuist,.2);
   lid(cx+3,29,cx+4+st1,36,3.2,2.5,broek,.3);lid(cx-3,29,cx-4-st1,36,3.2,2.5,broek);
   if(wind)[cx-4-st1,cx+4+st1].forEach(function(b){for(i=-2;i<3;i++)for(j=0;j<4;j++)put(b+i,32+j,W[j%2?1:i<0?4:3])});
@@ -73,6 +74,17 @@ function maakFijn(band,a,knip,tr,fase){
   bol(cx-kop,7,1.8,1.9,B);
  }
 
+ /* extra's: riem en koker-riem over de borst, amulet, handschoenen, tekens op het masker */
+ var bt=los?22:Math.ceil(sy)+1,bl=los?5:6;
+ function band2(d,c1,c2){for(var y=bt;y<27;y++){var x=Math.round(cx+d*(-bl+1+(y-bt)*(2*bl-2)/(26-bt)));if(los)x=Math.round(x-.5);put(x,y,c1);put(x+1,y,c2);if(los)put(x+2,y,c2)}}
+ if(a.r===4)band2(-1,"#9a5b34","#5e3620");
+ if(x9&1){band2(1,"#6b4a34","#3d2a22");[.08,.5,.92].forEach(function(t2,n4){if(n4===1&&x9&4)return;var X=Math.round(cx-bl+1.5+t2*(2*bl-3)),Y=Math.round(bt+t2*(26-bt));[[0,-1],[-1,0],[1,0],[0,1]].forEach(function(p){put(X+p[0],Y+p[1],"#f2f6ff")});[[-1,-1],[1,1],[1,-1],[-1,1]].forEach(function(p){put(X+p[0],Y+p[1],"#8b93b5")});put(X,Y,"#231a33")})}
+ if(x9&4){var gl2=(Math.sin(wap)+1)/2,ay=los?25:Math.round(sy)+5,li=meng("#2fd0c0","#d5fff4",gl2);for(i=1;i<4;i++){put(cx-i-1,ay-i-1,G[4]);put(cx+i+1,ay-i-1,G[2])}vul(cx-2,ay-2,cx+2,ay+2,function(x,y){var d=Math.abs(x-cx)+Math.abs(y-ay);return d>2?0:d===2?G[x<cx||y<ay?5:2]:li});put(cx,ay,"#ffffff")}
+ if(goud){if(los)[10,28].forEach(function(x){vak(x,26,2,1,G[5]);vak(x,27,2,1,G[1]);vak(x,28,1,2,G[4]);vak(x+1,28,1,2,G[2])});else[cx-sch-1-st1,cx+sch+1+st1].forEach(function(m,n5){for(i=-2;i<3;i++){put(m+i,26,G[n5?3:5]);put(m+i,27,G[1])}})}
+ if(x9&2){var my=los?17:14,licht=["#7dffb0","#c9ffdf"],TK=[["101","111","010"],["110","011","110"],["010","101","111"],["011","110","011"]];
+  vul(cx-9,my-(los?1:0),cx+9,my+3,function(x,y){var t3=K.indexOf(kijk(x,y)),u=(x-cx)/kop,v=(y-ky)/kop;return t3>0&&(los||u*u+v*v<.9)?K[Math.max(0,t3-2)]:0});
+  [-6,4].forEach(function(d,n6){TK[(n6*2+(fase>>1))%4].forEach(function(rij,y){for(i=0;i<3;i++){var X=cx+d+i-(los&&!n6?1:0);if(rij[i]==="1"&&K.indexOf(kijk(X,my+y))>=0)put(X,my+y,licht[(n6+fase)%3?0:1])}})})}
+
  /* ogen */
  oog.forEach(function(x,n2){var bin=n2?0:ow-1;
   if(knip&&a.o!==2){vak(x,oy,ow,oh,H[3]);vak(x,oy+1,ow,1,H[1]);return}
@@ -93,7 +105,9 @@ function maakFijn(band,a,knip,tr,fase){
  /* lichtrand bij zwart, daarna een donkere omlijning */
  var P2=Object.keys(g).map(function(k2){return k2.split(",").map(Number)}),rijen={};
  if(mees){var ver={};P2.forEach(function(p){if(p[1]<37&&p[0]<33&&(ver[p[1]]===undefined||p[0]>ver[p[1]]))ver[p[1]]=p[0]});for(var yy in ver)if(ver[yy]>cx-1&&+yy>=0&&a.r!==1&&a.r!==2)put(ver[yy],yy,"#ffb765")}
- P2.forEach(function(p){if(los&&kijk(p[0],p[1])===O)return;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var X=p[0]+d[0],Y=p[1]+d[1];if(Y<40&&!kijk(X,Y))put(X,Y,O)})});
+ P2.forEach(function(p){if(los&&kijk(p[0],p[1])===O)return;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var X=p[0]+d[0],Y=p[1]+d[1];if(Y<40&&!kijk(X,Y))put(X,Y,a.p===7?((X+Y*2+fase)%8<3?"#9a7cff":"#5b45b8"):O)})});
+ /* schaduwpak: slierten die opstijgen */
+ if(a.p===7)[[3,30],[7,22],[33,24],[35,33],[30,17]].forEach(function(p,n7){var h7=(fase+n7*3)%8,X=p[0]+(h7>>2),Y=p[1]-h7;if(!kijk(X,Y)){put(X,Y,h7<5?"#9a7cff":"#5b45b8");if(h7<4&&!kijk(X,Y+1))put(X,Y+1,"#5b45b8")}});
  /* gelijke kleuren naast elkaar worden een streepje: sneller tekenen */
  for(var k3 in g){var p3=k3.split(",");(rijen[p3[1]]=rijen[p3[1]]||[]).push([+p3[0],g[k3]])}
  var uit=[];for(var y9 in rijen){var vo=null;rijen[y9].sort(function(m,n3){return m[0]-n3[0]}).forEach(function(p){if(vo&&vo[3]===p[1]&&vo[0]+vo[2]===p[0])vo[2]++;else uit.push(vo=[p[0],+y9,1,p[1]])})}
