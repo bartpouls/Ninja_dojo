@@ -33,7 +33,7 @@ with sync_playwright() as p:
     s = b.new_context().new_page(); s.goto(SPEL); (UIT / "rol.json").write_text(rol); s.set_input_files("#lbestand", UIT / "rol.json"); s.wait_for_timeout(300)
     kies(s, KNOP[0]); assert "Open Word" in s.inner_text("ol.steps")
     s.click('[data-w="l"]'); assert "LibreOffice Writer" in s.inner_text("ol.steps")
-    s.click("#reset"); s.click("#reset"); assert s.evaluate("JSON.parse(localStorage.getItem('ninja-dojo')).w") is None
+    s.click("#reset"); s.wait_for_timeout(800); s.click("#reset"); assert s.evaluate("JSON.parse(localStorage.getItem('ninja-dojo')).w") is None
     g.set_viewport_size({"width": 390, "height": 800})
     for k in KNOP:
         kies(g, k); assert g.evaluate("document.documentElement.scrollWidth") == 390, k

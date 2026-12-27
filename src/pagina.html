@@ -13,34 +13,46 @@
 <canvas id="scene" width="480" height="120" role="img" aria-label="Een pixel-{{held}} gooit {{wapens}} naar een doelwit"></canvas>
 <main>
   <div class="top">
-    <h1>Zeven {{banden}}, twee levels</h1>
-    <label class="name">Jouw {{held}}naam <input id="naam" maxlength="16" autocomplete="off" placeholder="niet je echte"></label>
-    <button type="button" class="btn alt klein" id="kleed" aria-expanded="false" aria-controls="kast">Kleed je {{held}} aan</button>
+    <h1 id="groet"></h1>
+    <nav class="tabs" aria-label="Kies wat je wilt doen">
+      <button type="button" data-t="tmissies" aria-current="true">Missies</button>
+      <button type="button" data-t="twacht" aria-current="false">{{Spel}}</button>
+      <button type="button" data-t="kast" id="kleed" aria-current="false">Kleedkamer</button>
+    </nav>
+    <button type="button" class="btn" id="hulpknop" aria-haspopup="dialog">Hulp</button>
   </div>
-  <section class="card" id="kast" aria-label="Kleedkamer" hidden>
-    <div class="kast"><div><canvas id="spiegel" width="200" height="220" role="img" aria-label="Jouw {{held}}"></canvas><button type="button" class="btn alt klein" id="gooi">Verras me</button><button type="button" class="btn klein" id="dicht">Klaar</button></div><div id="rijen"></div></div>
-    <p class="tip2">Met elke nieuwe {{band}} wordt je {{held}} scherper en krijgt hij meer details. Grijze spullen krijg je ook door iets te halen: eronder staat wat.</p>
+  <section id="tmissies" aria-label="Missies">
+    <ul class="belts" id="belts"></ul>
+    <div class="card">
+      <section id="levels" aria-label="Missies van deze {{band}}"></section>
+      <section id="card" aria-live="polite"></section>
+    </div>
   </section>
-  <ul class="belts" id="belts"></ul>
-  <section id="levels" aria-label="Missies van deze {{band}}"></section>
-  <section class="card" id="card" aria-live="polite"></section>
-  <section class="wacht" aria-labelledby="wk">
+  <section id="twacht" class="wacht" aria-labelledby="wk" hidden>
     <h2 id="wk">De {{spel}}</h2>
-    <p>Dit is de {{spelwereld}}. Er sluipen {{vijanden}} naar de {{plek}} en jij houdt ze tegen met je toetsenbord. Zo oefen je typen en sneltoetsen. Dat heb je bij alle missies nodig.</p>
+    <p>Er sluipen {{vijanden}} naar de {{plek}}. Houd ze tegen met je toetsenbord! Zo oefen je typen en sneltoetsen.</p>
     <ul class="nachten" id="nachten"></ul>
   </section>
-  <p class="rule"><b>{{Plek}}-regel:</b> zie je iets geks of engs op internet? Stop en haal er een volwassene bij. Jij hebt niets fout gedaan.</p>
-  <details><summary>{{Noodsein}}! Er gaat iets mis op mijn laptop</summary><ol>
-    <li><b>Stop.</b> Klik niet meteen verder. Lees wat er op het scherm staat.</li>
-    <li><b>Denk terug.</b> Wat deed je net? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het vaak terug.</li>
-    <li><b>Probeer &eacute;&eacute;n ding.</b> Sluit bijvoorbeeld het venster en open het opnieuw. Kijk of het werkt voordat je iets anders probeert.</li>
-    <li><b>Vraag hulp.</b> Maak een schermfoto met <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> en laat die zien. Vertel wat je al geprobeerd hebt. Zo doen echte {{helden}} dat.</li></ol></details>
+  <section class="card" id="kast" aria-label="Kleedkamer" hidden>
+    <div class="kast"><div class="pas"><canvas id="spiegel" width="200" height="220" role="img" aria-label="Jouw {{held}}"></canvas><label class="name">Jouw {{held}}naam <input id="naam" maxlength="16" autocomplete="off" placeholder="niet je echte"></label><button type="button" class="btn alt klein" id="gooi">Verras me</button><button type="button" class="btn klein" id="dicht">Klaar</button></div><div id="rijen"></div></div>
+    <p class="tip2">Elke nieuwe {{band}} maakt je {{held}} scherper. Grijze spullen verdien je: eronder staat hoe.</p>
+  </section>
   <p id="meld" role="status"></p>
   <footer>
-    <span class="acties"><button id="bewaar" type="button">Voortgang bewaren</button><button id="laad" type="button">Voortgang laden</button><button id="spiekknop" type="button" hidden>Spiekbrief</button><button id="reset" type="button">Opnieuw beginnen</button><input type="file" id="lbestand" accept=".json,application/json" hidden></span>
+    <span class="acties"><button id="bewaar" type="button">Voortgang bewaren</button><button id="laad" type="button">Voortgang laden</button><button id="spiekknop" type="button" hidden>Spiekbrief</button><button id="reset" type="button">Opnieuw beginnen</button><button id="terugzet" type="button" hidden>Oude voortgang terugzetten</button><input type="file" id="lbestand" accept=".json,application/json" hidden></span>
     <span class="colofon">@@LOGO@@ Ontwerp: Bart Pouls</span>
   </footer>
 </main>
+<dialog id="hulp" aria-labelledby="hulpkop">
+  <h2 id="hulpkop">{{Noodsein}}! Er gaat iets mis</h2>
+  <ol>
+    <li><b>Stop.</b> Klik niet meteen verder. Lees wat er op het scherm staat.</li>
+    <li><b>Denk terug.</b> Wat deed je net? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het vaak terug.</li>
+    <li><b>Probeer &eacute;&eacute;n ding.</b> Sluit bijvoorbeeld het venster en open het opnieuw. Kijk of het werkt voordat je iets anders probeert.</li>
+    <li><b>Vraag hulp.</b> Maak een schermfoto met <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> en laat die zien. Vertel wat je al geprobeerd hebt. Zo doen echte {{helden}} dat.</li></ol>
+  <p class="rule"><b>{{Plek}}-regel:</b> zie je iets geks of engs op internet? Stop en haal er een volwassene bij. Jij hebt niets fout gedaan.</p>
+  <button type="button" class="btn alt" id="hulpdicht">Terug naar het spel</button>
+</dialog>
 <div id="spiekbrief" role="dialog" aria-modal="true" aria-labelledby="spnaam" hidden><div class="blad">
   <div class="spkop"><canvas id="spninja" width="150" height="150" aria-hidden="true"></canvas><div><h2 id="spnaam">Spiekbrief</h2><p>Houd de eerste toets vast en tik dan op de volgende.</p></div></div>
   <div id="splijst"></div>

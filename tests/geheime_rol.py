@@ -6,7 +6,7 @@ with sync_playwright() as p:
     d=tempfile.mkdtemp(); A=d+'/Downloads/ninja-dojo.html'; os.makedirs(d+'/Downloads'); os.makedirs(d+'/Dojo'); shutil.copy(PAD,A); er=[]
     def op(f):
         c=start(p,d+'/prof',accept_downloads=True,viewport={'width':1366,'height':900}); g=c.new_page(); g.on('pageerror',lambda e:er.append(str(e))); g.goto('file://'+f); g.wait_for_timeout(700); return c,g
-    c,g=op(A); g.fill('#naam','Vos')
+    c,g=op(A); g.click('#kleed'); g.fill('#naam','Vos'); g.click('#dicht')
     for x in g.query_selector_all('.steps input:not(:disabled)'): x.check()
     g.click('#klaar'); g.click('#volg'); print('na wit volgt:',g.inner_text('#kop'))
     with g.expect_download() as dl: g.click('[data-f=rol]')

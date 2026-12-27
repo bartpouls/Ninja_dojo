@@ -18,7 +18,7 @@ with sync_playwright() as p:
     K('e0');K('e1');shot(7);K('eed');g.wait_for_timeout(400);shot(8)
     for x in g.query_selector_all('.steps input:not(:disabled)'): x.check()
     g.click('#klaar'); g.wait_for_timeout(1200); g.screenshot(path='f9.png')
-    g.click('.nacht[data-n="1"]'); g.click('[data-a=start]')
+    g.click('.tabs [data-t="twacht"]'); g.click('.nacht[data-n="1"]'); g.click('[data-a=start]')
     for _ in range(300):
         g.wait_for_timeout(100)
         if g.evaluate("1") and _>95 and _%4==0: g.screenshot(path='fd.png')

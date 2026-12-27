@@ -3,8 +3,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Verdana,"DejaVu Sans",sans-serif}
 h1,h2,button,.belt,.pix{font-family:Pixel,Verdana,sans-serif}
-#scene{display:block;width:100%;height:clamp(170px,30vh,300px);object-fit:cover;object-position:50% 100%;image-rendering:pixelated;background:#3a2150}
-main{max-width:920px;margin:0 auto;padding:20px 20px 28px}
+#scene{display:block;width:100%;height:clamp(170px,30vh,300px);object-fit:cover;object-position:50% 78%;image-rendering:pixelated;background:#3a2150}
+main{max-width:920px;margin:0 auto;padding:12px 20px 28px}
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 h1,h2,button,.belt{font-weight:400}
 h1{font-size:23px;line-height:1.4;margin:0}
@@ -33,7 +33,7 @@ fieldset{border:0;padding:0;margin:0 0 10px}legend{font:400 13px Pixel,Verdana,s
 .btn.sleutel{background:var(--card);color:var(--ink);border-bottom:10px solid var(--s)}
 .nb{border-left:6px solid #d9a62e;padding-left:12px;font-size:16px}#rond{background:#231a33;color:#f3e6cb;padding:10px 20px;text-align:center;font-size:16px}#rond[hidden]{display:none}#rond a{color:#ffce3a}
 .keuze{display:grid;gap:8px;margin:0 0 12px}.keuze button{font:inherit;text-align:left;padding:10px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.keuze button:hover:not(:disabled){background:#ffe9b8}.keuze .goed{background:#cfe8d2!important}.keuze .fout{background:#f6d3c8}.keuze button:disabled{cursor:default}
-details{margin:18px 0 0;border:3px solid var(--line);background:var(--card);padding:12px 18px}summary{cursor:pointer;font-weight:700}details ol{margin:12px 0 2px;padding-left:24px}details li{margin:0 0 8px}.belts{margin-bottom:18px!important}
+details{margin:18px 0 0;border:3px solid var(--line);background:var(--card);padding:12px 18px}summary{cursor:pointer;font-weight:700}details ol{margin:12px 0 2px;padding-left:24px}details li{margin:0 0 8px}
 .acties{display:flex;flex-wrap:wrap;gap:4px 20px}#meld{margin:14px 0 0;font-weight:700}#meld:empty{display:none}
 .vel{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:22px;margin:0 0 20px}.vel canvas{width:100%;aspect-ratio:1;border:3px solid var(--line);cursor:crosshair;touch-action:none}
 h3{font:400 15px/1.5 Pixel,Verdana,sans-serif;margin:0 0 8px}.vel p{margin:0 0 12px}.vel .tip{font-size:16px;color:var(--muted)}.vel .btn{font-size:12px;padding:11px 13px}.vel .foot{gap:10px}
@@ -93,6 +93,18 @@ footer button{font:14px Verdana,"DejaVu Sans",sans-serif;background:none;border:
 #paneel[hidden]{display:none}
 #paneel>div{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:6px 6px 0 #05060f;padding:22px 26px;max-width:600px}
 #paneel p{margin:0 0 14px}
+/* opbouw: tabs, smalle strook met banden, missie bovenaan */
+[hidden]{display:none!important}
+h1{font-size:18px;overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{font-size:12px;line-height:1.4;padding:11px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.tabs button:hover:not([aria-current=true]){background:#ffe9b8}.tabs [aria-current=true]{background:var(--ink);color:#fff}.top{gap:8px}.top h1{flex:1}#hulpknop{font-size:12px;padding:11px 14px}
+.belts{gap:6px;margin:12px 0 12px}.belts li{cursor:not-allowed}.belts .belt{position:relative;min-height:0;padding:6px 2px 5px;font-size:11px}.belts .belt svg{width:46px;height:20px;margin-bottom:3px}.belts .belt:hover:not(:disabled){background:#ffe9b8}.belts .belt:disabled{pointer-events:none}.bonus i{font:700 15px/1 Verdana,"DejaVu Sans",sans-serif;color:#1d6b62}.belts .belt i{position:absolute;right:3px;top:1px;font:700 15px/1.2 Verdana,"DejaVu Sans",sans-serif;color:#1d6b62}
+.belts .belt small,.bonus[aria-current=true] b,.bonus[aria-current=true] small,.bonus.vrij small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#levels{margin:0 0 14px;padding-bottom:14px;border-bottom:3px solid var(--line)}#levels>h3{font:16px/1.5 Verdana,"DejaVu Sans",sans-serif;color:var(--muted);margin:0 0 8px}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:0}.bonus{position:relative;width:auto;padding:8px 12px;font:15px/1.4 Verdana,"DejaVu Sans",sans-serif;text-align:left}.bonus span{font:11px Pixel,Verdana,sans-serif}.bonus small{display:inline;margin:0 0 0 4px}.bonus:hover:not(:disabled){background:#ffe9b8}.bonus[aria-current=true]{background:#ffd98a}#levels{display:flex;flex-wrap:wrap;gap:8px}#levels>h3{flex-basis:100%;margin:0}
+.wacht{margin-top:14px}#kast{margin:14px 0 0}.pas{position:sticky;top:10px;align-self:start}.pas .name{display:block;margin:0 0 10px}.pas .name input{width:200px;margin-top:4px}
+#hulp{max-width:620px;width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;border:3px solid var(--line);background:var(--card);color:var(--ink);padding:22px 26px 26px}#hulp::backdrop{background:rgba(20,15,34,.8)}#hulp ol{margin:12px 0;padding-left:24px}#hulp li{margin:0 0 8px}#hulp .rule{margin:16px 0 18px}
+#meld{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;width:max-content;max-width:calc(100% - 32px);margin:0;padding:12px 18px;background:var(--ink);color:#fff;border:3px solid #ffce3a}
+#card .btn+.goal{margin-top:20px}
 @media(max-width:640px){.nachten{grid-template-columns:1fr 1fr}#bord i{width:29px;font-size:14px}#bord i.breed{width:56px}#bord i.spatie{width:160px}}
 @media(max-height:560px){#bord i{height:28px;line-height:24px}#vinger{min-height:26px;padding:0}}
-@media(max-width:640px){body{font-size:17px}.belts{gap:5px;grid-template-columns:repeat(4,1fr)}.belt{font-size:9px;min-height:70px}.belt svg{width:44px;height:20px}.belt small{font-size:11px}.card{padding:18px 16px 20px}.msg{margin-left:0}.vel,.bonussen,.kast,.vakken,.code,.orakel{grid-template-columns:1fr}.code canvas{max-width:280px}#splijst{columns:1}.levels{grid-template-columns:1fr}.vest .btn{font-size:11px}h1{font-size:18px}h2{font-size:16px}}
+@media(max-width:640px){body{font-size:17px}.belts{gap:3px}.belts .belt{font-size:0;padding:9px 1px}.belts .belt svg{width:34px;height:15px;margin-bottom:0}.belts .belt i{right:1px;top:-2px;font-size:13px}.tabs{width:100%;order:1;gap:4px}.tabs button{flex:1 1 auto;font-size:10px;padding:11px 5px}.levels{flex-direction:column}.bonus{width:100%}.pas{position:static}.card{padding:18px 16px 20px}.msg{margin-left:0}.vel,.bonussen,.kast,.vakken,.code,.orakel{grid-template-columns:1fr}.code canvas{max-width:280px}#splijst{columns:1}.vest .btn{font-size:11px}h1{font-size:18px}h2{font-size:16px}}

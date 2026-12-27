@@ -11,6 +11,7 @@ LIJN = [(int(e), [int(x) for x in t.split(",") if x], k) for e, t, k in
 
 def kies(g, i):
     """Opent missie i zoals een speler dat doet: eerst de band, dan de missie."""
+    g.click('.tabs [data-t="tmissies"]')
     band = next(e for e, t, _ in LIJN if i == e or i in t)
     g.click(f'.belt[data-i="{band}"]')
     g.click(f'#levels .bonus[data-p="{i}"]')

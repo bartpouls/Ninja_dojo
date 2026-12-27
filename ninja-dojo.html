@@ -11,8 +11,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Verdana,"DejaVu Sans",sans-serif}
 h1,h2,button,.belt,.pix{font-family:Pixel,Verdana,sans-serif}
-#scene{display:block;width:100%;height:clamp(170px,30vh,300px);object-fit:cover;object-position:50% 100%;image-rendering:pixelated;background:#3a2150}
-main{max-width:920px;margin:0 auto;padding:20px 20px 28px}
+#scene{display:block;width:100%;height:clamp(170px,30vh,300px);object-fit:cover;object-position:50% 78%;image-rendering:pixelated;background:#3a2150}
+main{max-width:920px;margin:0 auto;padding:12px 20px 28px}
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 h1,h2,button,.belt{font-weight:400}
 h1{font-size:23px;line-height:1.4;margin:0}
@@ -41,7 +41,7 @@ fieldset{border:0;padding:0;margin:0 0 10px}legend{font:400 13px Pixel,Verdana,s
 .btn.sleutel{background:var(--card);color:var(--ink);border-bottom:10px solid var(--s)}
 .nb{border-left:6px solid #d9a62e;padding-left:12px;font-size:16px}#rond{background:#231a33;color:#f3e6cb;padding:10px 20px;text-align:center;font-size:16px}#rond[hidden]{display:none}#rond a{color:#ffce3a}
 .keuze{display:grid;gap:8px;margin:0 0 12px}.keuze button{font:inherit;text-align:left;padding:10px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.keuze button:hover:not(:disabled){background:#ffe9b8}.keuze .goed{background:#cfe8d2!important}.keuze .fout{background:#f6d3c8}.keuze button:disabled{cursor:default}
-details{margin:18px 0 0;border:3px solid var(--line);background:var(--card);padding:12px 18px}summary{cursor:pointer;font-weight:700}details ol{margin:12px 0 2px;padding-left:24px}details li{margin:0 0 8px}.belts{margin-bottom:18px!important}
+details{margin:18px 0 0;border:3px solid var(--line);background:var(--card);padding:12px 18px}summary{cursor:pointer;font-weight:700}details ol{margin:12px 0 2px;padding-left:24px}details li{margin:0 0 8px}
 .acties{display:flex;flex-wrap:wrap;gap:4px 20px}#meld{margin:14px 0 0;font-weight:700}#meld:empty{display:none}
 .vel{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:22px;margin:0 0 20px}.vel canvas{width:100%;aspect-ratio:1;border:3px solid var(--line);cursor:crosshair;touch-action:none}
 h3{font:400 15px/1.5 Pixel,Verdana,sans-serif;margin:0 0 8px}.vel p{margin:0 0 12px}.vel .tip{font-size:16px;color:var(--muted)}.vel .btn{font-size:12px;padding:11px 13px}.vel .foot{gap:10px}
@@ -101,9 +101,21 @@ footer button{font:14px Verdana,"DejaVu Sans",sans-serif;background:none;border:
 #paneel[hidden]{display:none}
 #paneel>div{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:6px 6px 0 #05060f;padding:22px 26px;max-width:600px}
 #paneel p{margin:0 0 14px}
+/* opbouw: tabs, smalle strook met banden, missie bovenaan */
+[hidden]{display:none!important}
+h1{font-size:18px;overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{font-size:12px;line-height:1.4;padding:11px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.tabs button:hover:not([aria-current=true]){background:#ffe9b8}.tabs [aria-current=true]{background:var(--ink);color:#fff}.top{gap:8px}.top h1{flex:1}#hulpknop{font-size:12px;padding:11px 14px}
+.belts{gap:6px;margin:12px 0 12px}.belts li{cursor:not-allowed}.belts .belt{position:relative;min-height:0;padding:6px 2px 5px;font-size:11px}.belts .belt svg{width:46px;height:20px;margin-bottom:3px}.belts .belt:hover:not(:disabled){background:#ffe9b8}.belts .belt:disabled{pointer-events:none}.bonus i{font:700 15px/1 Verdana,"DejaVu Sans",sans-serif;color:#1d6b62}.belts .belt i{position:absolute;right:3px;top:1px;font:700 15px/1.2 Verdana,"DejaVu Sans",sans-serif;color:#1d6b62}
+.belts .belt small,.bonus[aria-current=true] b,.bonus[aria-current=true] small,.bonus.vrij small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#levels{margin:0 0 14px;padding-bottom:14px;border-bottom:3px solid var(--line)}#levels>h3{font:16px/1.5 Verdana,"DejaVu Sans",sans-serif;color:var(--muted);margin:0 0 8px}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:0}.bonus{position:relative;width:auto;padding:8px 12px;font:15px/1.4 Verdana,"DejaVu Sans",sans-serif;text-align:left}.bonus span{font:11px Pixel,Verdana,sans-serif}.bonus small{display:inline;margin:0 0 0 4px}.bonus:hover:not(:disabled){background:#ffe9b8}.bonus[aria-current=true]{background:#ffd98a}#levels{display:flex;flex-wrap:wrap;gap:8px}#levels>h3{flex-basis:100%;margin:0}
+.wacht{margin-top:14px}#kast{margin:14px 0 0}.pas{position:sticky;top:10px;align-self:start}.pas .name{display:block;margin:0 0 10px}.pas .name input{width:200px;margin-top:4px}
+#hulp{max-width:620px;width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;border:3px solid var(--line);background:var(--card);color:var(--ink);padding:22px 26px 26px}#hulp::backdrop{background:rgba(20,15,34,.8)}#hulp ol{margin:12px 0;padding-left:24px}#hulp li{margin:0 0 8px}#hulp .rule{margin:16px 0 18px}
+#meld{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;width:max-content;max-width:calc(100% - 32px);margin:0;padding:12px 18px;background:var(--ink);color:#fff;border:3px solid #ffce3a}
+#card .btn+.goal{margin-top:20px}
 @media(max-width:640px){.nachten{grid-template-columns:1fr 1fr}#bord i{width:29px;font-size:14px}#bord i.breed{width:56px}#bord i.spatie{width:160px}}
 @media(max-height:560px){#bord i{height:28px;line-height:24px}#vinger{min-height:26px;padding:0}}
-@media(max-width:640px){body{font-size:17px}.belts{gap:5px;grid-template-columns:repeat(4,1fr)}.belt{font-size:9px;min-height:70px}.belt svg{width:44px;height:20px}.belt small{font-size:11px}.card{padding:18px 16px 20px}.msg{margin-left:0}.vel,.bonussen,.kast,.vakken,.code,.orakel{grid-template-columns:1fr}.code canvas{max-width:280px}#splijst{columns:1}.levels{grid-template-columns:1fr}.vest .btn{font-size:11px}h1{font-size:18px}h2{font-size:16px}}
+@media(max-width:640px){body{font-size:17px}.belts{gap:3px}.belts .belt{font-size:0;padding:9px 1px}.belts .belt svg{width:34px;height:15px;margin-bottom:0}.belts .belt i{right:1px;top:-2px;font-size:13px}.tabs{width:100%;order:1;gap:4px}.tabs button{flex:1 1 auto;font-size:10px;padding:11px 5px}.levels{flex-direction:column}.bonus{width:100%}.pas{position:static}.card{padding:18px 16px 20px}.msg{margin-left:0}.vel,.bonussen,.kast,.vakken,.code,.orakel{grid-template-columns:1fr}.code canvas{max-width:280px}#splijst{columns:1}.vest .btn{font-size:11px}h1{font-size:18px}h2{font-size:16px}}
 </style>
 </head>
 <body>
@@ -111,34 +123,46 @@ footer button{font:14px Verdana,"DejaVu Sans",sans-serif;background:none;border:
 <canvas id="scene" width="480" height="120" role="img" aria-label="Een pixel-ninja gooit werpsterren naar een doelwit"></canvas>
 <main>
   <div class="top">
-    <h1>Zeven banden, twee levels</h1>
-    <label class="name">Jouw ninjanaam <input id="naam" maxlength="16" autocomplete="off" placeholder="niet je echte"></label>
-    <button type="button" class="btn alt klein" id="kleed" aria-expanded="false" aria-controls="kast">Kleed je ninja aan</button>
+    <h1 id="groet"></h1>
+    <nav class="tabs" aria-label="Kies wat je wilt doen">
+      <button type="button" data-t="tmissies" aria-current="true">Missies</button>
+      <button type="button" data-t="twacht" aria-current="false">Nachtwacht</button>
+      <button type="button" data-t="kast" id="kleed" aria-current="false">Kleedkamer</button>
+    </nav>
+    <button type="button" class="btn" id="hulpknop" aria-haspopup="dialog">Hulp</button>
   </div>
-  <section class="card" id="kast" aria-label="Kleedkamer" hidden>
-    <div class="kast"><div><canvas id="spiegel" width="200" height="220" role="img" aria-label="Jouw ninja"></canvas><button type="button" class="btn alt klein" id="gooi">Verras me</button><button type="button" class="btn klein" id="dicht">Klaar</button></div><div id="rijen"></div></div>
-    <p class="tip2">Met elke nieuwe band wordt je ninja scherper en krijgt hij meer details. Grijze spullen krijg je ook door iets te halen: eronder staat wat.</p>
+  <section id="tmissies" aria-label="Missies">
+    <ul class="belts" id="belts"></ul>
+    <div class="card">
+      <section id="levels" aria-label="Missies van deze band"></section>
+      <section id="card" aria-live="polite"></section>
+    </div>
   </section>
-  <ul class="belts" id="belts"></ul>
-  <section id="levels" aria-label="Missies van deze band"></section>
-  <section class="card" id="card" aria-live="polite"></section>
-  <section class="wacht" aria-labelledby="wk">
+  <section id="twacht" class="wacht" aria-labelledby="wk" hidden>
     <h2 id="wk">De Nachtwacht</h2>
-    <p>Dit is de schaduwwereld. Er sluipen schimmen naar de dojo en jij houdt ze tegen met je toetsenbord. Zo oefen je typen en sneltoetsen. Dat heb je bij alle missies nodig.</p>
+    <p>Er sluipen schimmen naar de dojo. Houd ze tegen met je toetsenbord! Zo oefen je typen en sneltoetsen.</p>
     <ul class="nachten" id="nachten"></ul>
   </section>
-  <p class="rule"><b>Dojo-regel:</b> zie je iets geks of engs op internet? Stop en haal er een volwassene bij. Jij hebt niets fout gedaan.</p>
-  <details><summary>Rookbom! Er gaat iets mis op mijn laptop</summary><ol>
-    <li><b>Stop.</b> Klik niet meteen verder. Lees wat er op het scherm staat.</li>
-    <li><b>Denk terug.</b> Wat deed je net? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het vaak terug.</li>
-    <li><b>Probeer &eacute;&eacute;n ding.</b> Sluit bijvoorbeeld het venster en open het opnieuw. Kijk of het werkt voordat je iets anders probeert.</li>
-    <li><b>Vraag hulp.</b> Maak een schermfoto met <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> en laat die zien. Vertel wat je al geprobeerd hebt. Zo doen echte ninja’s dat.</li></ol></details>
+  <section class="card" id="kast" aria-label="Kleedkamer" hidden>
+    <div class="kast"><div class="pas"><canvas id="spiegel" width="200" height="220" role="img" aria-label="Jouw ninja"></canvas><label class="name">Jouw ninjanaam <input id="naam" maxlength="16" autocomplete="off" placeholder="niet je echte"></label><button type="button" class="btn alt klein" id="gooi">Verras me</button><button type="button" class="btn klein" id="dicht">Klaar</button></div><div id="rijen"></div></div>
+    <p class="tip2">Elke nieuwe band maakt je ninja scherper. Grijze spullen verdien je: eronder staat hoe.</p>
+  </section>
   <p id="meld" role="status"></p>
   <footer>
-    <span class="acties"><button id="bewaar" type="button">Voortgang bewaren</button><button id="laad" type="button">Voortgang laden</button><button id="spiekknop" type="button" hidden>Spiekbrief</button><button id="reset" type="button">Opnieuw beginnen</button><input type="file" id="lbestand" accept=".json,application/json" hidden></span>
+    <span class="acties"><button id="bewaar" type="button">Voortgang bewaren</button><button id="laad" type="button">Voortgang laden</button><button id="spiekknop" type="button" hidden>Spiekbrief</button><button id="reset" type="button">Opnieuw beginnen</button><button id="terugzet" type="button" hidden>Oude voortgang terugzetten</button><input type="file" id="lbestand" accept=".json,application/json" hidden></span>
     <span class="colofon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="133 33 134 270" width="134" height="270" role="img"><title>Capsule Pop logo, rust-stand</title><path d="M140,172 V100 A60,60 0 0 1 260,100 V172 Z" fill="#F28C28"></path><path d="M140,172 H260 V236 A60,60 0 0 1 140,236 Z" fill="#1F8A9E"></path><path d="M226,104 A30,30 0 0 0 212,76 L222,64 A42,42 0 0 1 242,104 V156 H226 Z" fill="#C2620E"></path><path d="M242,176 H258 V236 A58,58 0 0 1 230,286 L223,274 A44,44 0 0 0 242,236 Z" fill="#14606F"></path><circle cx="178" cy="198" r="5" fill="#8FD3DB"></circle><circle cx="200" cy="214" r="7" fill="#F6C343"></circle><circle cx="224" cy="196" r="4" fill="#FBF4E6"></circle><circle cx="186" cy="236" r="6" fill="#FBF4E6"></circle><circle cx="214" cy="248" r="5" fill="#8FD3DB"></circle><circle cx="174" cy="262" r="4" fill="#F6C343"></circle><circle cx="198" cy="272" r="6" fill="#8FD3DB"></circle><circle cx="228" cy="224" r="3.5" fill="#F6C343"></circle><path d="M172,86 A36,36 0 0 1 204,74" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><circle cx="215" cy="79" r="3" fill="#FFFFFF"></circle><path d="M260.0,175.0 L260.0,100.0 L260.0,98.5 L259.9,97.1 L259.8,95.6 L259.7,94.1 L259.5,92.7 L259.4,91.2 L259.1,89.7 L258.8,88.3 L258.5,86.9 L258.2,85.4 L257.8,84.0 L257.4,82.6 L257.0,81.2 L256.5,79.8 L256.0,78.4 L255.4,77.0 L254.9,75.7 L254.2,74.3 L253.6,73.0 L252.9,71.7 L252.2,70.4 L251.5,69.2 L250.7,67.9 L249.9,66.7 L249.1,65.5 L248.2,64.3 L247.3,63.1 L246.4,61.9 L245.4,60.8 L244.5,59.7 L243.5,58.6 L242.4,57.6 L241.4,56.5 L240.3,55.5 L239.2,54.6 L238.1,53.6 L236.9,52.7 L235.7,51.8 L234.5,50.9 L233.3,50.1 L232.1,49.3 L230.8,48.5 L229.6,47.8 L228.3,47.1 L227.0,46.4 L225.7,45.8 L224.3,45.1 L223.0,44.6 L221.6,44.0 L220.2,43.5 L218.8,43.0 L217.4,42.6 L216.0,42.2 L214.6,41.8 L213.1,41.5 L211.7,41.2 L210.3,40.9 L208.8,40.6 L207.3,40.5 L205.9,40.3 L204.4,40.2 L202.9,40.1 L201.5,40.0 L200.0,40.0 L198.5,40.0 L197.1,40.1 L195.6,40.2 L194.1,40.3 L192.7,40.5 L191.2,40.6 L189.7,40.9 L188.3,41.2 L186.9,41.5 L185.4,41.8 L184.0,42.2 L182.6,42.6 L181.2,43.0 L179.8,43.5 L178.4,44.0 L177.0,44.6 L175.7,45.1 L174.3,45.8 L173.0,46.4 L171.7,47.1 L170.4,47.8 L169.2,48.5 L167.9,49.3 L166.7,50.1 L165.5,50.9 L164.3,51.8 L163.1,52.7 L161.9,53.6 L160.8,54.6 L159.7,55.5 L158.6,56.5 L157.6,57.6 L156.5,58.6 L155.5,59.7 L154.6,60.8 L153.6,61.9 L152.7,63.1 L151.8,64.3 L150.9,65.5 L150.1,66.7 L149.3,67.9 L148.5,69.2 L147.8,70.4 L147.1,71.7 L146.4,73.0 L145.8,74.3 L145.1,75.7 L144.6,77.0 L144.0,78.4 L143.5,79.8 L143.0,81.2 L142.6,82.6 L142.2,84.0 L141.8,85.4 L141.5,86.9 L141.2,88.3 L140.9,89.7 L140.6,91.2 L140.5,92.7 L140.3,94.1 L140.2,95.6 L140.1,97.1 L140.0,98.5 L140.0,100.0 L140.0,236.0 L140.0,237.5 L140.1,238.9 L140.2,240.4 L140.3,241.9 L140.5,243.3 L140.6,244.8 L140.9,246.3 L141.2,247.7 L141.5,249.1 L141.8,250.6 L142.2,252.0 L142.6,253.4 L143.0,254.8 L143.5,256.2 L144.0,257.6 L144.6,259.0 L145.1,260.3 L145.8,261.7 L146.4,263.0 L147.1,264.3 L147.8,265.6 L148.5,266.8 L149.3,268.1 L150.1,269.3 L150.9,270.5 L151.8,271.7 L152.7,272.9 L153.6,274.1 L154.6,275.2 L155.5,276.3 L156.5,277.4 L157.6,278.4 L158.6,279.5 L159.0,279.8 L159.0,175.0 Z M159.1,98.0 L159.2,96.0 L159.4,94.0 L159.8,92.0 L160.2,90.0 L160.8,88.1 L161.4,86.2 L162.1,84.3 L162.9,82.5 L163.8,80.7 L164.8,78.9 L165.9,77.2 L167.1,75.6 L168.3,74.0 L169.6,72.5 L171.0,71.0 L172.5,69.6 L174.0,68.3 L175.6,67.1 L177.2,65.9 L178.9,64.8 L180.7,63.8 L182.5,62.9 L184.3,62.1 L186.2,61.4 L188.1,60.8 L190.0,60.2 L192.0,59.8 L194.0,59.4 L196.0,59.2 L198.0,59.1 L200.0,59.0 L202.0,59.1 L204.0,59.2 L206.0,59.4 L208.0,59.8 L210.0,60.2 L211.9,60.8 L213.8,61.4 L215.7,62.1 L217.5,62.9 L219.3,63.8 L221.1,64.8 L222.8,65.9 L224.4,67.1 L226.0,68.3 L227.5,69.6 L229.0,71.0 L230.4,72.5 L231.7,74.0 L232.9,75.6 L234.1,77.2 L235.2,78.9 L236.2,80.7 L237.1,82.5 L237.9,84.3 L238.6,86.2 L239.2,88.1 L239.8,90.0 L240.2,92.0 L240.6,94.0 L240.8,96.0 L240.9,98.0 L241.0,100.1 L241.0,153.0 L159.0,153.0 L159.0,100.1 Z" fill="#1B2230" fill-rule="evenodd"></path><path d="M259.0,171.0 L259.0,99.9 L258.9,97.1 L258.7,94.2 L258.4,91.3 L257.9,88.5 L257.2,85.7 L256.5,82.9 L255.6,80.1 L254.5,77.4 L253.3,74.8 L252.0,72.2 L250.6,69.7 L249.1,67.2 L247.4,64.9 L245.6,62.6 L243.7,60.4 L241.7,58.3 L239.6,56.3 L237.4,54.4 L235.1,52.6 L232.8,50.9 L230.3,49.4 L227.8,48.0 L225.2,46.7 L222.6,45.5 L219.9,44.4 L217.1,43.5 L214.3,42.8 L211.5,42.1 L208.7,41.6 L205.8,41.3 L202.9,41.1 L200.0,41.0 L197.1,41.1 L194.2,41.3 L191.3,41.6 L188.5,42.1 L185.7,42.8 L182.9,43.5 L180.1,44.4 L177.4,45.5 L174.8,46.7 L172.2,48.0 L169.7,49.4 L167.2,50.9 L164.9,52.6 L162.6,54.4 L160.4,56.3 L158.3,58.3 L156.3,60.4 L154.4,62.6 L152.6,64.9 L150.9,67.2 L149.4,69.7 L148.0,72.2 L146.7,74.8 L145.5,77.4 L144.4,80.1 L143.5,82.9 L142.8,85.7 L142.1,88.5 L141.6,91.3 L141.3,94.2 L141.1,97.1 L141.0,99.9 L141.0,246.9 L141.2,247.7 L141.5,249.1 L141.8,250.6 L142.2,252.0 L142.6,253.4 L143.0,254.8 L143.5,256.2 L144.0,257.6 L144.6,259.0 L145.1,260.3 L145.8,261.7 L146.4,263.0 L147.1,264.3 L147.8,265.6 L148.5,266.8 L149.3,268.1 L150.1,269.3 L150.9,270.5 L151.8,271.7 L152.7,272.9 L153.6,274.1 L154.6,275.2 L155.0,275.7 L155.0,171.0 Z M155.1,97.8 L155.2,95.6 L155.5,93.4 L155.9,91.2 L156.4,89.1 L156.9,86.9 L157.6,84.8 L158.4,82.8 L159.3,80.8 L160.3,78.8 L161.4,76.9 L162.6,75.0 L163.9,73.2 L165.2,71.5 L166.7,69.8 L168.2,68.2 L169.8,66.7 L171.5,65.2 L173.2,63.9 L175.0,62.6 L176.9,61.4 L178.8,60.3 L180.8,59.3 L182.8,58.4 L184.8,57.6 L186.9,56.9 L189.1,56.4 L191.2,55.9 L193.4,55.5 L195.6,55.2 L197.8,55.1 L200.0,55.0 L202.2,55.1 L204.4,55.2 L206.6,55.5 L208.8,55.9 L210.9,56.4 L213.1,56.9 L215.2,57.6 L217.2,58.4 L219.2,59.3 L221.2,60.3 L223.1,61.4 L225.0,62.6 L226.8,63.9 L228.5,65.2 L230.2,66.7 L231.8,68.2 L233.3,69.8 L234.8,71.5 L236.1,73.2 L237.4,75.0 L238.6,76.9 L239.7,78.8 L240.7,80.8 L241.6,82.8 L242.4,84.8 L243.1,86.9 L243.6,89.1 L244.1,91.2 L244.5,93.4 L244.8,95.6 L244.9,97.8 L245.0,100.1 L245.0,157.0 L155.0,157.0 L155.0,100.1 Z" fill="#FBF4E6" fill-rule="evenodd"></path><path d="M140,236 V100 A60,60 0 0 1 260,100 V236 A60,60 0 0 1 140,236 Z" fill="none" stroke="#1B2230" stroke-width="5" stroke-linejoin="round"></path></svg> Ontwerp: Bart Pouls</span>
   </footer>
 </main>
+<dialog id="hulp" aria-labelledby="hulpkop">
+  <h2 id="hulpkop">Rookbom! Er gaat iets mis</h2>
+  <ol>
+    <li><b>Stop.</b> Klik niet meteen verder. Lees wat er op het scherm staat.</li>
+    <li><b>Denk terug.</b> Wat deed je net? Met <kbd>Ctrl</kbd> + <kbd>Z</kbd> draai je het vaak terug.</li>
+    <li><b>Probeer &eacute;&eacute;n ding.</b> Sluit bijvoorbeeld het venster en open het opnieuw. Kijk of het werkt voordat je iets anders probeert.</li>
+    <li><b>Vraag hulp.</b> Maak een schermfoto met <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> en laat die zien. Vertel wat je al geprobeerd hebt. Zo doen echte ninja’s dat.</li></ol>
+  <p class="rule"><b>Dojo-regel:</b> zie je iets geks of engs op internet? Stop en haal er een volwassene bij. Jij hebt niets fout gedaan.</p>
+  <button type="button" class="btn alt" id="hulpdicht">Terug naar het spel</button>
+</dialog>
 <div id="spiekbrief" role="dialog" aria-modal="true" aria-labelledby="spnaam" hidden><div class="blad">
   <div class="spkop"><canvas id="spninja" width="150" height="150" aria-hidden="true"></canvas><div><h2 id="spnaam">Spiekbrief</h2><p>Houd de eerste toets vast en tik dan op de volgende.</p></div></div>
   <div id="splijst"></div>
@@ -355,13 +379,13 @@ function belts(){
  var hier=lijnVan(st.open);
  $("belts").innerHTML=LIJN.map(function(b){
   var i=b.een,m=M[i],o=bandOpen(i),kijk=!o&&b.twee.some(missieOpen),s=heb(i)?"verdiend":o?(st.klaar>4?"nieuw":"nu bezig"):kijk?"kijk vast":"op slot";
-  return '<li><button type="button" class="belt'+(kijk?" kijk":"")+'" data-i="'+i+'"'+(o||kijk?"":" disabled")+' aria-current="'+(b===hier)+'">'+beltSvg(m.kleur)+m.band+'<small>'+s+'</small></button></li>'}).join("");
+  return '<li><button type="button" class="belt'+(kijk?" kijk":"")+'" data-i="'+i+'"'+(o||kijk?"":" disabled")+' aria-current="'+(b===hier)+'">'+beltSvg(m.kleur)+m.band+(heb(i)?'<i aria-hidden="true">\u2713</i>':"")+'<small>'+s+'</small></button></li>'}).join("");
  var v=volgende();
- $("levels").innerHTML='<h3>'+M[hier.een].band+': '+hier.kan+'</h3><div class="levels">'+[[1,[hier.een]],[2,hier.twee]].map(function(q){return q[1].length?'<div><b>Level '+q[0]+'</b>'+q[1].map(tegel).join("")+'</div>':""}).join("")+'</div>'+(v===null||v===st.open?"":'<button type="button" class="btn klein" data-p="'+v+'">Verder met je missie: '+M[v].titel+'</button>');
- $("spiekknop").hidden=!(st.bk5||rond);nachten();kast()}
+ $("levels").innerHTML='<h3>'+M[hier.een].band+': '+hier.kan+'</h3><div class="levels">'+[[1,[hier.een]],[2,hier.twee]].map(function(q){return q[1].map(function(i){return tegel(i,q[0])}).join("")}).join("")+'</div>'+(v===null||v===st.open||gevierd&&(isBand(st.open)||st.open===8)?"":'<button type="button" class="btn klein" data-p="'+v+'">Verder: '+M[v].titel+'</button>');
+ $("spiekknop").hidden=!(st.bk5||rond);groet();nachten();kast()}
 var LOON={5:"verdiend: de dojokat",6:"verdiend: de nachtuil",7:"verdiend: de vestingdraak",8:"verdiend: je voortgang is veilig",9:"verdiend: je spiekbrief",16:"gehaald"};
-function tegel(i){var o=missieOpen(i),e=lijnVan(i).een;
- return '<button type="button" class="belt bonus" data-p="'+i+'"'+(o?"":" disabled")+' aria-current="'+(i===st.open)+'"><b>'+M[i].titel+'</b><small>'+(heb(i)?LOON[i]||(isBand(i)?"verdiend":"gehaald: gouden streep"):o?M[i].kort||"begin hier":isBand(i)?"haal eerst de vorige band":"haal eerst level 1")+'</small></button>'}
+function tegel(i,lv){var o=missieOpen(i);
+ return '<button type="button" class="belt bonus'+(o?" vrij":"")+'" data-p="'+i+'"'+(o?"":" disabled")+' aria-current="'+(i===st.open)+'"><span>Level '+lv+'</span> <b>'+M[i].titel+'</b> '+(heb(i)?'<i aria-hidden="true">\u2713</i> ':"")+'<small>'+(heb(i)?LOON[i]||(isBand(i)?"verdiend":"gehaald: gouden streep"):o?M[i].kort||"begin hier":isBand(i)?"haal eerst de vorige band":"haal eerst level 1")+'</small></button>'}
 var zk=null;
 function speur(){var q=Z[st.z|0];if(!q)return '<div class="msg"><b>Spoor gevolgd! Nu met een echte vraag van jou.</b></div>';var ok=zk===q.g;
  return '<div class="msg"><p><b>'+((st.z|0)+1)+' van 4.</b> '+q.v+'</p><div class="keuze">'+q.o.map(function(o,j){return '<button type="button" data-z="'+j+'"'+(ok?" disabled":"")+' class="'+(zk===j?(ok?"goed":"fout"):"")+'">'+o[0]+'</button>'}).join("")+'</div>'+(zk===null?"":'<p role="status">'+(ok?"<b>Goed gespeurd!</b> "+q.w:q.o[zk][1]+" Probeer het nog eens.")+'</p>')+(ok?'<button type="button" class="btn alt" id="zv">Verder</button>':"")+'</div>'}
@@ -381,6 +405,7 @@ function card(){
   var n=st.naam?esc(st.naam):"Ninja",laatste=i===4;
   if(i===16)h='<h2 tabindex="-1" id="kop">'+n+', je bericht is aangekomen!</h2><p class="goal">Adres, bijlage, toon: jij kijkt het na voordat je verstuurt. Zo leer je iemand iets, ook als die ver weg is.</p>';else if(i>9&&!isBand(i))h=proefKlaar(n);else if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte ninja’s spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime rol is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe band verdiend? Bewaar dan weer een nieuwe rol. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de vestingdraak hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de Nachtwacht. Glipt er een schim langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per nacht.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de nachtuil waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de dojokat heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de Nachtwacht.</p>';else
   h='<h2 tabindex="-1" id="kop">'+n+', je hebt de '+(laatste?"zwarte":{0:"witte",1:"gele",2:"oranje",3:"groene",14:"blauwe",15:"bruine"}[i])+' band!</h2><p class="goal">'+(laatste?(volgende()===null?"Alle zeven de missies zijn klaar. ":"")+"Vanaf nu ben jij de sensei.":i===14?"Overschrijven, weggooien, terughalen: jij kunt het. Ook een AI die je laptop bedient kan iets weggooien of overschrijven. Jij weet nu hoe je dat controleert en herstelt.":"Laat iemand zien wat je gemaakt of geleerd hebt.")+'</p>'+(volgende()===null?"":'<button type="button" class="btn" id="volg">Naar de volgende missie</button>');
+  if(isBand(i)&&i!==4)h+='<p class="goal">Even iets anders? Bewaak de dojo met je toetsenbord.</p><button type="button" class="btn alt" data-f="wacht">Naar de Nachtwacht</button>';
   if(NIEUW[i])h+='<p class="goal" id="nieuw">Nieuw in de kleedkamer: <b>'+keusNaam(i)+'</b>.</p><button type="button" class="btn alt" data-f="kast">Kleed je ninja aan</button>';
  }else{
   h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+kiezer(m)+'<ol class="steps">'+m.stappen.map(function(s,j){
@@ -407,7 +432,8 @@ $("card").addEventListener("click",function(e){var b=e.target.closest("button");
  else if(/^(c(plus|min|les)|o(woord|zin)|pverder|bit\d|lijm\d)$/.test(b.dataset.f||"")){try{A=A||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}pKnop(b.dataset.f)}
  else if(b.dataset.f==="spiek")spiek(true);
  else if(b.dataset.f==="kopnieuw")kPan(true);
- else if(b.dataset.f==="kast"){kastOpen(true);$("kast").scrollIntoView();$("dicht").focus({preventScroll:true})}
+ else if(b.dataset.f==="kast"){tab("kast");$("kleed").focus({preventScroll:true});scrollTo(0,0)}
+ else if(b.dataset.f==="wacht"){tab("twacht");document.querySelector(".tabs [data-t=twacht]").focus({preventScroll:true});scrollTo(0,0)}
  else if(b.dataset.f==="kweer"){st.k=0;save();kPan(true)}
  else if(b.dataset.f==="kverder"){st.k=(st.k|0)+1;if(st.k>=KO.length&&!heb(9)){vk(9)[0]=true;alles()}else save();kPan(true)}
  else if(b.dataset.f==="terug"){e.preventDefault();$("lbestand").click()}
@@ -417,9 +443,15 @@ $("card").addEventListener("click",function(e){var b=e.target.closest("button");
  else if(b.id==="volg"){st.open=st.open===0&&!st.bk4?8:verder2();gevierd=false;vlieg=[];alles("kop");scrollTo(0,0)}});
 $("spiekknop").addEventListener("click",function(){spiek(true)});$("spdicht").addEventListener("click",function(){spiek(false)});$("spprint").addEventListener("click",function(){print()});
 $("spiekbrief").addEventListener("keydown",function(e){if(e.key==="Escape")spiek(false);else if(e.key==="Tab"){e.preventDefault();($("spprint")===document.activeElement?$("spdicht"):$("spprint")).focus()}});
-function kastOpen(o){$("kast").hidden=!o;$("kleed").setAttribute("aria-expanded",o);kast();spiegel()}
-$("kleed").addEventListener("click",function(){kastOpen($("kast").hidden)});
-$("dicht").addEventListener("click",function(){kastOpen(false);$("kleed").focus()});
+/* tabs: er is steeds een deel in beeld */
+function tab(t2){["tmissies","twacht","kast"].forEach(function(i){$(i).hidden=i!==t2;document.querySelector('.tabs [data-t="'+i+'"]').setAttribute("aria-current",i===t2)});kast();spiegel()}
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b)tab(b.dataset.t)});
+$("dicht").addEventListener("click",function(){tab("tmissies");document.querySelector(".tabs button").focus()});
+$("hulpknop").addEventListener("click",function(){$("hulp").showModal()});
+$("hulpdicht").addEventListener("click",function(){$("hulp").close()});
+function groet(){$("groet").textContent="Hoi "+(st.naam||"ninja")+"!"}
+/* een band op slot geeft antwoord: het vakje eromheen vangt de klik */
+$("belts").addEventListener("click",function(e){var l=e.target.closest("li"),b=l&&l.querySelector("button");if(!b||!b.disabled)return;var n=BAND.indexOf(+b.dataset.i);melding("Nog op slot! Verdien eerst de band ervoor: "+M[BAND[n-1]].band.toLowerCase()+".")});
 $("rijen").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var a=avNet(st.a);var rw=b.dataset.a[0],nr=+b.dataset.a.slice(1);a[rw]=rw==="x"?a.x^1<<nr:nr;st.a=a;save();kast();document.querySelector('[data-a="'+b.dataset.a+'"]').focus({preventScroll:true});spiegel()});
 $("gooi").addEventListener("click",function(){var a={};KEUS.forEach(function(q){var l=q[2].map(function(o,i){return i}).filter(function(i){return mag2(q[2][i])});a[q[0]]=q[0]==="x"?l.reduce(function(s,i){return s+(Math.random()<.5?1<<i:0)},0):l[Math.floor(Math.random()*l.length)]});st.a=a;save();kast();spiegel()});
 /* oefenvel */
@@ -445,19 +477,29 @@ function velStart(){velTeken();var k=$("vel");function pt(e){var r3=k.getBoundin
  k.onpointerup=k.onpointercancel=function(e){if(nu&&e.type==="pointerup")lijn[lijn.length-1].push(pt(e));nu=null;velTeken()}}
 /* voortgang meenemen */
 $("bewaar").addEventListener("click",function(){if(st.klaar&&!heb(8)){vk(8)[0]=true;if(st.open===8&&!gevierd)alles()}save();var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"}));a.download="ninja-voortgang.json";a.click();melding("Bewaard als ninja-voortgang in je map Downloads. Verhuis hem naar je map Dojo.")});
-$("laad").addEventListener("click",function(){$("lbestand").click()});
-$("lbestand").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;f.text().then(function(t2){var o=null;try{o=netjes(JSON.parse(t2))}catch(e){}if(!o){melding("Dit is geen voortgang van de dojo. Kies het bestand ninja-voortgang.");return}
+function samen(o){
  /* samenvoegen: laden kan nooit iets afpakken wat je al had */
  var nu2=st,rol=nu2.klaar&&!heb(8)&&o.klaar;o.klaar=Math.max(o.klaar,nu2.klaar);o.naam=o.naam||nu2.naam;o.a=o.a||nu2.a;o.w=nu2.w||o.w;o.m=mpSamen(o.m,nu2.m);o.v=o.v.map(function(q,i){return [0,1,2,3,4,5,6].map(function(j){return !!(q[j]||nu2.v[i][j])})});["bk","bk2","bk3","bk4","bk5"].forEach(function(q){o[q]=!!(o[q]||nu2[q])});["b","b2","b3","b4","b5"].forEach(function(q){var a2=nu2[q]||[];if(a2.filter(Boolean).length>o[q].filter(Boolean).length)o[q]=a2});o.z=Math.max(o.z,nu2.z|0);o.k=Math.max(o.k,nu2.k|0);if(nu2.g){if(o.g)o.g.won=Math.max(o.g.won,nu2.g.won);else o.g=nu2.g}if(nu2.v[2][0]||(nu2.rij&&!nu2.rij.length))o.rij=[];
  var bij8=nu2.open===8||(o.b4[0]&&!o.bk4);st=o;st.open=verder2();if(bij8&&!st.bk4){st.b4=[true,true,true,true,true,true];st.open=8}
- gevierd=false;fb=null;vlieg=[];$("naam").value=st.naam;alles();melding("Welkom terug"+(st.naam?", "+st.naam:"")+"! Alles staat er weer.")})});
-function melding(s2){$("meld").textContent=s2}
+}
+$("laad").addEventListener("click",function(){$("lbestand").click()});
+$("lbestand").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;f.text().then(function(t2){var o=null;try{o=netjes(JSON.parse(t2))}catch(e){}if(!o){melding("Dit is geen voortgang van de dojo. Kies het bestand ninja-voortgang.");return}
+ samen(o);gevierd=false;fb=null;vlieg=[];$("naam").value=st.naam;alles();melding("Welkom terug"+(st.naam?", "+st.naam:"")+"! Alles staat er weer.")})});
+var mt=0;function melding(s2){clearTimeout(mt);$("meld").textContent=s2;if(s2)mt=setTimeout(function(){$("meld").textContent=""},8000)}
 $("naam").value=st.naam;
-$("naam").addEventListener("input",function(){st.naam=this.value.trim();save();if(gevierd)card()});
-var zeker=false;
-$("reset").addEventListener("click",function(){if(!zeker){zeker=true;this.textContent="Zeker weten? Klik nog een keer, dan is alles weg.";return}
- zeker=false;this.textContent="Opnieuw beginnen";st={naam:"",klaar:0,open:0,v:[[],[],[],[],[]],rij:null};zk=null;LAMP={aan:[],goed:false,lijm:[]};pz="";vs=0;lijn=[];vol=false;gevierd=false;fb=null;vlieg=[];$("naam").value="";alles()});
-$("reset").addEventListener("blur",function(){zeker=false;this.textContent="Opnieuw beginnen"});
+$("naam").addEventListener("input",function(){st.naam=this.value.trim();save();groet();if(gevierd)card()});
+/* Opnieuw beginnen vraagt twee losse klikken, en de oude voortgang blijft klaarliggen.
+   Een bijna lege voortgang overschrijft nooit een volle. */
+var zeker=0,OUD=KEY+"-oud",oud2=null;
+function telAlles(o){return M.reduce(function(s,_,i){return s+(i<5?(i<o.klaar?10:(o.v[i]||[]).filter(Boolean).length):0)},0)+["bk","bk2","bk3","bk4","bk5"].filter(function(k){return o[k]}).length*10+["b","b2","b3","b4","b5"].reduce(function(s,k){return s+(o[k]||[]).filter(Boolean).length},0)+INM.reduce(function(s,i){var q=o.m&&o.m[i];return s+(q?(q.ok?10:0)+(q.v||[]).filter(Boolean).length:0)},0)+(o.g?o.g.won*10:0)}
+function oudLees(){try{oud2=netjes(JSON.parse(localStorage.getItem(OUD)))||oud2}catch(e){}return oud2}
+function oudKnop(){$("terugzet").hidden=rond||!oudLees()}
+$("reset").addEventListener("click",function(){var nu=Date.now();if(!zeker){zeker=nu;this.textContent="Zeker weten? Klik nog een keer.";return}if(nu-zeker<700)return;
+ var o=oudLees(),n=telAlles(st);if(!rond&&n&&(!o||n>=telAlles(o))){oud2=netjes(JSON.parse(JSON.stringify(st)));try{localStorage.setItem(OUD,JSON.stringify(st))}catch(e){}}
+ zeker=0;this.textContent="Opnieuw beginnen";st={naam:"",klaar:0,open:0,v:[[],[],[],[],[]],rij:null};zk=null;LAMP={aan:[],goed:false,lijm:[]};pz="";vs=0;lijn=[];vol=false;gevierd=false;fb=null;vlieg=[];$("naam").value="";alles();tab("tmissies");oudKnop();
+ if(!$("terugzet").hidden)melding("Je begint opnieuw. Spijt? Klik onderaan op: Oude voortgang terugzetten.")});
+$("terugzet").addEventListener("click",function(){var o=oudLees();if(!o)return;samen(o);oud2=null;try{localStorage.removeItem(OUD)}catch(e){}gevierd=false;fb=null;vlieg=[];$("naam").value=st.naam;alles();oudKnop();melding("Alles staat er weer.")});
+$("reset").addEventListener("blur",function(){zeker=0;this.textContent="Opnieuw beginnen"});
 
 /* ===== De Nachtwacht ===== */
 var NA=[
@@ -986,7 +1028,7 @@ function teken(){
  var band=bandKleur();
  if(st.bk)kat(r,152,82);if(st.bk2)uil(r,246,76);if(st.bk3)draak(r,290+Math.sin(t/60)*8,60+Math.sin(t/35)*4);r(196,96,32,2,"#1d1128");if(st.bk4&&av().r!==4){r(192,78-hop,14,7,"#f3e6cb");r(192,78-hop,2,7,"#b3341f");r(204,78-hop,2,7,"#b3341f")}ninja(194+(worp>0?5:0),57-hop+(hop?0:adem-1),band)}
 function lus(){if(spelOpen){requestAnimationFrame(lus);return}t++;if(sprong>0)sprong--;if(worp>0)worp--;vlieg.forEach(function(s){s.x+=7});vlieg=vlieg.filter(function(s){return s.x<384});if(t%2===0||vlieg.length)teken();requestAnimationFrame(lus)}
-alles(null,true);
+alles(null,true);oudKnop();
 $("rond").hidden=!rond;addEventListener("hashchange",function(){location.reload()});
 requestAnimationFrame(vLus);
 openDb();

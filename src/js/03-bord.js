@@ -6,13 +6,13 @@ function belts(){
  var hier=lijnVan(st.open);
  $("belts").innerHTML=LIJN.map(function(b){
   var i=b.een,m=M[i],o=bandOpen(i),kijk=!o&&b.twee.some(missieOpen),s=heb(i)?"verdiend":o?(st.klaar>4?"nieuw":"nu bezig"):kijk?"kijk vast":"op slot";
-  return '<li><button type="button" class="belt'+(kijk?" kijk":"")+'" data-i="'+i+'"'+(o||kijk?"":" disabled")+' aria-current="'+(b===hier)+'">'+beltSvg(m.kleur)+m.band+'<small>'+s+'</small></button></li>'}).join("");
+  return '<li><button type="button" class="belt'+(kijk?" kijk":"")+'" data-i="'+i+'"'+(o||kijk?"":" disabled")+' aria-current="'+(b===hier)+'">'+beltSvg(m.kleur)+m.band+(heb(i)?'<i aria-hidden="true">\u2713</i>':"")+'<small>'+s+'</small></button></li>'}).join("");
  var v=volgende();
- $("levels").innerHTML='<h3>'+M[hier.een].band+': '+hier.kan+'</h3><div class="levels">'+[[1,[hier.een]],[2,hier.twee]].map(function(q){return q[1].length?'<div><b>Level '+q[0]+'</b>'+q[1].map(tegel).join("")+'</div>':""}).join("")+'</div>'+(v===null||v===st.open?"":'<button type="button" class="btn klein" data-p="'+v+'">Verder met je missie: '+M[v].titel+'</button>');
- $("spiekknop").hidden=!(st.bk5||rond);nachten();kast()}
+ $("levels").innerHTML='<h3>'+M[hier.een].band+': '+hier.kan+'</h3><div class="levels">'+[[1,[hier.een]],[2,hier.twee]].map(function(q){return q[1].map(function(i){return tegel(i,q[0])}).join("")}).join("")+'</div>'+(v===null||v===st.open||gevierd&&(isBand(st.open)||st.open===8)?"":'<button type="button" class="btn klein" data-p="'+v+'">Verder: '+M[v].titel+'</button>');
+ $("spiekknop").hidden=!(st.bk5||rond);groet();nachten();kast()}
 var LOON={5:"verdiend: de {{plek}}{{dier1}}",6:"verdiend: de {{ronde}}{{dier2}}",7:"verdiend: de {{burcht}}{{dier3}}",8:"verdiend: je voortgang is veilig",9:"verdiend: je spiekbrief",16:"gehaald"};
-function tegel(i){var o=missieOpen(i),e=lijnVan(i).een;
- return '<button type="button" class="belt bonus" data-p="'+i+'"'+(o?"":" disabled")+' aria-current="'+(i===st.open)+'"><b>'+M[i].titel+'</b><small>'+(heb(i)?LOON[i]||(isBand(i)?"verdiend":"gehaald: gouden {{streep}}"):o?M[i].kort||"begin hier":isBand(i)?"haal eerst de vorige {{band}}":"haal eerst level 1")+'</small></button>'}
+function tegel(i,lv){var o=missieOpen(i);
+ return '<button type="button" class="belt bonus'+(o?" vrij":"")+'" data-p="'+i+'"'+(o?"":" disabled")+' aria-current="'+(i===st.open)+'"><span>Level '+lv+'</span> <b>'+M[i].titel+'</b> '+(heb(i)?'<i aria-hidden="true">\u2713</i> ':"")+'<small>'+(heb(i)?LOON[i]||(isBand(i)?"verdiend":"gehaald: gouden {{streep}}"):o?M[i].kort||"begin hier":isBand(i)?"haal eerst de vorige {{band}}":"haal eerst level 1")+'</small></button>'}
 var zk=null;
 function speur(){var q=Z[st.z|0];if(!q)return '<div class="msg"><b>Spoor gevolgd! Nu met een echte vraag van jou.</b></div>';var ok=zk===q.g;
  return '<div class="msg"><p><b>'+((st.z|0)+1)+' van 4.</b> '+q.v+'</p><div class="keuze">'+q.o.map(function(o,j){return '<button type="button" data-z="'+j+'"'+(ok?" disabled":"")+' class="'+(zk===j?(ok?"goed":"fout"):"")+'">'+o[0]+'</button>'}).join("")+'</div>'+(zk===null?"":'<p role="status">'+(ok?"<b>Goed gespeurd!</b> "+q.w:q.o[zk][1]+" Probeer het nog eens.")+'</p>')+(ok?'<button type="button" class="btn alt" id="zv">Verder</button>':"")+'</div>'}
@@ -32,6 +32,7 @@ function card(){
   var n=st.naam?esc(st.naam):"{{Held}}",laatste=i===4;
   if(i===16)h='<h2 tabindex="-1" id="kop">'+n+', je bericht is aangekomen!</h2><p class="goal">Adres, bijlage, toon: jij kijkt het na voordat je verstuurt. Zo leer je iemand iets, ook als die ver weg is.</p>';else if(i>9&&!isBand(i))h=proefKlaar(n);else if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte {{helden}} spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime {{rol}} is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe {{band}} verdiend? Bewaar dan weer een nieuwe {{rol}}. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de {{burcht}}{{dier3}} hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de {{spel}}. Glipt er een {{vijand}} langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per {{ronde}}.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de {{ronde}}{{dier2}} waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de {{plek}}{{dier1}} heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de {{spel}}.</p>';else
   h='<h2 tabindex="-1" id="kop">'+n+', je hebt de '+(laatste?"zwarte":{0:"witte",1:"gele",2:"oranje",3:"groene",14:"blauwe",15:"bruine"}[i])+' {{band}}!</h2><p class="goal">'+(laatste?(volgende()===null?"Alle zeven de missies zijn klaar. ":"")+"Vanaf nu ben jij de {{meester}}.":i===14?"Overschrijven, weggooien, terughalen: jij kunt het. Ook een AI die je laptop bedient kan iets weggooien of overschrijven. Jij weet nu hoe je dat controleert en herstelt.":"Laat iemand zien wat je gemaakt of geleerd hebt.")+'</p>'+(volgende()===null?"":'<button type="button" class="btn" id="volg">Naar de volgende missie</button>');
+  if(isBand(i)&&i!==4)h+='<p class="goal">Even iets anders? Bewaak de {{plek}} met je toetsenbord.</p><button type="button" class="btn alt" data-f="wacht">Naar de {{spel}}</button>';
   if(NIEUW[i])h+='<p class="goal" id="nieuw">Nieuw in de kleedkamer: <b>'+keusNaam(i)+'</b>.</p><button type="button" class="btn alt" data-f="kast">Kleed je {{held}} aan</button>';
  }else{
   h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+kiezer(m)+'<ol class="steps">'+m.stappen.map(function(s,j){
@@ -58,7 +59,8 @@ $("card").addEventListener("click",function(e){var b=e.target.closest("button");
  else if(/^(c(plus|min|les)|o(woord|zin)|pverder|bit\d|lijm\d)$/.test(b.dataset.f||"")){try{A=A||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}pKnop(b.dataset.f)}
  else if(b.dataset.f==="spiek")spiek(true);
  else if(b.dataset.f==="kopnieuw")kPan(true);
- else if(b.dataset.f==="kast"){kastOpen(true);$("kast").scrollIntoView();$("dicht").focus({preventScroll:true})}
+ else if(b.dataset.f==="kast"){tab("kast");$("kleed").focus({preventScroll:true});scrollTo(0,0)}
+ else if(b.dataset.f==="wacht"){tab("twacht");document.querySelector(".tabs [data-t=twacht]").focus({preventScroll:true});scrollTo(0,0)}
  else if(b.dataset.f==="kweer"){st.k=0;save();kPan(true)}
  else if(b.dataset.f==="kverder"){st.k=(st.k|0)+1;if(st.k>=KO.length&&!heb(9)){vk(9)[0]=true;alles()}else save();kPan(true)}
  else if(b.dataset.f==="terug"){e.preventDefault();$("lbestand").click()}
@@ -68,8 +70,14 @@ $("card").addEventListener("click",function(e){var b=e.target.closest("button");
  else if(b.id==="volg"){st.open=st.open===0&&!st.bk4?8:verder2();gevierd=false;vlieg=[];alles("kop");scrollTo(0,0)}});
 $("spiekknop").addEventListener("click",function(){spiek(true)});$("spdicht").addEventListener("click",function(){spiek(false)});$("spprint").addEventListener("click",function(){print()});
 $("spiekbrief").addEventListener("keydown",function(e){if(e.key==="Escape")spiek(false);else if(e.key==="Tab"){e.preventDefault();($("spprint")===document.activeElement?$("spdicht"):$("spprint")).focus()}});
-function kastOpen(o){$("kast").hidden=!o;$("kleed").setAttribute("aria-expanded",o);kast();spiegel()}
-$("kleed").addEventListener("click",function(){kastOpen($("kast").hidden)});
-$("dicht").addEventListener("click",function(){kastOpen(false);$("kleed").focus()});
+/* tabs: er is steeds een deel in beeld */
+function tab(t2){["tmissies","twacht","kast"].forEach(function(i){$(i).hidden=i!==t2;document.querySelector('.tabs [data-t="'+i+'"]').setAttribute("aria-current",i===t2)});kast();spiegel()}
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b)tab(b.dataset.t)});
+$("dicht").addEventListener("click",function(){tab("tmissies");document.querySelector(".tabs button").focus()});
+$("hulpknop").addEventListener("click",function(){$("hulp").showModal()});
+$("hulpdicht").addEventListener("click",function(){$("hulp").close()});
+function groet(){$("groet").textContent="Hoi "+(st.naam||"{{held}}")+"!"}
+/* een {{band}} op slot geeft antwoord: het vakje eromheen vangt de klik */
+$("belts").addEventListener("click",function(e){var l=e.target.closest("li"),b=l&&l.querySelector("button");if(!b||!b.disabled)return;var n=BAND.indexOf(+b.dataset.i);melding("Nog op slot! Verdien eerst de {{band}} ervoor: "+M[BAND[n-1]].band.toLowerCase()+".")});
 $("rijen").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var a=avNet(st.a);var rw=b.dataset.a[0],nr=+b.dataset.a.slice(1);a[rw]=rw==="x"?a.x^1<<nr:nr;st.a=a;save();kast();document.querySelector('[data-a="'+b.dataset.a+'"]').focus({preventScroll:true});spiegel()});
 $("gooi").addEventListener("click",function(){var a={};KEUS.forEach(function(q){var l=q[2].map(function(o,i){return i}).filter(function(i){return mag2(q[2][i])});a[q[0]]=q[0]==="x"?l.reduce(function(s,i){return s+(Math.random()<.5?1<<i:0)},0):l[Math.floor(Math.random()*l.length)]});st.a=a;save();kast();spiegel()});

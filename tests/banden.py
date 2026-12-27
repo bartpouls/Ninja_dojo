@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b=start(p); g=b.new_page(viewport={'width':1366,'height':768}); er=[]
     g.on('pageerror',lambda e:er.append(str(e))); g.on('console',lambda m:er.append(m.text) if m.type=='error' else None)
     g.goto(SPEL); g.wait_for_timeout(500); g.screenshot(path='1.png')
-    g.fill('#naam','Schaduwvos')
+    g.click('#kleed'); g.fill('#naam','Schaduwvos'); g.click('#dicht')
     def doe():
         for c in g.query_selector_all('.steps input:not(:disabled)'): c.check()
         g.wait_for_timeout(700)
@@ -25,5 +25,5 @@ with sync_playwright() as p:
     assert g.inner_text('#kop')=='De verdwijntruc'; doe(); g.click('#klaar'); assert 'blauwe band' in g.inner_text('#kop'); g.click('#volg'); assert g.inner_text('#kop')=='De taal van je laptop'; bits(g); doe(); g.click('#klaar'); assert 'bruine band' in g.inner_text('#kop'); g.click('#volg'); assert g.inner_text('#kop')=='Word de sensei'
     doe(); g.click('#klaar'); assert 'Alle zeven' in g.inner_text('#card') and not g.query_selector('#volg'); g.wait_for_timeout(1500); g.screenshot(path='7.png')
     g.click('.belt[data-i="2"]'); print(g.inner_text('.card')[:300])
-    g.click('#reset'); g.click('#reset'); assert g.input_value('#naam')=='' and g.is_disabled('.belt[data-i="1"]')
+    g.click('#reset'); g.wait_for_timeout(800); g.click('#reset'); assert g.input_value('#naam')=='' and g.is_disabled('.belt[data-i="1"]')
     g.set_viewport_size({'width':390,'height':800}); print('overflow',g.evaluate('document.documentElement.scrollWidth')); assert not er, er

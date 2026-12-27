@@ -50,7 +50,9 @@ with sync_playwright() as p:
                 for keuze in ("l", "w"):
                     if g.query_selector(f'[data-w="{keuze}"]'): g.click(f'[data-w="{keuze}"]')
                     uit[i, keuze] = g.inner_text("#levels") + g.inner_text("#card") + str([k.inner_text() for k in g.locator("#card kbd").all()])
-        uit["pagina"] = g.inner_text("main"); return uit
+        uit["pagina"] = g.inner_text("main")
+        for t in ("twacht", "kast"): g.click(f'.tabs [data-t="{t}"]'); uit["pagina"] += g.inner_text("main")
+        g.click("#hulpknop"); uit["pagina"] += g.inner_text("#hulp"); g.click("#hulpdicht"); return uit
     nep = (T / "nep.html").as_uri(); echt, ander = alles(SPEL), alles(nep)
     for k in echt:
         assert echt[k] != ander[k] or "ninja" not in echt[k], k

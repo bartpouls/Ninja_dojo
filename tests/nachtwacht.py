@@ -9,7 +9,7 @@ with sync_playwright() as p:
     # bestaande voortgang uit versie 1 (zonder g)
     g.evaluate("""new Promise(r=>{var s=JSON.stringify({naam:'Vos',klaar:5,open:4,v:[[],[],[],[],[]],rij:[],n:Date.now()+5000});localStorage.setItem('ninja-dojo',s);var q=indexedDB.open('ninja-dojo',1);q.onsuccess=()=>{var t=q.result.transaction('s','readwrite');t.objectStore('s').put(s,1);t.oncomplete=r}})""")
     g.reload(); g.wait_for_timeout(900); print('oude voortgang:',g.input_value('#naam'),g.locator('.belt:disabled').count()); g.screenshot(path='g0.png',full_page=True)
-    g.click('.nacht[data-n="0"]')
+    g.click('.tabs [data-t="twacht"]'); g.click('.nacht[data-n="0"]')
     for n in range(5):
         g.wait_for_timeout(400); 
         if n in(0,4): g.screenshot(path=f'gi{n}.png')

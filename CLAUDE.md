@@ -6,6 +6,8 @@ Pixelgame waarmee een beginner (11 tot 14 jaar) zijn eerste Windows-laptop leert
 
 - `ninja-dojo.html` wordt gemaakt door `bouw.py`. Nooit met de hand aanpassen. Wijzig in `src/` en bouw opnieuw.
 - `src/js/` wordt op bestandsnaam achter elkaar geplakt tot één script. Alles deelt dezelfde variabelen, er zijn geen modules of losse pakketten.
+- Het scherm heeft drie tabs (`tab()` in `03-bord.js`): missies, Nachtwacht en kleedkamer. Er is er steeds één in beeld. Hulp is een venster. Houd de missie bovenaan: `tests/knoppen.py` controleert dat hij op een laag laptopscherm meteen te zien is.
+- Spelers proberen alle knoppen uit. Een knop mag dus nooit voortgang kosten. `tests/knoppen.py` klikt willekeurig rond. Opnieuw beginnen legt de oude voortgang klaar in `KEY+"-oud"`.
 - Het resultaat is één bestand dat zonder internet werkt. Dus geen externe scripts, lettertypen of afbeeldingen.
 - `index.html` stuurt alleen door naar `ninja-dojo.html`. De website is GitHub Pages vanaf `main`: wat je pusht, staat binnen een paar minuten live bij spelers.
 
