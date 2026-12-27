@@ -8,7 +8,7 @@ import os, subprocess, sys, tempfile
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
-TESTS = ["namen", "leerlijn", "sfeer", "banden", "figuur", "geheime_rol", "sneltoetsen", "vesting", "meesterproeven", "nieuwe_banden", "programma"]
+TESTS = ["namen", "leerlijn", "sfeer", "banden", "figuur", "geheime_rol", "sneltoetsen", "vesting", "meesterproeven", "nieuwe_banden", "programma", "versturen"]
 if "snel" not in sys.argv:
     TESTS.append("nachtwacht")
 

@@ -271,7 +271,16 @@ var M=[
  "Klik in je map Dojo met de <b>rechter</b>muisknop op <b>tien</b> en kies <b>Eigenschappen</b>. Kijk bij <b>Grootte</b>, niet bij Grootte op schijf. Hoeveel bytes zijn het?",
  "Zet er in Kladblok een emoji achter met <kbd>Windows</kbd> + <kbd>.</kbd> (de punt) en druk op <kbd>Ctrl</kbd> + <kbd>S</kbd>. Kijk weer bij Eigenschappen. Hoeveel bytes kost een emoji?",
  "Bekijk zo ook je tekening <b>ster</b> en je verslag <b>dossier</b>. Welke is het grootst? <b>kB</b> is ongeveer duizend bytes, <b>MB</b> een miljoen en <b>GB</b> een miljard.",
- "Druk op <kbd>Windows</kbd> + <kbd>E</kbd> en klik links op <b>Deze pc</b>. Hoeveel GB heb je nog vrij? Leg aan iemand uit wat het verschil is tussen een byte en een token."]}
+ "Druk op <kbd>Windows</kbd> + <kbd>E</kbd> en klik links op <b>Deze pc</b>. Hoeveel GB heb je nog vrij? Leg aan iemand uit wat het verschil is tussen een byte en een token."]},
+/* --- level 2 van zwart: geen spelonderdeel en geen gouden streep, zie LOON in 03-bord.js --- */
+{band:"Zwart",kleur:"#15111d",titel:"De postduif",kort:"stuur een bestand op",doel:"Je leert iemand op afstand iets, met een mail en een bestand erbij.",stappen:[
+ "Kies iemand die je kent en vraag of je een mail mag sturen. Heb je zelf geen mail? Doe het dan samen met een volwassene, op hun account.",
+ "Maak in je mail een nieuw bericht. Typ bij <b>Aan</b> het mailadres en kijk het letter voor letter na. E\u00e9n foute letter en je bericht komt niet aan, of bij een vreemde.",
+ "Typ bij <b>Onderwerp</b> in een paar woorden waar het over gaat. Schrijf in het bericht een groet en leg in drie korte stappen uit hoe jij je ster hebt getekend en bewaard. Zet eronder van wie het komt.",
+ "Klik op de <b>paperclip</b>. Soms staat er <b>Bijvoegen</b> of <b>Toevoegen</b>. Kies in je map Dojo je tekening <b>ster</b>. Wacht tot je de naam van het bestand bij je bericht ziet staan. Zo\u2019n meegestuurd bestand heet een <b>bijlage</b>.",
+ "Lees alles nog \u00e9\u00e9n keer rustig na. Klopt het adres? Zit de bijlage erbij? Klinkt het vriendelijk als je het hardop leest? Klik dan pas op <b>Verzenden</b>.",
+ "Vraag of je bericht er is, of de bijlage opengaat en of je uitleg te volgen is. Ging er iets mis? Zoek je bericht op bij <b>Verzonden</b> of <b>Verzonden items</b>, kijk wat er fout ging en stuur een betere.",
+ "Zoek uit hoe je op jouw school werk inlevert: met een mail, een app of een website. Vertel iemand welke drie dingen jij controleert voordat je iets verstuurt."]}
 ];
 /* staat het spel op een website, dan verhuis je geen bestand maar maak je een bladwijzer */
 if(location.protocol==="https:"){M[8].stappen[3]="Maak een bladwijzer van dit spel: houd <kbd>Ctrl</kbd> vast, druk op <kbd>D</kbd> en dan op <kbd>Enter</kbd>.";M[8].stappen[4]="Sluit dit venster helemaal. Open je browser opnieuw en klik op je bladwijzer. Je bent terug!"}
@@ -306,9 +315,9 @@ var LIJN=[
 {een:3,twee:[10,13],kan:"Ik geef de computer opdrachten en verbeter ze"},
 {een:14,twee:[9],kan:"Ik pas werk aan en herstel fouten"},
 {een:15,twee:[12,11],kan:"Ik leg uit hoe een laptop en een AI met tekst omgaan"},
-{een:4,twee:[],kan:"Ik leer het een ander"}];
+{een:4,twee:[16],kan:"Ik leer het een ander"}];
 /* vanaf hoeveel banden een missie van level 2 open is: nooit later dan zijn eigen band, soms eerder */
-var VANAF={5:2,6:3,7:1,8:1,9:1,10:4,11:4,12:4,13:4};
+var VANAF={5:2,6:3,7:1,8:1,9:1,10:4,11:4,12:4,13:4,16:5};
 function lijnVan(i){return LIJN.filter(function(b){return b.een===i||b.twee.indexOf(i)>=0})[0]}
 function missieOpen(i){return isBand(i)?bandOpen(i):st.klaar>=VANAF[i]}
 var KEY="ninja-dojo",st={naam:"",klaar:0,open:0,v:[[],[],[],[],[]],rij:null};
@@ -350,7 +359,7 @@ function belts(){
  var v=volgende();
  $("levels").innerHTML='<h3>'+M[hier.een].band+': '+hier.kan+'</h3><div class="levels">'+[[1,[hier.een]],[2,hier.twee]].map(function(q){return q[1].length?'<div><b>Level '+q[0]+'</b>'+q[1].map(tegel).join("")+'</div>':""}).join("")+'</div>'+(v===null||v===st.open?"":'<button type="button" class="btn klein" data-p="'+v+'">Verder met je missie: '+M[v].titel+'</button>');
  $("spiekknop").hidden=!(st.bk5||rond);nachten();kast()}
-var LOON={5:"verdiend: de dojokat",6:"verdiend: de nachtuil",7:"verdiend: de vestingdraak",8:"verdiend: je voortgang is veilig",9:"verdiend: je spiekbrief"};
+var LOON={5:"verdiend: de dojokat",6:"verdiend: de nachtuil",7:"verdiend: de vestingdraak",8:"verdiend: je voortgang is veilig",9:"verdiend: je spiekbrief",16:"gehaald"};
 function tegel(i){var o=missieOpen(i),e=lijnVan(i).een;
  return '<button type="button" class="belt bonus" data-p="'+i+'"'+(o?"":" disabled")+' aria-current="'+(i===st.open)+'"><b>'+M[i].titel+'</b><small>'+(heb(i)?LOON[i]||(isBand(i)?"verdiend":"gehaald: gouden streep"):o?M[i].kort||"begin hier":isBand(i)?"haal eerst de vorige band":"haal eerst level 1")+'</small></button>'}
 var zk=null;
@@ -370,7 +379,7 @@ function card(){
  var i=st.open,m=M[i],v=vk(i),af=heb(i),h;
  if(gevierd){
   var n=st.naam?esc(st.naam):"Ninja",laatste=i===4;
-  if(i>9&&!isBand(i))h=proefKlaar(n);else if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte ninja’s spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime rol is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe band verdiend? Bewaar dan weer een nieuwe rol. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de vestingdraak hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de Nachtwacht. Glipt er een schim langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per nacht.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de nachtuil waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de dojokat heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de Nachtwacht.</p>';else
+  if(i===16)h='<h2 tabindex="-1" id="kop">'+n+', je bericht is aangekomen!</h2><p class="goal">Adres, bijlage, toon: jij kijkt het na voordat je verstuurt. Zo leer je iemand iets, ook als die ver weg is.</p>';else if(i>9&&!isBand(i))h=proefKlaar(n);else if(i===9)h='<h2 tabindex="-1" id="kop">'+n+', hier is je spiekbrief!</h2><p class="goal">Alle handige sneltoetsen op \u00e9\u00e9n blad. Druk hem af en leg hem naast je laptop. Echte ninja’s spieken tot ze het niet meer nodig hebben.</p><button type="button" class="btn" data-f="spiek">Open mijn spiekbrief</button>';else if(i===8)h='<h2 tabindex="-1" id="kop">'+n+', de geheime rol is van jou!</h2><p class="goal">Je draagt hem nu op je rug. Heb je een nieuwe band verdiend? Bewaar dan weer een nieuwe rol. De knop staat altijd onderaan.</p><button type="button" class="btn" id="volg">Naar de volgende missie</button>';else if(i===7)h='<h2 tabindex="-1" id="kop">'+n+', de vestingdraak hoort nu bij jou!</h2><p class="goal">Hij vliegt mee in de Nachtwacht. Glipt er een schim langs je heen? Dan helpt hij je, \u00e9\u00e9n keer per nacht.</p>';else if(i===6)h='<h2 tabindex="-1" id="kop">'+n+', de nachtuil waakt nu met je mee!</h2><p class="goal">Uilen zien alles wat niet klopt. Jij nu ook.</p>';else if(i===5)h='<h2 tabindex="-1" id="kop">'+n+', de dojokat heeft je gekozen!</h2><p class="goal">Ze zag je poster en blijft voortaan bij je. Kijk maar eens goed, ook tijdens de Nachtwacht.</p>';else
   h='<h2 tabindex="-1" id="kop">'+n+', je hebt de '+(laatste?"zwarte":{0:"witte",1:"gele",2:"oranje",3:"groene",14:"blauwe",15:"bruine"}[i])+' band!</h2><p class="goal">'+(laatste?(volgende()===null?"Alle zeven de missies zijn klaar. ":"")+"Vanaf nu ben jij de sensei.":i===14?"Overschrijven, weggooien, terughalen: jij kunt het. Ook een AI die je laptop bedient kan iets weggooien of overschrijven. Jij weet nu hoe je dat controleert en herstelt.":"Laat iemand zien wat je gemaakt of geleerd hebt.")+'</p>'+(volgende()===null?"":'<button type="button" class="btn" id="volg">Naar de volgende missie</button>');
  }else{
   h='<h2 tabindex="-1" id="kop">'+m.titel+'</h2><p class="goal">'+m.doel+'</p>'+(i===5?vel():i===7?vest():i===9?kopie():proefVel(i))+kiezer(m)+'<ol class="steps">'+m.stappen.map(function(s,j){
@@ -845,7 +854,7 @@ function vTeken(dt){var k=$("vest");if(!k){F=null;return}if(!F||F.canvas!==k){F=
 var vvt=0;function vLus(nu){var dt=Math.min(50,nu-(vvt||nu));vvt=nu;if(!spelOpen&&$("vest"))vTeken(dt);if(!spelOpen)spiegel();requestAnimationFrame(vLus)}
 /* ===== Missies van level 2 met een gouden streep =====
    Missie 10 en hoger. Voortgang staat in st.m[nummer] = {v:[vinkjes], ok:gehaald} */
-var PROEF=[10,11,12,13],INM=PROEF.concat([14,15]); /* INM: alles wat in st.m staat, ook de blauwe en bruine band */
+var PROEF=[10,11,12,13],INM=PROEF.concat([14,15,16]); /* INM: alles wat in st.m staat, ook de blauwe en bruine band en missie 16. Die telt niet mee voor de kroon */
 function mp(i){st.m=st.m||{};return st.m[i]=st.m[i]||{v:[],ok:false}}
 function strepen(){return PROEF.filter(function(i){return st.m&&st.m[i]&&st.m[i].ok}).length}
 function mpNet(m){var u={};INM.forEach(function(i){var q=m&&m[i];u[i]={v:q&&Array.isArray(q.v)?q.v.map(Boolean):[],ok:!!(q&&q.ok),s:Math.max(0,Math.min(3,q&&q.s|0))}});return u}

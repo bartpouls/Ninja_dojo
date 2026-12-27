@@ -16,7 +16,7 @@ Elke band staat voor één ding dat je zelf kunt. In level 1 leer je het, in lev
 | **Groen** | Ik geef de computer opdrachten en verbeter ze | Bouw je eigen ninjagame | De sterrenjacht, De schatkist |
 | **Blauw** | Ik pas werk aan en herstel fouten | De verdwijntruc | De schaduwkopie |
 | **Bruin** | Ik leg uit hoe een laptop en een AI met tekst omgaan | De taal van je laptop | Het orakel, De geheime code |
-| **Zwart** | Ik leer het een ander | Word de sensei | - |
+| **Zwart** | Ik leer het een ander | Word de sensei | De postduif |
 
 Daarnaast is er de schaduwwereld: in de Nachtwacht oefen je typen en sneltoetsen. Die heb je bij alle missies nodig.
 
