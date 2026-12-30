@@ -47,5 +47,7 @@ pagina = pagina.replace("@@FONT@@", lettertype).replace("@@LOGO@@", logo).replac
 # de licentie van het lettertype moet compleet meereizen, ook als iemand alleen het spelbestand downloadt
 ofl = lees(MID / "press-start-2p-OFL.txt").strip()
 pagina = pagina.replace("<style>", f"<!-- Licentie van het lettertype Press Start 2P:\n\n{ofl}\n-->\n<style>", 1)
+eigen = "Ninja-dojo, Copyright (c) 2026 Bart Pouls. Code: MIT. Inhoud: CC BY 4.0. Logo uitgezonderd. Zie https://github.com/bartpouls/Ninja_dojo"
+pagina = pagina.replace("<!-- Licentie van", f"<!-- {eigen} -->\n<!-- Licentie van", 1)
 uitvoer.write_bytes(pagina.encode("utf8"))
 print(uitvoer.name, len(pagina) // 1024, "kB")
