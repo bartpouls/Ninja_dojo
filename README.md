@@ -45,12 +45,13 @@ Een andere sfeer met dezelfde inhoud: kopieer `ninja.json`, vul andere woorden i
 
 Daarna `python bouw.py` uitvoeren en testen met `python tests/alles.py`. Pas `ninja-dojo.html` niet met de hand aan: dat bestand wordt overschreven.
 
-## Licentie
+## Hergebruik
 
-De code en teksten vallen onder de [MIT-licentie](LICENSE). Uitzonderingen:
+Je mag Ninja-dojo gebruiken, delen en verbouwen.
 
-- Het logo (`middelen/logo.svg`) is van Bart Pouls en valt niet onder deze licentie. Vervang het in je eigen versie.
-- Het lettertype Press Start 2P valt onder de [SIL Open Font License](middelen/press-start-2p-OFL.txt).
+- **Code:** [MIT-licentie](LICENSE).
+- **Teksten, missies, leerlijn, beeld en geluid:** [CC BY 4.0](LICENSE-CONTENT.md), met naamsvermelding.
+- **Uitgezonderd:** het logo van Bart Pouls en het lettertype Press Start 2P ([eigen licentie](middelen/press-start-2p-OFL.txt)).
 
 ## Gemaakt door
 

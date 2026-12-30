@@ -44,11 +44,8 @@ js = "".join(lees(p) for p in sorted((SRC / "js").glob("*.js")))
 pagina = lees(SRC / "pagina.html")
 pagina = kleed(pagina.replace("@@CSS@@\n", lees(SRC / "stijl.css")).replace("@@JS@@\n", js))
 pagina = pagina.replace("@@FONT@@", lettertype).replace("@@LOGO@@", logo).replace("@@LOGO2@@", logo)
-pagina = pagina.replace(
-    "<style>",
-    '<!-- Lettertype Press Start 2P: Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), '
-    'with Reserved Font Name "Press Start 2P"., SIL Open Font License 1.1 -->\n<style>',
-    1,
-)
+# de licentie van het lettertype moet compleet meereizen, ook als iemand alleen het spelbestand downloadt
+ofl = lees(MID / "press-start-2p-OFL.txt").strip()
+pagina = pagina.replace("<style>", f"<!-- Licentie van het lettertype Press Start 2P:\n\n{ofl}\n-->\n<style>", 1)
 uitvoer.write_bytes(pagina.encode("utf8"))
 print(uitvoer.name, len(pagina) // 1024, "kB")
