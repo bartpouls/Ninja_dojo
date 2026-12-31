@@ -15,8 +15,10 @@ with sync_playwright() as p:
     def nieuw(s=None, breed=1366, hoog=650):
         c = b.new_context(viewport={"width": breed, "height": hoog}); c.set_default_timeout(4000); g = c.new_page()
         g.on("pageerror", lambda e: fouten.append(str(e))); g.add_init_script("window.print=function(){}")
-        if s: g.add_init_script(f"if(!localStorage['ninja-dojo'])localStorage['ninja-dojo']={json.dumps(json.dumps(s))}")
-        g.goto(SPEL); g.wait_for_timeout(200); return g
+        g.goto(SPEL)
+        # pas klaarzetten als de pagina er is: eerder geeft bij een los bestand soms een leeg browsergeheugen
+        if s: g.evaluate("s=>{localStorage['ninja-dojo']=s}", json.dumps(s)); g.reload()
+        g.wait_for_timeout(200); return g
     lees = lambda g: json.loads(g.evaluate("localStorage['ninja-dojo']||'{}'"))
     zicht = lambda g: [t for t in TABS if g.is_visible(f"#{t}")]
 
